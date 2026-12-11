@@ -1,5 +1,7 @@
 # 早期 Python 分离实验
 
+[English](RESEARCH.en.md) · 简体中文
+
 以下命令复现 1.0 的左右声道交换和复数 FIR 对照。模型下载与环境准备见[构建说明](README.md)。实验以 44.1 kHz 立体声 WAV 为输入；可用 FFmpeg 转换其他音频格式。实测数据见 [RESULTS.md](RESULTS.md)。1.5 的保护模型另有[训练与评测步骤](IDENTITY.md)。
 
 ```sh

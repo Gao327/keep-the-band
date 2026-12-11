@@ -18,7 +18,7 @@ cp ../licenses/* "$out/licenses/"
 cp ../../LICENSE "$out/licenses/PROJECT-LICENSE"
 cp "${ort[0]}/LICENSE" "$out/licenses/ONNXRUNTIME-LICENSE"
 cp "${ort[0]}/ThirdPartyNotices.txt" "$out/licenses/ONNXRUNTIME-ThirdPartyNotices.txt"
-cp Test-on-this-Mac.command README.zh.md "$out/"
+cp Test-on-this-Mac.command README.zh.md README.en.md "$out/"
 target=arm64-apple-macosx14.2
 for source in VocalEngine AdaptiveVocal; do
     xcrun clang -O2 -target "$target" -I../embedded -c "../embedded/$source.c" -o "$stage/$source.o"

@@ -1,5 +1,7 @@
 # Keep the Band · 留伴
 
+[English](README.en.md) · 简体中文
+
 在 Apple Silicon Mac 上实时压低歌曲中的人声，让伴奏继续播放。打开你常用的浏览器或音乐播放器即可使用，只有最终混音也能处理。所有音频都在本机推理，使用发行版无需安装 Python 或虚拟音频驱动。
 
 [下载 macOS App](https://github.com/Gao327/keep-the-band/releases/download/v1.5.0/AccompanimentTap-macOS.zip) · [v1.5.0 发布页](https://github.com/Gao327/keep-the-band/releases/tag/v1.5.0)
