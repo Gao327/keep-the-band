@@ -1,0 +1,1441 @@
+{
+  "method": "Frozen single vocal separator plus fitted per-bin stereo-linked correction. Six real weights per bin applied to V and X\u2212V times [1, current centered vocal fraction, shifted 64-frame centered energy fraction]. Same fit design and ridge=0.01 for each horizon. Independent estimated vocals on true instrument-only input for the fidelity probe; that counterfactual is distinct from instrument retention within a mixed song.",
+  "data": "MUSDB18-7-STEMS, mixture reconstructed from aligned AAC sources, reset independently per ~6.8s excerpt. Test set not used for fitting; historically inspected for the earlier prototype.",
+  "train_songs": 20,
+  "test_songs": 50,
+  "sample_rate": 44100,
+  "hop": 128,
+  "fft": 512,
+  "frozen_alignment_samples": 128,
+  "head_framing_extra_samples": 384,
+  "future_hops": [
+    0,
+    8,
+    32,
+    64
+  ],
+  "model_sha256": "f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148",
+  "ridge": 0.01,
+  "n_parameters_per_head": 1542,
+  "timing_note": "Additional aligned-sample delay vs frozen = FFT-hop + future_hops*hop, excluding inference, capture and playback. The chronological head is verified against the vectorized evaluation. Per-hop CPU compute timing excludes capture, device buffers and playback.",
+  "summary": {
+    "frozen": {
+      "accompaniment_sdr_db": {
+        "median_db": 10.637521482800288,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.0,
+          "wins": 0,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": -0.01121284188632643,
+          "wins": 19,
+          "scored": 50
+        }
+      },
+      "isolated_backing_fidelity_db": {
+        "median_db": 36.5053309333682,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.0,
+          "wins": 0,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 6.628630174099644,
+          "wins": 49,
+          "scored": 50
+        }
+      }
+    },
+    "h0": {
+      "accompaniment_sdr_db": {
+        "median_db": 10.707463865653288,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.01121284188632643,
+          "wins": 31,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.0,
+          "wins": 0,
+          "scored": 50
+        }
+      },
+      "isolated_backing_fidelity_db": {
+        "median_db": 28.833102016450148,
+        "vs_frozen": {
+          "median_paired_delta_db": -6.628630174099644,
+          "wins": 1,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.0,
+          "wins": 0,
+          "scored": 50
+        }
+      }
+    },
+    "h8": {
+      "accompaniment_sdr_db": {
+        "median_db": 10.701913086790189,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.01656431087983501,
+          "wins": 30,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.0033304872783261885,
+          "wins": 30,
+          "scored": 50
+        }
+      },
+      "isolated_backing_fidelity_db": {
+        "median_db": 29.483967658644403,
+        "vs_frozen": {
+          "median_paired_delta_db": -5.989954230773531,
+          "wins": 3,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.55444667904783,
+          "wins": 50,
+          "scored": 50
+        }
+      }
+    },
+    "h32": {
+      "accompaniment_sdr_db": {
+        "median_db": 10.708340431939678,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.04507669772637346,
+          "wins": 39,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.036119251522523044,
+          "wins": 40,
+          "scored": 50
+        }
+      },
+      "isolated_backing_fidelity_db": {
+        "median_db": 30.518160251707975,
+        "vs_frozen": {
+          "median_paired_delta_db": -4.578358799652545,
+          "wins": 10,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 1.6267493217174742,
+          "wins": 50,
+          "scored": 50
+        }
+      }
+    },
+    "h64": {
+      "accompaniment_sdr_db": {
+        "median_db": 10.724600937301794,
+        "vs_frozen": {
+          "median_paired_delta_db": 0.04398002353214636,
+          "wins": 41,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 0.04560451917305475,
+          "wins": 40,
+          "scored": 50
+        }
+      },
+      "isolated_backing_fidelity_db": {
+        "median_db": 31.60635011316154,
+        "vs_frozen": {
+          "median_paired_delta_db": -3.3669625810013706,
+          "wins": 11,
+          "scored": 50
+        },
+        "vs_h0": {
+          "median_paired_delta_db": 2.538377907167991,
+          "wins": 50,
+          "scored": 50
+        }
+      }
+    }
+  },
+  "tracks": [
+    {
+      "id": "AM Contra - Heart Peripheral",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.8616454358269,
+          "isolated_backing_fidelity_db": 46.485886194393004
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.886100976818982,
+          "isolated_backing_fidelity_db": 32.63830283096924
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.90186703850099,
+          "isolated_backing_fidelity_db": 33.13481426779824
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.976104517689219,
+          "isolated_backing_fidelity_db": 34.02994225049537
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.97583818203515,
+          "isolated_backing_fidelity_db": 34.84113819872412
+        }
+      }
+    },
+    {
+      "id": "Al James - Schoolboy Facination",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.269790874503565,
+          "isolated_backing_fidelity_db": 43.17659725190801
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.259820244608539,
+          "isolated_backing_fidelity_db": 28.746827760485793
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.25706724611079,
+          "isolated_backing_fidelity_db": 29.48671883372173
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.2972061561916055,
+          "isolated_backing_fidelity_db": 30.981433138325162
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.303304996806748,
+          "isolated_backing_fidelity_db": 32.37317048292802
+        }
+      }
+    },
+    {
+      "id": "Angels In Amplifiers - I'm Alright",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 9.044633825292111,
+          "isolated_backing_fidelity_db": 37.57052521516923
+        },
+        "h0": {
+          "accompaniment_sdr_db": 8.9277710144168,
+          "isolated_backing_fidelity_db": 28.2619165170351
+        },
+        "h8": {
+          "accompaniment_sdr_db": 8.945468820624377,
+          "isolated_backing_fidelity_db": 28.870382142986905
+        },
+        "h32": {
+          "accompaniment_sdr_db": 9.024299274340082,
+          "isolated_backing_fidelity_db": 30.09610302549536
+        },
+        "h64": {
+          "accompaniment_sdr_db": 9.052656290308615,
+          "isolated_backing_fidelity_db": 31.247620035565205
+        }
+      }
+    },
+    {
+      "id": "Arise - Run Run Run",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.290850114662188,
+          "isolated_backing_fidelity_db": 29.101548751928817
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.404439558052395,
+          "isolated_backing_fidelity_db": 27.88595561953544
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.408830312455787,
+          "isolated_backing_fidelity_db": 28.361481216516804
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.440146748747775,
+          "isolated_backing_fidelity_db": 29.483680926615648
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.498955843810329,
+          "isolated_backing_fidelity_db": 30.197163546943983
+        }
+      }
+    },
+    {
+      "id": "BKS - Bulldozer",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.706579137470191,
+          "isolated_backing_fidelity_db": 33.60432044453706
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.924164321893436,
+          "isolated_backing_fidelity_db": 28.255795568502048
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.897814103605143,
+          "isolated_backing_fidelity_db": 28.94757384651188
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.84119739258177,
+          "isolated_backing_fidelity_db": 30.356033767806828
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.788231735073646,
+          "isolated_backing_fidelity_db": 31.577191985407932
+        }
+      }
+    },
+    {
+      "id": "BKS - Too Much",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 11.011905681489907,
+          "isolated_backing_fidelity_db": 44.406671956474156
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.97994227438879,
+          "isolated_backing_fidelity_db": 31.036679237533754
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.990718159592937,
+          "isolated_backing_fidelity_db": 31.633924177122946
+        },
+        "h32": {
+          "accompaniment_sdr_db": 11.033473654788287,
+          "isolated_backing_fidelity_db": 32.77070396277766
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.058237115158349,
+          "isolated_backing_fidelity_db": 33.77851238122593
+        }
+      }
+    },
+    {
+      "id": "Ben Carrigan - We'll Talk About It All Tonight",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.225766316089276,
+          "isolated_backing_fidelity_db": 34.82063442172396
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.27489308970182,
+          "isolated_backing_fidelity_db": 28.99521825917784
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.276851165296957,
+          "isolated_backing_fidelity_db": 29.481216483567078
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.276346874055342,
+          "isolated_backing_fidelity_db": 30.453696884839786
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.255135011386391,
+          "isolated_backing_fidelity_db": 31.282073401911624
+        }
+      }
+    },
+    {
+      "id": "Bobby Nobody - Stitch Up",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.80029526441338,
+          "isolated_backing_fidelity_db": 41.19878454895948
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.823687682393304,
+          "isolated_backing_fidelity_db": 30.778843285276693
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.81917053168146,
+          "isolated_backing_fidelity_db": 31.537491415601224
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.84027612343828,
+          "isolated_backing_fidelity_db": 33.076872717859786
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.853298548888304,
+          "isolated_backing_fidelity_db": 34.42488078905495
+        }
+      }
+    },
+    {
+      "id": "Buitraker - Revo X",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.62181636663662,
+          "isolated_backing_fidelity_db": 18.29689419715368
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.768692611997468,
+          "isolated_backing_fidelity_db": 17.91460463709846
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.763385481392714,
+          "isolated_backing_fidelity_db": 18.086061396616547
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.763204615797433,
+          "isolated_backing_fidelity_db": 18.36009927859954
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.770169967187842,
+          "isolated_backing_fidelity_db": 18.44059032348939
+        }
+      }
+    },
+    {
+      "id": "Carlos Gonzalez - A Place For Us",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 4.421573562561184,
+          "isolated_backing_fidelity_db": 42.82246160242551
+        },
+        "h0": {
+          "accompaniment_sdr_db": 4.4183505661464375,
+          "isolated_backing_fidelity_db": 27.917676789183673
+        },
+        "h8": {
+          "accompaniment_sdr_db": 4.410082624580031,
+          "isolated_backing_fidelity_db": 28.715183063701005
+        },
+        "h32": {
+          "accompaniment_sdr_db": 4.38684675049524,
+          "isolated_backing_fidelity_db": 30.47270180275024
+        },
+        "h64": {
+          "accompaniment_sdr_db": 4.3410380958169705,
+          "isolated_backing_fidelity_db": 32.249265316514
+        }
+      }
+    },
+    {
+      "id": "Cristina Vane - So Easy",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 16.012255649349044,
+          "isolated_backing_fidelity_db": 40.029669692677246
+        },
+        "h0": {
+          "accompaniment_sdr_db": 16.08194435317986,
+          "isolated_backing_fidelity_db": 35.49657353134686
+        },
+        "h8": {
+          "accompaniment_sdr_db": 16.08453132735649,
+          "isolated_backing_fidelity_db": 36.190497460044355
+        },
+        "h32": {
+          "accompaniment_sdr_db": 16.146293167367418,
+          "isolated_backing_fidelity_db": 37.702281767478134
+        },
+        "h64": {
+          "accompaniment_sdr_db": 16.12845927848932,
+          "isolated_backing_fidelity_db": 39.14226164317445
+        }
+      }
+    },
+    {
+      "id": "Detsky Sad - Walkie Talkie",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 8.282219864612138,
+          "isolated_backing_fidelity_db": 16.855408121396238
+        },
+        "h0": {
+          "accompaniment_sdr_db": 8.218380605967448,
+          "isolated_backing_fidelity_db": 16.54941594489037
+        },
+        "h8": {
+          "accompaniment_sdr_db": 8.22968001402299,
+          "isolated_backing_fidelity_db": 16.691392307165515
+        },
+        "h32": {
+          "accompaniment_sdr_db": 8.32791160159583,
+          "isolated_backing_fidelity_db": 16.829267491832386
+        },
+        "h64": {
+          "accompaniment_sdr_db": 8.367000679437965,
+          "isolated_backing_fidelity_db": 16.8782462921592
+        }
+      }
+    },
+    {
+      "id": "Enda Reilly - Cur An Long Ag Seol",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.881011996805277,
+          "isolated_backing_fidelity_db": 27.786015033517977
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.889101923490051,
+          "isolated_backing_fidelity_db": 26.693512154476984
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.878037589996807,
+          "isolated_backing_fidelity_db": 27.062885832251848
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.883105473295503,
+          "isolated_backing_fidelity_db": 27.82312824022259
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.887054367917889,
+          "isolated_backing_fidelity_db": 28.23253193586227
+        }
+      }
+    },
+    {
+      "id": "Forkupines - Semantics",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 9.941802702921773,
+          "isolated_backing_fidelity_db": 35.77234541866143
+        },
+        "h0": {
+          "accompaniment_sdr_db": 9.857868235913104,
+          "isolated_backing_fidelity_db": 27.20208638965753
+        },
+        "h8": {
+          "accompaniment_sdr_db": 9.874552662021532,
+          "isolated_backing_fidelity_db": 27.63460107983206
+        },
+        "h32": {
+          "accompaniment_sdr_db": 9.908649938038783,
+          "isolated_backing_fidelity_db": 28.560729711359684
+        },
+        "h64": {
+          "accompaniment_sdr_db": 9.89659731570194,
+          "isolated_backing_fidelity_db": 29.295833302229205
+        }
+      }
+    },
+    {
+      "id": "Georgia Wonder - Siren",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.688567688600141,
+          "isolated_backing_fidelity_db": 36.448771273016604
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.700238379900519,
+          "isolated_backing_fidelity_db": 28.9193762724145
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.702609168542222,
+          "isolated_backing_fidelity_db": 29.557191650717908
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.736769692250185,
+          "isolated_backing_fidelity_db": 30.84838554303548
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.759129412432065,
+          "isolated_backing_fidelity_db": 32.138810524509324
+        }
+      }
+    },
+    {
+      "id": "Girls Under Glass - We Feel Alright",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 8.74559510894737,
+          "isolated_backing_fidelity_db": 42.92454403669456
+        },
+        "h0": {
+          "accompaniment_sdr_db": 8.69680653516333,
+          "isolated_backing_fidelity_db": 27.95139191164907
+        },
+        "h8": {
+          "accompaniment_sdr_db": 8.69169276485479,
+          "isolated_backing_fidelity_db": 28.43174762765617
+        },
+        "h32": {
+          "accompaniment_sdr_db": 8.716800950137266,
+          "isolated_backing_fidelity_db": 29.431647990568415
+        },
+        "h64": {
+          "accompaniment_sdr_db": 8.725402669166382,
+          "isolated_backing_fidelity_db": 30.35978484270295
+        }
+      }
+    },
+    {
+      "id": "Hollow Ground - Ill Fate",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.736892375045517,
+          "isolated_backing_fidelity_db": 45.82293391418692
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.68902987069213,
+          "isolated_backing_fidelity_db": 32.571571332747375
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.67511657246882,
+          "isolated_backing_fidelity_db": 33.22177881277402
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.695736517744256,
+          "isolated_backing_fidelity_db": 34.570736094752014
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.691387985175034,
+          "isolated_backing_fidelity_db": 35.88035783627248
+        }
+      }
+    },
+    {
+      "id": "James Elder & Mark M Thompson - The English Actor",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 6.771114179379747,
+          "isolated_backing_fidelity_db": 43.90319927855916
+        },
+        "h0": {
+          "accompaniment_sdr_db": 6.777875637224712,
+          "isolated_backing_fidelity_db": 27.583167929475376
+        },
+        "h8": {
+          "accompaniment_sdr_db": 6.765647733605196,
+          "isolated_backing_fidelity_db": 28.30929892704285
+        },
+        "h32": {
+          "accompaniment_sdr_db": 6.769256070519277,
+          "isolated_backing_fidelity_db": 29.777310657375935
+        },
+        "h64": {
+          "accompaniment_sdr_db": 6.803335556427694,
+          "isolated_backing_fidelity_db": 31.29831180512035
+        }
+      }
+    },
+    {
+      "id": "Juliet's Rescue - Heartbeats",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 13.956208814345562,
+          "isolated_backing_fidelity_db": 47.90301993803502
+        },
+        "h0": {
+          "accompaniment_sdr_db": 14.028815658640623,
+          "isolated_backing_fidelity_db": 33.67271932825951
+        },
+        "h8": {
+          "accompaniment_sdr_db": 14.043509513438936,
+          "isolated_backing_fidelity_db": 34.53366367908709
+        },
+        "h32": {
+          "accompaniment_sdr_db": 14.099571223969537,
+          "isolated_backing_fidelity_db": 36.41347221076062
+        },
+        "h64": {
+          "accompaniment_sdr_db": 14.08838263085267,
+          "isolated_backing_fidelity_db": 38.474789691471145
+        }
+      }
+    },
+    {
+      "id": "Little Chicago's Finest - My Own",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.074149512746581,
+          "isolated_backing_fidelity_db": 36.56189059371979
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.103751450811313,
+          "isolated_backing_fidelity_db": 29.496132469497716
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.091490840748764,
+          "isolated_backing_fidelity_db": 30.310726494914437
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.0675053552143865,
+          "isolated_backing_fidelity_db": 32.07391705244802
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.035692320794742,
+          "isolated_backing_fidelity_db": 33.726248577740215
+        }
+      }
+    },
+    {
+      "id": "Louis Cressy Band - Good Time",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.653226598963958,
+          "isolated_backing_fidelity_db": 30.617281319479194
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.64623511930911,
+          "isolated_backing_fidelity_db": 25.904996641602512
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.640440692187664,
+          "isolated_backing_fidelity_db": 26.482386231366682
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.653476248081926,
+          "isolated_backing_fidelity_db": 27.668666744818793
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.679031907415746,
+          "isolated_backing_fidelity_db": 28.675217083146865
+        }
+      }
+    },
+    {
+      "id": "Lyndsey Ollard - Catching Up",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.931462974363026,
+          "isolated_backing_fidelity_db": 34.89737071979278
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.949281717226098,
+          "isolated_backing_fidelity_db": 30.397013370041776
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.94643148633983,
+          "isolated_backing_fidelity_db": 30.901729138431094
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.969056140742419,
+          "isolated_backing_fidelity_db": 31.929050400009295
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.074564531741338,
+          "isolated_backing_fidelity_db": 32.81724183733158
+        }
+      }
+    },
+    {
+      "id": "M.E.R.C. Music - Knockout",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.251599106870243,
+          "isolated_backing_fidelity_db": 16.818848383821997
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.262354099342518,
+          "isolated_backing_fidelity_db": 16.67085303808324
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.258706606585759,
+          "isolated_backing_fidelity_db": 16.883806673834734
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.284832485315148,
+          "isolated_backing_fidelity_db": 17.273832200764375
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.292996148942913,
+          "isolated_backing_fidelity_db": 17.47293031562452
+        }
+      }
+    },
+    {
+      "id": "Moosmusic - Big Dummy Shake",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 11.380419384657959,
+          "isolated_backing_fidelity_db": 24.703276463616763
+        },
+        "h0": {
+          "accompaniment_sdr_db": 11.386079064854105,
+          "isolated_backing_fidelity_db": 23.468764012269578
+        },
+        "h8": {
+          "accompaniment_sdr_db": 11.399666513833903,
+          "isolated_backing_fidelity_db": 23.89157755410567
+        },
+        "h32": {
+          "accompaniment_sdr_db": 11.438214107300045,
+          "isolated_backing_fidelity_db": 24.763531368756947
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.392657301341105,
+          "isolated_backing_fidelity_db": 25.119628546306537
+        }
+      }
+    },
+    {
+      "id": "Motor Tapes - Shore",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 11.406628907043519,
+          "isolated_backing_fidelity_db": 37.833973739749936
+        },
+        "h0": {
+          "accompaniment_sdr_db": 11.484673550218623,
+          "isolated_backing_fidelity_db": 24.472698339079994
+        },
+        "h8": {
+          "accompaniment_sdr_db": 11.47689557734833,
+          "isolated_backing_fidelity_db": 25.417727187614723
+        },
+        "h32": {
+          "accompaniment_sdr_db": 11.42410221505374,
+          "isolated_backing_fidelity_db": 27.152122225509157
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.365671841909098,
+          "isolated_backing_fidelity_db": 29.561942779092007
+        }
+      }
+    },
+    {
+      "id": "Mu - Too Bright",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 13.866072825596802,
+          "isolated_backing_fidelity_db": 42.303580201199146
+        },
+        "h0": {
+          "accompaniment_sdr_db": 13.832530927281075,
+          "isolated_backing_fidelity_db": 35.44848011696456
+        },
+        "h8": {
+          "accompaniment_sdr_db": 13.8353456755139,
+          "isolated_backing_fidelity_db": 36.15279785127552
+        },
+        "h32": {
+          "accompaniment_sdr_db": 13.879153715827588,
+          "isolated_backing_fidelity_db": 37.626600222945754
+        },
+        "h64": {
+          "accompaniment_sdr_db": 13.890446437312749,
+          "isolated_backing_fidelity_db": 39.10821605900874
+        }
+      }
+    },
+    {
+      "id": "Nerve 9 - Pray For The Rain",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 6.348339153341756,
+          "isolated_backing_fidelity_db": 40.639021979538725
+        },
+        "h0": {
+          "accompaniment_sdr_db": 6.330458516489078,
+          "isolated_backing_fidelity_db": 29.065237359304938
+        },
+        "h8": {
+          "accompaniment_sdr_db": 6.342645661783449,
+          "isolated_backing_fidelity_db": 30.066232507587248
+        },
+        "h32": {
+          "accompaniment_sdr_db": 6.3672161849985915,
+          "isolated_backing_fidelity_db": 32.34738929922018
+        },
+        "h64": {
+          "accompaniment_sdr_db": 6.423273665085477,
+          "isolated_backing_fidelity_db": 34.78408766302968
+        }
+      }
+    },
+    {
+      "id": "PR - Happy Daze",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 19.46811267451572,
+          "isolated_backing_fidelity_db": 25.156146093055224
+        },
+        "h0": {
+          "accompaniment_sdr_db": 19.57487369061688,
+          "isolated_backing_fidelity_db": 24.912945140149887
+        },
+        "h8": {
+          "accompaniment_sdr_db": 19.668050520185176,
+          "isolated_backing_fidelity_db": 25.147420740895758
+        },
+        "h32": {
+          "accompaniment_sdr_db": 19.763240773916024,
+          "isolated_backing_fidelity_db": 25.74847419640153
+        },
+        "h64": {
+          "accompaniment_sdr_db": 19.894679599317794,
+          "isolated_backing_fidelity_db": 26.11292348841546
+        }
+      }
+    },
+    {
+      "id": "PR - Oh No",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 24.396049324628844,
+          "isolated_backing_fidelity_db": 43.90662811938523
+        },
+        "h0": {
+          "accompaniment_sdr_db": 23.826194349764243,
+          "isolated_backing_fidelity_db": 31.994241368765856
+        },
+        "h8": {
+          "accompaniment_sdr_db": 23.92438941954232,
+          "isolated_backing_fidelity_db": 32.64190889313645
+        },
+        "h32": {
+          "accompaniment_sdr_db": 24.125367655260817,
+          "isolated_backing_fidelity_db": 33.89133526734931
+        },
+        "h64": {
+          "accompaniment_sdr_db": 24.284512574551925,
+          "isolated_backing_fidelity_db": 35.19618205462909
+        }
+      }
+    },
+    {
+      "id": "Punkdisco - Oral Hygiene",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 14.397042446270573,
+          "isolated_backing_fidelity_db": 40.322112678276085
+        },
+        "h0": {
+          "accompaniment_sdr_db": 14.405447988383761,
+          "isolated_backing_fidelity_db": 32.51977738642789
+        },
+        "h8": {
+          "accompaniment_sdr_db": 14.41688844366346,
+          "isolated_backing_fidelity_db": 33.13657817126366
+        },
+        "h32": {
+          "accompaniment_sdr_db": 14.493840417393972,
+          "isolated_backing_fidelity_db": 34.534671432455085
+        },
+        "h64": {
+          "accompaniment_sdr_db": 14.59466038929656,
+          "isolated_backing_fidelity_db": 35.633492724761155
+        }
+      }
+    },
+    {
+      "id": "Raft Monk - Tiring",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 9.539036348977048,
+          "isolated_backing_fidelity_db": 21.514535232864866
+        },
+        "h0": {
+          "accompaniment_sdr_db": 9.537251110278733,
+          "isolated_backing_fidelity_db": 21.404460307218347
+        },
+        "h8": {
+          "accompaniment_sdr_db": 9.546569621677376,
+          "isolated_backing_fidelity_db": 21.555389913513338
+        },
+        "h32": {
+          "accompaniment_sdr_db": 9.571960680418275,
+          "isolated_backing_fidelity_db": 21.849051541953575
+        },
+        "h64": {
+          "accompaniment_sdr_db": 9.557440406935612,
+          "isolated_backing_fidelity_db": 21.970063522283883
+        }
+      }
+    },
+    {
+      "id": "Sambasevam Shanmugam - Kaathaadi",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.35203946459084,
+          "isolated_backing_fidelity_db": 19.284292512768282
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.388972505124316,
+          "isolated_backing_fidelity_db": 19.313142784484715
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.438406988002447,
+          "isolated_backing_fidelity_db": 19.447412649452534
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.588120616598065,
+          "isolated_backing_fidelity_db": 19.6992915155278
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.674070166341249,
+          "isolated_backing_fidelity_db": 20.089761625208368
+        }
+      }
+    },
+    {
+      "id": "Secretariat - Borderline",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 6.960341373895082,
+          "isolated_backing_fidelity_db": 42.17610615674794
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.02739404491261,
+          "isolated_backing_fidelity_db": 31.79506203053128
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.032857722564944,
+          "isolated_backing_fidelity_db": 32.52459728813169
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.058253110687282,
+          "isolated_backing_fidelity_db": 34.10484915021604
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.0589096383269485,
+          "isolated_backing_fidelity_db": 35.66817341227353
+        }
+      }
+    },
+    {
+      "id": "Secretariat - Over The Top",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 13.322886408581711,
+          "isolated_backing_fidelity_db": 31.422066017354368
+        },
+        "h0": {
+          "accompaniment_sdr_db": 13.264113930697457,
+          "isolated_backing_fidelity_db": 28.545961811285267
+        },
+        "h8": {
+          "accompaniment_sdr_db": 13.261538627888712,
+          "isolated_backing_fidelity_db": 28.89090238026524
+        },
+        "h32": {
+          "accompaniment_sdr_db": 13.296290175510377,
+          "isolated_backing_fidelity_db": 29.590235101517788
+        },
+        "h64": {
+          "accompaniment_sdr_db": 13.338597787855605,
+          "isolated_backing_fidelity_db": 30.329672565122543
+        }
+      }
+    },
+    {
+      "id": "Side Effects Project - Sing With Me",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.484368084089546,
+          "isolated_backing_fidelity_db": 33.16169701194771
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.574320139600392,
+          "isolated_backing_fidelity_db": 30.695023214169396
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.576095649699532,
+          "isolated_backing_fidelity_db": 31.27744888431863
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.556536832769975,
+          "isolated_backing_fidelity_db": 32.287648961263486
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.525996697485397,
+          "isolated_backing_fidelity_db": 32.88730233848725
+        }
+      }
+    },
+    {
+      "id": "Signe Jakobsen - What Have You Done To Me",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 11.115106749191725,
+          "isolated_backing_fidelity_db": 40.763642473573526
+        },
+        "h0": {
+          "accompaniment_sdr_db": 11.156119006315901,
+          "isolated_backing_fidelity_db": 29.08009027793679
+        },
+        "h8": {
+          "accompaniment_sdr_db": 11.162154345300415,
+          "isolated_backing_fidelity_db": 29.587298718577905
+        },
+        "h32": {
+          "accompaniment_sdr_db": 11.203508046798703,
+          "isolated_backing_fidelity_db": 30.62555777929652
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.213355227274995,
+          "isolated_backing_fidelity_db": 31.63550824091515
+        }
+      }
+    },
+    {
+      "id": "Skelpolu - Resurrection",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 6.585678935823673,
+          "isolated_backing_fidelity_db": 37.81609544839291
+        },
+        "h0": {
+          "accompaniment_sdr_db": 6.685970245716914,
+          "isolated_backing_fidelity_db": 29.160623818797575
+        },
+        "h8": {
+          "accompaniment_sdr_db": 6.6631043290739225,
+          "isolated_backing_fidelity_db": 29.657821123708167
+        },
+        "h32": {
+          "accompaniment_sdr_db": 6.6272153251575965,
+          "isolated_backing_fidelity_db": 30.56361870066571
+        },
+        "h64": {
+          "accompaniment_sdr_db": 6.607722731552754,
+          "isolated_backing_fidelity_db": 31.39991159923584
+        }
+      }
+    },
+    {
+      "id": "Speak Softly - Broken Man",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.315650354091922,
+          "isolated_backing_fidelity_db": 34.121316524100976
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.366913756979717,
+          "isolated_backing_fidelity_db": 30.767724497910834
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.371837022158969,
+          "isolated_backing_fidelity_db": 31.401244033590444
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.373693497868956,
+          "isolated_backing_fidelity_db": 32.619627130080126
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.347932367637517,
+          "isolated_backing_fidelity_db": 33.3339449466866
+        }
+      }
+    },
+    {
+      "id": "Speak Softly - Like Horses",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.770873966315765,
+          "isolated_backing_fidelity_db": 18.136899221594845
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.838587353022142,
+          "isolated_backing_fidelity_db": 18.000634530691535
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.829607491754467,
+          "isolated_backing_fidelity_db": 18.05911592049626
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.8153356247848205,
+          "isolated_backing_fidelity_db": 18.18289053904786
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.8290981664108115,
+          "isolated_backing_fidelity_db": 18.513329187254577
+        }
+      }
+    },
+    {
+      "id": "The Doppler Shift - Atrophy",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 8.997655438798628,
+          "isolated_backing_fidelity_db": 46.965666721408724
+        },
+        "h0": {
+          "accompaniment_sdr_db": 9.14834819283673,
+          "isolated_backing_fidelity_db": 30.224416681327458
+        },
+        "h8": {
+          "accompaniment_sdr_db": 9.146116286100861,
+          "isolated_backing_fidelity_db": 30.784829149945274
+        },
+        "h32": {
+          "accompaniment_sdr_db": 9.164054806845737,
+          "isolated_backing_fidelity_db": 32.0060476540149
+        },
+        "h64": {
+          "accompaniment_sdr_db": 9.19304230587338,
+          "isolated_backing_fidelity_db": 33.230949760882844
+        }
+      }
+    },
+    {
+      "id": "The Easton Ellises (Baumi) - SDRNR",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.565597437188371,
+          "isolated_backing_fidelity_db": 15.497875098960272
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.627133426821225,
+          "isolated_backing_fidelity_db": 15.075104612415487
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.6309796531450536,
+          "isolated_backing_fidelity_db": 15.189293885738195
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.668421689038974,
+          "isolated_backing_fidelity_db": 15.34311104670554
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.7071150074212245,
+          "isolated_backing_fidelity_db": 15.300029777859072
+        }
+      }
+    },
+    {
+      "id": "The Easton Ellises - Falcon 69",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 8.708580151425489,
+          "isolated_backing_fidelity_db": 11.221502998016362
+        },
+        "h0": {
+          "accompaniment_sdr_db": 8.62696892658516,
+          "isolated_backing_fidelity_db": 10.988396248361333
+        },
+        "h8": {
+          "accompaniment_sdr_db": 8.63870986544316,
+          "isolated_backing_fidelity_db": 11.02241749494196
+        },
+        "h32": {
+          "accompaniment_sdr_db": 8.66849541167216,
+          "isolated_backing_fidelity_db": 11.076329277687636
+        },
+        "h64": {
+          "accompaniment_sdr_db": 8.652295603912892,
+          "isolated_backing_fidelity_db": 11.040645013681758
+        }
+      }
+    },
+    {
+      "id": "The Long Wait - Dark Horses",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 10.00732100949692,
+          "isolated_backing_fidelity_db": 33.71412714914704
+        },
+        "h0": {
+          "accompaniment_sdr_db": 10.017456102453208,
+          "isolated_backing_fidelity_db": 31.329092955547715
+        },
+        "h8": {
+          "accompaniment_sdr_db": 10.02786650344028,
+          "isolated_backing_fidelity_db": 31.775036701072167
+        },
+        "h32": {
+          "accompaniment_sdr_db": 10.07344717206766,
+          "isolated_backing_fidelity_db": 32.70730239722009
+        },
+        "h64": {
+          "accompaniment_sdr_db": 10.065451611981455,
+          "isolated_backing_fidelity_db": 33.456657089303185
+        }
+      }
+    },
+    {
+      "id": "The Mountaineering Club - Mallory",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 13.519733804165082,
+          "isolated_backing_fidelity_db": 43.01509891206601
+        },
+        "h0": {
+          "accompaniment_sdr_db": 13.48088955894372,
+          "isolated_backing_fidelity_db": 33.74997503510095
+        },
+        "h8": {
+          "accompaniment_sdr_db": 13.49370175385266,
+          "isolated_backing_fidelity_db": 34.298455924578796
+        },
+        "h32": {
+          "accompaniment_sdr_db": 13.569192926354676,
+          "isolated_backing_fidelity_db": 35.405748371455694
+        },
+        "h64": {
+          "accompaniment_sdr_db": 13.556233724161295,
+          "isolated_backing_fidelity_db": 36.271312886458574
+        }
+      }
+    },
+    {
+      "id": "The Sunshine Garcia Band - For I Am The Moon",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 12.104546428725788,
+          "isolated_backing_fidelity_db": 24.937859184471627
+        },
+        "h0": {
+          "accompaniment_sdr_db": 12.149018806354697,
+          "isolated_backing_fidelity_db": 24.455637579532414
+        },
+        "h8": {
+          "accompaniment_sdr_db": 12.155355893845574,
+          "isolated_backing_fidelity_db": 24.637850621488894
+        },
+        "h32": {
+          "accompaniment_sdr_db": 12.223352270804295,
+          "isolated_backing_fidelity_db": 25.4814773344025
+        },
+        "h64": {
+          "accompaniment_sdr_db": 12.27243206294756,
+          "isolated_backing_fidelity_db": 26.313913155535143
+        }
+      }
+    },
+    {
+      "id": "Timboz - Pony",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 13.510367863884872,
+          "isolated_backing_fidelity_db": 43.337499455162316
+        },
+        "h0": {
+          "accompaniment_sdr_db": 13.363596372412887,
+          "isolated_backing_fidelity_db": 31.434701268327924
+        },
+        "h8": {
+          "accompaniment_sdr_db": 13.370698256359123,
+          "isolated_backing_fidelity_db": 31.877726999498268
+        },
+        "h32": {
+          "accompaniment_sdr_db": 13.41808564274249,
+          "isolated_backing_fidelity_db": 32.8785127317929
+        },
+        "h64": {
+          "accompaniment_sdr_db": 13.437007850528843,
+          "isolated_backing_fidelity_db": 33.77704728548175
+        }
+      }
+    },
+    {
+      "id": "Tom McKenzie - Directions",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 14.388348389720644,
+          "isolated_backing_fidelity_db": 45.73797225374083
+        },
+        "h0": {
+          "accompaniment_sdr_db": 14.593169994394303,
+          "isolated_backing_fidelity_db": 39.335811989776126
+        },
+        "h8": {
+          "accompaniment_sdr_db": 14.585529921233412,
+          "isolated_backing_fidelity_db": 39.90884614211739
+        },
+        "h32": {
+          "accompaniment_sdr_db": 14.611279556171691,
+          "isolated_backing_fidelity_db": 41.06922819570751
+        },
+        "h64": {
+          "accompaniment_sdr_db": 14.640333388631364,
+          "isolated_backing_fidelity_db": 42.15687091876397
+        }
+      }
+    },
+    {
+      "id": "Triviul feat. The Fiend - Widow",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 7.664547660352053,
+          "isolated_backing_fidelity_db": 25.73150276281669
+        },
+        "h0": {
+          "accompaniment_sdr_db": 7.616077708159757,
+          "isolated_backing_fidelity_db": 23.660221565462138
+        },
+        "h8": {
+          "accompaniment_sdr_db": 7.644714665300821,
+          "isolated_backing_fidelity_db": 24.034422837239195
+        },
+        "h32": {
+          "accompaniment_sdr_db": 7.718465281350143,
+          "isolated_backing_fidelity_db": 24.785259665314967
+        },
+        "h64": {
+          "accompaniment_sdr_db": 7.7509679222422925,
+          "isolated_backing_fidelity_db": 25.138871062750788
+        }
+      }
+    },
+    {
+      "id": "We Fell From The Sky - Not You",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 11.681417680596054,
+          "isolated_backing_fidelity_db": 47.191750683884294
+        },
+        "h0": {
+          "accompaniment_sdr_db": 11.713757922856283,
+          "isolated_backing_fidelity_db": 29.763508006042226
+        },
+        "h8": {
+          "accompaniment_sdr_db": 11.697204974353541,
+          "isolated_backing_fidelity_db": 30.336637127802163
+        },
+        "h32": {
+          "accompaniment_sdr_db": 11.732271422983471,
+          "isolated_backing_fidelity_db": 31.591188537837503
+        },
+        "h64": {
+          "accompaniment_sdr_db": 11.738914732853123,
+          "isolated_backing_fidelity_db": 32.53913368058938
+        }
+      }
+    },
+    {
+      "id": "Zeno - Signs",
+      "modes": {
+        "frozen": {
+          "accompaniment_sdr_db": 8.590528667133665,
+          "isolated_backing_fidelity_db": 29.41536834139132
+        },
+        "h0": {
+          "accompaniment_sdr_db": 8.554411107100568,
+          "isolated_backing_fidelity_db": 24.938029773429292
+        },
+        "h8": {
+          "accompaniment_sdr_db": 8.560300622943393,
+          "isolated_backing_fidelity_db": 25.507213025791195
+        },
+        "h32": {
+          "accompaniment_sdr_db": 8.602021253652333,
+          "isolated_backing_fidelity_db": 26.703034673925767
+        },
+        "h64": {
+          "accompaniment_sdr_db": 8.629761042220588,
+          "isolated_backing_fidelity_db": 27.639404134866776
+        }
+      }
+    }
+  ],
+  "streaming_max_abs_error_vs_batch": {
+    "h0": 5.960464477539063e-08,
+    "h8": 5.960464477539063e-08,
+    "h32": 4.470348358154297e-08,
+    "h64": 8.940696716308594e-08
+  },
+  "compute_benchmark": {
+    "hardware": "Apple M2 Max",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "warmup_hops": 256,
+    "budget_ms_per_hop": 2.9024943310657596,
+    "modes": {
+      "frozen": {
+        "hops": 2088,
+        "p50_ms": 0.9228750132024288,
+        "p99_ms": 4.721645590616412,
+        "exceeded_budget": 91
+      },
+      "h64": {
+        "hops": 2088,
+        "p50_ms": 1.0652500204741955,
+        "p99_ms": 4.859110156539847,
+        "exceeded_budget": 163
+      }
+    }
+  }
+}

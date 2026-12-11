@@ -1,0 +1,693 @@
+{
+  "sample_rate": 44100,
+  "model_hop_samples": 128,
+  "output_stride_samples": 4096,
+  "raised_cosine_overlap_samples": 128,
+  "tile_samples": 4224,
+  "fixed_reverse_window_samples": 20608,
+  "extra_future_samples_after_tile_end": [
+    0,
+    8192,
+    16384
+  ],
+  "required_input_from_stride_start_ms": [
+    95.78231292517007,
+    281.5419501133787,
+    467.3015873015873
+  ],
+  "stride_period_ms": 92.87981859410431,
+  "reverse_weight": 0.5,
+  "removal_strength": 1.0,
+  "model_sha256": "f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148",
+  "onnxruntime": "1.31.1",
+  "provider": "CPUExecutionProvider",
+  "workers": 3,
+  "intra_threads_per_worker": 1,
+  "parallel_run_seconds": 94.23174774996005,
+  "selection": "Indices 2,7,...,47 from the prepared test manifest. These ten were excluded from the initial ten used to decide on the wider stride. Exploratory analysis. No fitting.",
+  "protocol": "Fixed-size reverse windows, zeros replacing unavailable context, overlap-crossfaded outputs and continuous forward pass. Full removal. Required input delay is the time from each stride start until the last required future sample arrives. Serial reverse inference, capture/playback scheduling and device buffer add time. Offline RTF per track is forward plus reverse compute / clip duration, measured under concurrent load.",
+  "summary": {
+    "forward": {
+      "median_sdr_db": 8.462822911048693,
+      "median_rtf": 0.35913909998776455,
+      "accompaniment_sdr_db_vs_forward": {
+        "scored": 10,
+        "wins": 0,
+        "median_db": 0.0
+      },
+      "instrument_only_sdr_db_vs_forward": {
+        "scored": 1,
+        "wins": 0,
+        "median_db": 0.0
+      },
+      "accompaniment_sdr_db_vs_0": {
+        "scored": 10,
+        "wins": 10,
+        "median_db": 3.2056495417225137
+      },
+      "instrument_only_sdr_db_vs_0": {
+        "scored": 1,
+        "wins": 1,
+        "median_db": 26.381029518165654
+      }
+    },
+    "0": {
+      "median_sdr_db": 5.3376876795260815,
+      "median_rtf": 0.7211216759962651,
+      "accompaniment_sdr_db_vs_forward": {
+        "scored": 10,
+        "wins": 0,
+        "median_db": -3.2056495417225137
+      },
+      "instrument_only_sdr_db_vs_forward": {
+        "scored": 1,
+        "wins": 0,
+        "median_db": -26.381029518165654
+      },
+      "accompaniment_sdr_db_vs_0": {
+        "scored": 10,
+        "wins": 0,
+        "median_db": 0.0
+      },
+      "instrument_only_sdr_db_vs_0": {
+        "scored": 1,
+        "wins": 0,
+        "median_db": 0.0
+      }
+    },
+    "8192": {
+      "median_sdr_db": 6.737482808375951,
+      "median_rtf": 1.4298925473690127,
+      "accompaniment_sdr_db_vs_forward": {
+        "scored": 10,
+        "wins": 2,
+        "median_db": -1.3720769493343186
+      },
+      "instrument_only_sdr_db_vs_forward": {
+        "scored": 1,
+        "wins": 0,
+        "median_db": -24.862239474088167
+      },
+      "accompaniment_sdr_db_vs_0": {
+        "scored": 10,
+        "wins": 10,
+        "median_db": 1.636358149247184
+      },
+      "instrument_only_sdr_db_vs_0": {
+        "scored": 1,
+        "wins": 1,
+        "median_db": 1.5187900440774866
+      }
+    },
+    "16384": {
+      "median_sdr_db": 8.582870415985171,
+      "median_rtf": 2.1361084208646663,
+      "accompaniment_sdr_db_vs_forward": {
+        "scored": 10,
+        "wins": 5,
+        "median_db": -0.02897690066614178
+      },
+      "instrument_only_sdr_db_vs_forward": {
+        "scored": 1,
+        "wins": 0,
+        "median_db": -15.84567137589113
+      },
+      "accompaniment_sdr_db_vs_0": {
+        "scored": 10,
+        "wins": 10,
+        "median_db": 2.9891040021945003
+      },
+      "instrument_only_sdr_db_vs_0": {
+        "scored": 1,
+        "wins": 1,
+        "median_db": 10.535358142274525
+      }
+    }
+  },
+  "tracks": [
+    {
+      "id": "Angels In Amplifiers - I'm Alright",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 9.044633825292111,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.402446790947579,
+          "rtf": 0.35312201192135584
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.514046044617124,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 4.911576999002136,
+          "rtf": 0.7219248135398698,
+          "reverse_only_block_p95_ms": 40.80012739286757,
+          "accompaniment_sdr_db_vs_forward": -3.5305877806749875,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 7.673827163797241,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 9.656108832918108,
+          "rtf": 1.419296606800903,
+          "reverse_only_block_p95_ms": 112.23562551895155,
+          "accompaniment_sdr_db_vs_forward": -1.3708066614948704,
+          "accompaniment_sdr_db_vs_0": 2.159781119180117
+        },
+        "16384": {
+          "accompaniment_sdr_db": 8.794738651361472,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.454812832991593,
+          "rtf": 2.1246308591581204,
+          "reverse_only_block_p95_ms": 179.75132055580616,
+          "accompaniment_sdr_db_vs_forward": -0.2498951739306392,
+          "accompaniment_sdr_db_vs_0": 3.2806926067443483
+        }
+      },
+      "index": 2
+    },
+    {
+      "id": "Bobby Nobody - Stitch Up",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 10.80029526441338,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.36209287494421,
+          "rtf": 0.34719061895077746
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.451640357125022,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 4.84337416687049,
+          "rtf": 0.7119000665228662,
+          "reverse_only_block_p95_ms": 39.794468262698494,
+          "accompaniment_sdr_db_vs_forward": -5.348654907288358,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 7.704460668707178,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 9.58348033297807,
+          "rtf": 1.408621356003136,
+          "reverse_only_block_p95_ms": 114.30263359216042,
+          "accompaniment_sdr_db_vs_forward": -3.0958345957062026,
+          "accompaniment_sdr_db_vs_0": 2.2528203115821555
+        },
+        "16384": {
+          "accompaniment_sdr_db": 10.88626120984867,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.33926687494386,
+          "rtf": 2.1076474148924924,
+          "reverse_only_block_p95_ms": 184.05394756700844,
+          "accompaniment_sdr_db_vs_forward": 0.08596594543528902,
+          "accompaniment_sdr_db_vs_0": 5.434620852723647
+        }
+      },
+      "index": 7
+    },
+    {
+      "id": "Enda Reilly - Cur An Long Ag Seol",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 7.881011996805277,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.3540554579813033,
+          "rtf": 0.3460092446704867
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.9673826482765495,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 4.80636908300221,
+          "rtf": 0.7064608993720585,
+          "reverse_only_block_p95_ms": 41.152216464979574,
+          "accompaniment_sdr_db_vs_forward": -1.913629348528728,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 8.069720413649733,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 9.559026874019764,
+          "rtf": 1.4050270809256067,
+          "reverse_only_block_p95_ms": 113.91307884478009,
+          "accompaniment_sdr_db_vs_forward": 0.18870841684445594,
+          "accompaniment_sdr_db_vs_0": 2.102337765373184
+        },
+        "16384": {
+          "accompaniment_sdr_db": 8.37100218060887,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.306081207934767,
+          "rtf": 2.102769642137916,
+          "reverse_only_block_p95_ms": 180.67154557211325,
+          "accompaniment_sdr_db_vs_forward": 0.4899901838035934,
+          "accompaniment_sdr_db_vs_0": 2.4036195323323213
+        }
+      },
+      "index": 12
+    },
+    {
+      "id": "James Elder & Mark M Thompson - The English Actor",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 6.771114179379747,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.3981829999247566,
+          "rtf": 0.3524953014901136
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.294369325778802,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 4.872875374974683,
+          "rtf": 0.7162362815845761,
+          "reverse_only_block_p95_ms": 40.358164382632815,
+          "accompaniment_sdr_db_vs_forward": -1.4767448536009455,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 6.817599058801481,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 9.700503957923502,
+          "rtf": 1.4258219941353802,
+          "reverse_only_block_p95_ms": 114.3410210497677,
+          "accompaniment_sdr_db_vs_forward": 0.04648487942173407,
+          "accompaniment_sdr_db_vs_0": 1.5232297330226796
+        },
+        "16384": {
+          "accompaniment_sdr_db": 7.039136803356588,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.488254624884576,
+          "rtf": 2.129546278255019,
+          "reverse_only_block_p95_ms": 188.7066062656231,
+          "accompaniment_sdr_db_vs_forward": 0.26802262397684107,
+          "accompaniment_sdr_db_vs_0": 1.7447674775777866
+        }
+      },
+      "index": 17
+    },
+    {
+      "id": "M.E.R.C. Music - Knockout",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 7.251599106870243,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.508162625017576,
+          "rtf": 0.36866058208216157
+        },
+        "0": {
+          "accompaniment_sdr_db": 4.795518903889243,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 5.026829459005967,
+          "rtf": 0.738865118194603,
+          "reverse_only_block_p95_ms": 41.25176076195203,
+          "accompaniment_sdr_db_vs_forward": -2.456080202981,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 6.6573665579504215,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 9.822179000009783,
+          "rtf": 1.4437063176608875,
+          "reverse_only_block_p95_ms": 113.6692062485963,
+          "accompaniment_sdr_db_vs_forward": -0.5942325489198215,
+          "accompaniment_sdr_db_vs_0": 1.8618476540611786
+        },
+        "16384": {
+          "accompaniment_sdr_db": 7.310524536522534,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.975784584064968,
+          "rtf": 2.2012055386000995,
+          "reverse_only_block_p95_ms": 200.835889816517,
+          "accompaniment_sdr_db_vs_forward": 0.05892542965229097,
+          "accompaniment_sdr_db_vs_0": 2.515005632633291
+        }
+      },
+      "index": 22
+    },
+    {
+      "id": "PR - Happy Daze",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 19.46811267451572,
+          "instrument_only_sdr_db": 32.94924737964797,
+          "instrument_only_seconds": 3.1,
+          "compute_seconds": 2.484320666990243,
+          "rtf": 0.36515618805417327
+        },
+        "0": {
+          "accompaniment_sdr_db": 6.364666678637866,
+          "instrument_only_sdr_db": 6.568217861482318,
+          "instrument_only_seconds": 3.1,
+          "compute_seconds": 4.900648792041466,
+          "rtf": 0.7203185384526605,
+          "reverse_only_block_p95_ms": 38.575256243348115,
+          "accompaniment_sdr_db_vs_forward": -13.103445995877854,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 7.71985449494026,
+          "instrument_only_sdr_db": 8.087007905559805,
+          "instrument_only_seconds": 3.1,
+          "compute_seconds": 9.755891541950405,
+          "rtf": 1.4339631006026452,
+          "reverse_only_block_p95_ms": 115.90246859122999,
+          "accompaniment_sdr_db_vs_forward": -11.748258179575458,
+          "accompaniment_sdr_db_vs_0": 1.3551878163023945
+        },
+        "16384": {
+          "accompaniment_sdr_db": 13.798282352702527,
+          "instrument_only_sdr_db": 17.103576003756842,
+          "instrument_only_seconds": 3.1,
+          "compute_seconds": 14.577545000007376,
+          "rtf": 2.1426705634743137,
+          "reverse_only_block_p95_ms": 185.24254210060462,
+          "accompaniment_sdr_db_vs_forward": -5.669830321813192,
+          "accompaniment_sdr_db_vs_0": 7.4336156740646615
+        }
+      },
+      "index": 27
+    },
+    {
+      "id": "Secretariat - Borderline",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 6.960341373895082,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.8541451250202954,
+          "rtf": 0.41951458515556683
+        },
+        "0": {
+          "accompaniment_sdr_db": 4.686380036935741,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 5.595309416996315,
+          "rtf": 0.8224227592041432,
+          "reverse_only_block_p95_ms": 48.79719156888313,
+          "accompaniment_sdr_db_vs_forward": -2.2739613369593403,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 5.586994136721315,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 10.389545624959283,
+          "rtf": 1.5271003161686232,
+          "reverse_only_block_p95_ms": 125.47175271320157,
+          "accompaniment_sdr_db_vs_forward": -1.3733472371737667,
+          "accompaniment_sdr_db_vs_0": 0.9006140997855736
+        },
+        "16384": {
+          "accompaniment_sdr_db": 7.0286848822899834,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 14.639670917065814,
+          "rtf": 2.1518020992514213,
+          "reverse_only_block_p95_ms": 172.68806492793374,
+          "accompaniment_sdr_db_vs_forward": 0.06834350839490178,
+          "accompaniment_sdr_db_vs_0": 2.342304845354242
+        }
+      },
+      "index": 32
+    },
+    {
+      "id": "Speak Softly - Broken Man",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 12.315650354091922,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.9378172919387,
+          "rtf": 0.43181308185292455
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.381006033273361,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 5.597609083983116,
+          "rtf": 0.8227607741962705,
+          "reverse_only_block_p95_ms": 47.53381063928824,
+          "accompaniment_sdr_db_vs_forward": -6.934644320818561,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 6.535080605614621,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 10.57752441696357,
+          "rtf": 1.5547302514001622,
+          "reverse_only_block_p95_ms": 120.27722497005016,
+          "accompaniment_sdr_db_vs_forward": -5.7805697484773,
+          "accompaniment_sdr_db_vs_0": 1.1540745723412602
+        },
+        "16384": {
+          "accompaniment_sdr_db": 11.442681875194229,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 15.016574708977714,
+          "rtf": 2.2072010474413304,
+          "reverse_only_block_p95_ms": 180.5127022031229,
+          "accompaniment_sdr_db_vs_forward": -0.8729684788976932,
+          "accompaniment_sdr_db_vs_0": 6.061675841920867
+        }
+      },
+      "index": 37
+    },
+    {
+      "id": "The Long Wait - Dark Horses",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 10.00732100949692,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.9822180829942226,
+          "rtf": 0.4383393020079365
+        },
+        "0": {
+          "accompaniment_sdr_db": 5.098830752196171,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 5.5843308749608696,
+          "rtf": 0.8208090856501118,
+          "reverse_only_block_p95_ms": 43.28590166405773,
+          "accompaniment_sdr_db_vs_forward": -4.908490257300749,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 6.473501642399677,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 10.5151580410311,
+          "rtf": 1.5455633719385649,
+          "reverse_only_block_p95_ms": 120.23766256170346,
+          "accompaniment_sdr_db_vs_forward": -3.5338193670972426,
+          "accompaniment_sdr_db_vs_0": 1.3746708902035065
+        },
+        "16384": {
+          "accompaniment_sdr_db": 9.890441778512345,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 15.017480665934272,
+          "rtf": 2.207334208910054,
+          "reverse_only_block_p95_ms": 179.44013761007227,
+          "accompaniment_sdr_db_vs_forward": -0.11687923098457453,
+          "accompaniment_sdr_db_vs_0": 4.791611026316175
+        }
+      },
+      "index": 42
+    },
+    {
+      "id": "Triviul feat. The Fiend - Widow",
+      "seconds": 6.8034467120181406,
+      "results": {
+        "forward": {
+          "accompaniment_sdr_db": 7.664547660352053,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 2.0049642079975456,
+          "rtf": 0.29469830408986963
+        },
+        "0": {
+          "accompaniment_sdr_db": 4.783836357582013,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 4.106501624919474,
+          "rtf": 0.6035913557852123,
+          "reverse_only_block_p95_ms": 30.335807928349823,
+          "accompaniment_sdr_db_vs_forward": -2.88071130277004,
+          "accompaniment_sdr_db_vs_0": 0.0
+        },
+        "8192": {
+          "accompaniment_sdr_db": 6.533322923053701,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 7.907686791964807,
+          "rtf": 1.1623059791143877,
+          "reverse_only_block_p95_ms": 83.65463734953664,
+          "accompaniment_sdr_db_vs_forward": -1.1312247372983517,
+          "accompaniment_sdr_db_vs_0": 1.7494865654716882
+        },
+        "16384": {
+          "accompaniment_sdr_db": 7.481351755226665,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "compute_seconds": 12.034850750002079,
+          "rtf": 1.7689343739170877,
+          "reverse_only_block_p95_ms": 149.99746869434603,
+          "accompaniment_sdr_db_vs_forward": -0.18319590512538753,
+          "accompaniment_sdr_db_vs_0": 2.6975153976446524
+        }
+      },
+      "index": 47
+    }
+  ],
+  "single_process_compute": {
+    "id": "Angels In Amplifiers - I'm Alright",
+    "seconds": 6.8034467120181406,
+    "results": {
+      "forward": {
+        "accompaniment_sdr_db": 9.044633825292111,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 1.093098666984588,
+        "rtf": 0.16066836608768506,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 14.752977999999999,
+        "p95_compute_ms_per_stride": 15.66616775,
+        "p99_compute_ms_per_stride": 16.251251689999997,
+        "strides_exceeding_budget": 0
+      },
+      "0": {
+        "accompaniment_sdr_db": 5.514046044617124,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 2.2636726250639185,
+        "rtf": 0.3327243852832991,
+        "reverse_only_block_p95_ms": 16.42589777475223,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 30.57437305144095,
+        "p95_compute_ms_per_stride": 31.998944840393964,
+        "p99_compute_ms_per_stride": 32.49577476066253,
+        "strides_exceeding_budget": 0
+      },
+      "8192": {
+        "accompaniment_sdr_db": 7.673827163797241,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 4.476182457990944,
+        "rtf": 0.6579286422694934,
+        "reverse_only_block_p95_ms": 48.040060221683234,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 60.34908449327958,
+        "p95_compute_ms_per_stride": 62.428357651472794,
+        "p99_compute_ms_per_stride": 63.63698932067733,
+        "strides_exceeding_budget": 0
+      },
+      "16384": {
+        "accompaniment_sdr_db": 8.794738651361472,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 6.655416082940064,
+        "rtf": 0.978241818398227,
+        "reverse_only_block_p95_ms": 76.4701601001434,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 89.86525147976636,
+        "p95_compute_ms_per_stride": 91.69886901216856,
+        "p99_compute_ms_per_stride": 92.51452876322924,
+        "strides_exceeding_budget": 0
+      }
+    }
+  },
+  "single_process_note": "One contiguous ~6.8s excerpt, one process, one ORT intra-op thread per pass. Forward and reverse times summed by stride, no audio device. Other workstation load can vary.",
+  "initial_single_process_compute": {
+    "id": "Angels In Amplifiers - I'm Alright",
+    "seconds": 6.8034467120181406,
+    "results": {
+      "forward": {
+        "accompaniment_sdr_db": 9.044633825292111,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 2.1130612089764327,
+        "rtf": 0.3105868684535672,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 28.697727,
+        "p95_compute_ms_per_stride": 32.12378095,
+        "p99_compute_ms_per_stride": 33.91609416,
+        "strides_exceeding_budget": 0
+      },
+      "0": {
+        "accompaniment_sdr_db": 5.514046044617124,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 4.411481458926573,
+        "rtf": 0.6484186098104932,
+        "reverse_only_block_p95_ms": 34.43769566365517,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 59.454377051290365,
+        "p95_compute_ms_per_stride": 64.57739139587927,
+        "p99_compute_ms_per_stride": 67.18283161024895,
+        "strides_exceeding_budget": 0
+      },
+      "8192": {
+        "accompaniment_sdr_db": 7.673827163797241,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 8.691279751015827,
+        "rtf": 1.2774818586677354,
+        "reverse_only_block_p95_ms": 98.026543634478,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 116.44764503708956,
+        "p95_compute_ms_per_stride": 126.79765379374265,
+        "p99_compute_ms_per_stride": 130.78284858689932,
+        "strides_exceeding_budget": 73
+      },
+      "16384": {
+        "accompaniment_sdr_db": 8.794738651361472,
+        "instrument_only_sdr_db": null,
+        "instrument_only_seconds": 0.0,
+        "compute_seconds": 11.705328000010923,
+        "rtf": 1.7204996960340286,
+        "reverse_only_block_p95_ms": 145.76270843390373,
+        "timed_strides": 74,
+        "stride_budget_ms": 92.87981859410431,
+        "p50_compute_ms_per_stride": 157.76716703197786,
+        "p95_compute_ms_per_stride": 173.64672754033563,
+        "p99_compute_ms_per_stride": 176.52467877216682,
+        "strides_exceeding_budget": 74
+      }
+    }
+  },
+  "retimed_after_panel": true
+}

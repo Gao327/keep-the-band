@@ -1,0 +1,529 @@
+{
+  "summary": {
+    "test_tracks": 50,
+    "hops": 117200,
+    "trusted": {
+      "fraction_all_hops": 0.08331911262798634,
+      "tracks_ever": 34,
+      "median_track_fraction": 0.036262798634812285
+    },
+    "positive": {
+      "fraction_all_hops": 0.5726877133105802,
+      "tracks_ever": 34,
+      "median_track_fraction": 0.7901023890784983
+    },
+    "half": {
+      "fraction_all_hops": 0.3443088737201365,
+      "tracks_ever": 27,
+      "median_track_fraction": 0.11689419795221843
+    },
+    "full": {
+      "fraction_all_hops": 0.22705631399317405,
+      "tracks_ever": 22,
+      "median_track_fraction": 0.0
+    },
+    "mean_weight_all_hops": 0.35905724122915106
+  },
+  "tracks": [
+    {
+      "index": 0,
+      "id": "AM Contra - Heart Peripheral",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 1,
+      "id": "Al James - Schoolboy Facination",
+      "hops": 2344,
+      "trusted": 298,
+      "positive": 1622,
+      "half": 1520,
+      "full": 1135,
+      "mean_weight": 0.6200082505431471
+    },
+    {
+      "index": 2,
+      "id": "Angels In Amplifiers - I'm Alright",
+      "hops": 2344,
+      "trusted": 267,
+      "positive": 1909,
+      "half": 1864,
+      "full": 821,
+      "mean_weight": 0.7125277745640913
+    },
+    {
+      "index": 3,
+      "id": "Arise - Run Run Run",
+      "hops": 2344,
+      "trusted": 33,
+      "positive": 1809,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.08179312631739759
+    },
+    {
+      "index": 4,
+      "id": "BKS - Bulldozer",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 5,
+      "id": "BKS - Too Much",
+      "hops": 2344,
+      "trusted": 84,
+      "positive": 1969,
+      "half": 513,
+      "full": 0,
+      "mean_weight": 0.27659019401452206
+    },
+    {
+      "index": 6,
+      "id": "Ben Carrigan - We'll Talk About It All Tonight",
+      "hops": 2344,
+      "trusted": 4,
+      "positive": 760,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.009490685649482534
+    },
+    {
+      "index": 7,
+      "id": "Bobby Nobody - Stitch Up",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 8,
+      "id": "Buitraker - Revo X",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 9,
+      "id": "Carlos Gonzalez - A Place For Us",
+      "hops": 2344,
+      "trusted": 637,
+      "positive": 2277,
+      "half": 2235,
+      "full": 2189,
+      "mean_weight": 0.9532401748683139
+    },
+    {
+      "index": 10,
+      "id": "Cristina Vane - So Easy",
+      "hops": 2344,
+      "trusted": 400,
+      "positive": 2316,
+      "half": 2274,
+      "full": 1731,
+      "mean_weight": 0.9146552539494347
+    },
+    {
+      "index": 11,
+      "id": "Detsky Sad - Walkie Talkie",
+      "hops": 2344,
+      "trusted": 437,
+      "positive": 2282,
+      "half": 2043,
+      "full": 1637,
+      "mean_weight": 0.8874382498951741
+    },
+    {
+      "index": 12,
+      "id": "Enda Reilly - Cur An Long Ag Seol",
+      "hops": 2344,
+      "trusted": 532,
+      "positive": 2201,
+      "half": 2153,
+      "full": 2034,
+      "mean_weight": 0.9167253068615365
+    },
+    {
+      "index": 13,
+      "id": "Forkupines - Semantics",
+      "hops": 2344,
+      "trusted": 361,
+      "positive": 1540,
+      "half": 1198,
+      "full": 399,
+      "mean_weight": 0.45344779849445904
+    },
+    {
+      "index": 14,
+      "id": "Georgia Wonder - Siren",
+      "hops": 2344,
+      "trusted": 476,
+      "positive": 2329,
+      "half": 1991,
+      "full": 1514,
+      "mean_weight": 0.8538864628323153
+    },
+    {
+      "index": 15,
+      "id": "Girls Under Glass - We Feel Alright",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 16,
+      "id": "Hollow Ground - Ill Fate",
+      "hops": 2344,
+      "trusted": 25,
+      "positive": 2256,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.08545423503151345
+    },
+    {
+      "index": 17,
+      "id": "James Elder & Mark M Thompson - The English Actor",
+      "hops": 2344,
+      "trusted": 122,
+      "positive": 2249,
+      "half": 380,
+      "full": 0,
+      "mean_weight": 0.1956307100133303
+    },
+    {
+      "index": 18,
+      "id": "Juliet's Rescue - Heartbeats",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 19,
+      "id": "Little Chicago's Finest - My Own",
+      "hops": 2344,
+      "trusted": 25,
+      "positive": 906,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.06459291712708079
+    },
+    {
+      "index": 20,
+      "id": "Louis Cressy Band - Good Time",
+      "hops": 2344,
+      "trusted": 146,
+      "positive": 1759,
+      "half": 909,
+      "full": 347,
+      "mean_weight": 0.43223847829579126
+    },
+    {
+      "index": 21,
+      "id": "Lyndsey Ollard - Catching Up",
+      "hops": 2344,
+      "trusted": 511,
+      "positive": 2261,
+      "half": 2219,
+      "full": 1761,
+      "mean_weight": 0.9067316454000267
+    },
+    {
+      "index": 22,
+      "id": "M.E.R.C. Music - Knockout",
+      "hops": 2344,
+      "trusted": 308,
+      "positive": 2146,
+      "half": 1802,
+      "full": 661,
+      "mean_weight": 0.6742639497598488
+    },
+    {
+      "index": 23,
+      "id": "Moosmusic - Big Dummy Shake",
+      "hops": 2344,
+      "trusted": 519,
+      "positive": 2314,
+      "half": 2272,
+      "full": 2007,
+      "mean_weight": 0.9520225842907584
+    },
+    {
+      "index": 24,
+      "id": "Motor Tapes - Shore",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 25,
+      "id": "Mu - Too Bright",
+      "hops": 2344,
+      "trusted": 807,
+      "positive": 2124,
+      "half": 1717,
+      "full": 1671,
+      "mean_weight": 0.764120414406363
+    },
+    {
+      "index": 26,
+      "id": "Nerve 9 - Pray For The Rain",
+      "hops": 2344,
+      "trusted": 173,
+      "positive": 2187,
+      "half": 1161,
+      "full": 385,
+      "mean_weight": 0.5376520852483516
+    },
+    {
+      "index": 27,
+      "id": "PR - Happy Daze",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 28,
+      "id": "PR - Oh No",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 29,
+      "id": "Punkdisco - Oral Hygiene",
+      "hops": 2344,
+      "trusted": 131,
+      "positive": 2273,
+      "half": 770,
+      "full": 0,
+      "mean_weight": 0.4231927118470695
+    },
+    {
+      "index": 30,
+      "id": "Raft Monk - Tiring",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 31,
+      "id": "Sambasevam Shanmugam - Kaathaadi",
+      "hops": 2344,
+      "trusted": 699,
+      "positive": 2280,
+      "half": 2238,
+      "full": 1908,
+      "mean_weight": 0.9440837483136122
+    },
+    {
+      "index": 32,
+      "id": "Secretariat - Borderline",
+      "hops": 2344,
+      "trusted": 239,
+      "positive": 2333,
+      "half": 1613,
+      "full": 752,
+      "mean_weight": 0.7137981441708515
+    },
+    {
+      "index": 33,
+      "id": "Secretariat - Over The Top",
+      "hops": 2344,
+      "trusted": 29,
+      "positive": 1895,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.09129270607597834
+    },
+    {
+      "index": 34,
+      "id": "Side Effects Project - Sing With Me",
+      "hops": 2344,
+      "trusted": 640,
+      "positive": 2312,
+      "half": 2270,
+      "full": 2018,
+      "mean_weight": 0.9582171622107949
+    },
+    {
+      "index": 35,
+      "id": "Signe Jakobsen - What Have You Done To Me",
+      "hops": 2344,
+      "trusted": 82,
+      "positive": 2106,
+      "half": 333,
+      "full": 0,
+      "mean_weight": 0.2329547860310194
+    },
+    {
+      "index": 36,
+      "id": "Skelpolu - Resurrection",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 37,
+      "id": "Speak Softly - Broken Man",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 38,
+      "id": "Speak Softly - Like Horses",
+      "hops": 2344,
+      "trusted": 305,
+      "positive": 2330,
+      "half": 1493,
+      "full": 969,
+      "mean_weight": 0.6803932494280062
+    },
+    {
+      "index": 39,
+      "id": "The Doppler Shift - Atrophy",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 40,
+      "id": "The Easton Ellises (Baumi) - SDRNR",
+      "hops": 2344,
+      "trusted": 20,
+      "positive": 334,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.018476865711770367
+    },
+    {
+      "index": 41,
+      "id": "The Easton Ellises - Falcon 69",
+      "hops": 2344,
+      "trusted": 20,
+      "positive": 1773,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.06559510962622614
+    },
+    {
+      "index": 42,
+      "id": "The Long Wait - Dark Horses",
+      "hops": 2344,
+      "trusted": 86,
+      "positive": 2332,
+      "half": 182,
+      "full": 0,
+      "mean_weight": 0.23955824534410364
+    },
+    {
+      "index": 43,
+      "id": "The Mountaineering Club - Mallory",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 44,
+      "id": "The Sunshine Garcia Band - For I Am The Moon",
+      "hops": 2344,
+      "trusted": 369,
+      "positive": 2300,
+      "half": 2080,
+      "full": 1188,
+      "mean_weight": 0.8273369920780373
+    },
+    {
+      "index": 45,
+      "id": "Timboz - Pony",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 46,
+      "id": "Tom McKenzie - Directions",
+      "hops": 2344,
+      "trusted": 160,
+      "positive": 2258,
+      "half": 647,
+      "full": 38,
+      "mean_weight": 0.3839357510020406
+    },
+    {
+      "index": 47,
+      "id": "Triviul feat. The Fiend - Widow",
+      "hops": 2344,
+      "trusted": 674,
+      "positive": 2303,
+      "half": 2261,
+      "full": 1323,
+      "mean_weight": 0.8864815059702654
+    },
+    {
+      "index": 48,
+      "id": "We Fell From The Sky - Not You",
+      "hops": 2344,
+      "trusted": 0,
+      "positive": 0,
+      "half": 0,
+      "full": 0,
+      "mean_weight": 0.0
+    },
+    {
+      "index": 49,
+      "id": "Zeno - Signs",
+      "hops": 2344,
+      "trusted": 146,
+      "positive": 1074,
+      "half": 215,
+      "full": 123,
+      "mean_weight": 0.19503478608483885
+    }
+  ]
+}

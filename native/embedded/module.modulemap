@@ -1,0 +1,7 @@
+module VocalEngine {
+  header "VocalEngine.h"
+  header "AdaptiveVocal.h"
+  header "PitchEngine.h"
+  header "../refine/RefineDSP.h"
+  export *
+}

@@ -1,0 +1,1883 @@
+{
+  "test_excerpts": 50,
+  "sample_rate_hz": 44100,
+  "model_sha256": "f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148",
+  "manifest_sha256": "22a93d3cad91e3cf4d024ab17d62736efd2e87b2b1bf5eb54572931aec9b5d0f",
+  "method": [
+    "No training. One cold-start, latency-compensated frozen vocal prediction for each backing-only, vocal-only and mixed input.",
+    "backing_only_output_level_db and voice_only_output_level_db compare processed stereo RMS with input RMS. A similar overall level can conceal changes of timbre.",
+    "backing_only_waveform_change_db compares RMS of the subtracted estimate on isolated backing with original backing RMS. This changes exactly in proportion to subtraction strength for a given estimate.",
+    "mix_fitted levels jointly fit the estimated voice to backing and vocal reference waveforms over the full stereo excerpt by least squares. They describe globally coherent amplitude gains. Individual instruments and local timbre can change independently. Signed estimate coefficients are recorded, and dB values use absolute gain magnitudes.",
+    "mix_unexplained_level_db compares the RMS of the output left after removing both fitted contributions with dry mix RMS. It includes selective suppression and phase changes.",
+    "Quartiles aggregate per-track dB. Exclude a reference below -80 dBFS RMS, and mixed projections with a Gram matrix condition number above 1e6. All gain measurements preserve absolute scaling.",
+    "Source-only and mixed measurements capture different behavior because the separator depends on its input."
+  ],
+  "summary": {
+    "50": {
+      "backing_only_output_level_db": {
+        "tracks": 50,
+        "p25": -0.033962507855065445,
+        "median": -0.006863546680466678,
+        "p75": -0.0026427844314419803
+      },
+      "backing_only_waveform_change_db": {
+        "tracks": 50,
+        "p25": -48.919623341406925,
+        "median": -42.525930846647825,
+        "p75": -34.13549837640031
+      },
+      "voice_only_output_level_db": {
+        "tracks": 50,
+        "p25": -6.011555080515338,
+        "median": -6.002393463011208,
+        "p75": -5.977095016577193
+      },
+      "mix_fitted_backing_level_db": {
+        "tracks": 50,
+        "p25": -0.5193906646820868,
+        "median": -0.3105809084912482,
+        "p75": -0.1977386830103223
+      },
+      "mix_fitted_residual_voice_level_db": {
+        "tracks": 50,
+        "p25": -4.410755788061167,
+        "median": -3.97600044867234,
+        "p75": -3.07207282885451
+      },
+      "mix_unexplained_level_db": {
+        "tracks": 50,
+        "p25": -21.558144598757767,
+        "median": -20.176436867126736,
+        "p75": -18.730533648794
+      }
+    },
+    "75": {
+      "backing_only_output_level_db": {
+        "tracks": 50,
+        "p25": -0.04987988872317195,
+        "median": -0.01021529833711954,
+        "p75": -0.003819698173560636
+      },
+      "backing_only_waveform_change_db": {
+        "tracks": 50,
+        "p25": -45.3977981602933,
+        "median": -39.0041056655342,
+        "p75": -30.613673195286687
+      },
+      "voice_only_output_level_db": {
+        "tracks": 50,
+        "p25": -12.003371058429785,
+        "median": -11.964640117857453,
+        "p75": -11.848475469005226
+      },
+      "mix_fitted_backing_level_db": {
+        "tracks": 50,
+        "p25": -0.7912183089564697,
+        "median": -0.4701393077272603,
+        "p75": -0.2983222361544933
+      },
+      "mix_fitted_residual_voice_level_db": {
+        "tracks": 50,
+        "p25": -7.899941677634227,
+        "median": -6.9540615989199335,
+        "p75": -5.143250132997483
+      },
+      "mix_unexplained_level_db": {
+        "tracks": 50,
+        "p25": -18.03631941764414,
+        "median": -16.654611686013112,
+        "p75": -15.208708467680376
+      }
+    },
+    "100": {
+      "backing_only_output_level_db": {
+        "tracks": 50,
+        "p25": -0.06399470279138308,
+        "median": -0.013513532918997572,
+        "p75": -0.004900189529825211
+      },
+      "backing_only_waveform_change_db": {
+        "tracks": 50,
+        "p25": -42.8990234281273,
+        "median": -36.5053309333682,
+        "p75": -28.11489846312069
+      },
+      "voice_only_output_level_db": {
+        "tracks": 50,
+        "p25": -35.13142326556331,
+        "median": -30.717191366773108,
+        "p75": -26.801471548209882
+      },
+      "mix_fitted_backing_level_db": {
+        "tracks": 50,
+        "p25": -1.071829485950294,
+        "median": -0.6326848984044828,
+        "p75": -0.40008427080505427
+      },
+      "mix_fitted_residual_voice_level_db": {
+        "tracks": 50,
+        "p25": -13.82350639836053,
+        "median": -11.5221299715677,
+        "p75": -7.868300043038729
+      },
+      "mix_unexplained_level_db": {
+        "tracks": 50,
+        "p25": -15.537544685478142,
+        "median": -14.155836953847112,
+        "p75": -12.709933735514378
+      }
+    }
+  },
+  "tracks": [
+    {
+      "index": 0,
+      "track": "AM Contra - Heart Peripheral",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0009746064296890316,
+          "backing_only_waveform_change_db": -52.50648610767263,
+          "voice_only_output_level_db": -5.945214286447569,
+          "mix_fitted_backing_level_db": -0.15536577256146014,
+          "mix_fitted_residual_voice_level_db": -3.9175761636563666,
+          "mix_unexplained_level_db": -20.644892633405068
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0014436971083483052,
+          "backing_only_waveform_change_db": -48.98466092655901,
+          "voice_only_output_level_db": -11.702181300910539,
+          "mix_fitted_backing_level_db": -0.23410338482306886,
+          "mix_fitted_residual_voice_level_db": -6.830997652278208,
+          "mix_unexplained_level_db": -17.12306745229144
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0019006394774293068,
+          "backing_only_waveform_change_db": -46.485886194393004,
+          "voice_only_output_level_db": -23.2086823355758,
+          "mix_fitted_backing_level_db": -0.31356128816360107,
+          "mix_fitted_residual_voice_level_db": -11.24668510865906,
+          "mix_unexplained_level_db": -14.624292720125442
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.035456240372388786,
+        0.7260535073161445
+      ]
+    },
+    {
+      "index": 1,
+      "track": "Al James - Schoolboy Facination",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.004149764802993147,
+          "backing_only_waveform_change_db": -49.19719716518763,
+          "voice_only_output_level_db": -5.982018587857417,
+          "mix_fitted_backing_level_db": -0.6375055685208977,
+          "mix_fitted_residual_voice_level_db": -3.9944681865284815,
+          "mix_unexplained_level_db": -17.945885249415287
+        },
+        "75": {
+          "backing_only_output_level_db": -0.006186892424185768,
+          "backing_only_waveform_change_db": -45.675371984074005,
+          "voice_only_output_level_db": -11.866065939844797,
+          "mix_fitted_backing_level_db": -0.9747089438137568,
+          "mix_fitted_residual_voice_level_db": -6.993092347739513,
+          "mix_unexplained_level_db": -14.424060068301664
+        },
+        "100": {
+          "backing_only_output_level_db": -0.008198803600794629,
+          "backing_only_waveform_change_db": -43.17659725190801,
+          "voice_only_output_level_db": -26.20379123703544,
+          "mix_fitted_backing_level_db": -1.3255338125472529,
+          "mix_fitted_residual_voice_level_db": -11.610182749469624,
+          "mix_unexplained_level_db": -11.925285336135662
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.1415335848992099,
+        0.7372813749612773
+      ]
+    },
+    {
+      "index": 2,
+      "track": "Angels In Amplifiers - I'm Alright",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0037031458694242398,
+          "backing_only_waveform_change_db": -43.591125128448866,
+          "voice_only_output_level_db": -5.920001456560641,
+          "mix_fitted_backing_level_db": -0.49881935121581444,
+          "mix_fitted_residual_voice_level_db": -4.253408484143168,
+          "mix_unexplained_level_db": -18.984515662102563
+        },
+        "75": {
+          "backing_only_output_level_db": -0.005413251078523516,
+          "backing_only_waveform_change_db": -40.06929994733524,
+          "voice_only_output_level_db": -11.598306791089366,
+          "mix_fitted_backing_level_db": -0.7593997129418685,
+          "mix_fitted_residual_voice_level_db": -7.551100053323021,
+          "mix_unexplained_level_db": -15.46269048098894
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0070288903556576824,
+          "backing_only_waveform_change_db": -37.57052521516923,
+          "voice_only_output_level_db": -22.09255587859818,
+          "mix_fitted_backing_level_db": -1.028040020668839,
+          "mix_fitted_residual_voice_level_db": -12.932042629181721,
+          "mix_unexplained_level_db": -12.963915748822942
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.1116215828541844,
+        0.7743694674043033
+      ]
+    },
+    {
+      "index": 3,
+      "track": "Arise - Run Run Run",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.011717230343261048,
+          "backing_only_waveform_change_db": -35.122148665208435,
+          "voice_only_output_level_db": -6.013067573524539,
+          "mix_fitted_backing_level_db": -0.25688336581043575,
+          "mix_fitted_residual_voice_level_db": -3.215798331864418,
+          "mix_unexplained_level_db": -21.202547613625534
+        },
+        "75": {
+          "backing_only_output_level_db": -0.01658232067475955,
+          "backing_only_waveform_change_db": -31.600323484094815,
+          "voice_only_output_level_db": -12.017567885428274,
+          "mix_fitted_backing_level_db": -0.38823136479197107,
+          "mix_fitted_residual_voice_level_db": -5.418962400536314,
+          "mix_unexplained_level_db": -17.680722432511907
+        },
+        "100": {
+          "backing_only_output_level_db": -0.02078197824526211,
+          "backing_only_waveform_change_db": -29.101548751928817,
+          "voice_only_output_level_db": -43.82620345400716,
+          "mix_fitted_backing_level_db": -0.5215961446256282,
+          "mix_fitted_residual_voice_level_db": -8.378137226801925,
+          "mix_unexplained_level_db": -15.18194770034591
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05828347197729573,
+        0.6188524445841209
+      ]
+    },
+    {
+      "index": 4,
+      "track": "BKS - Bulldozer",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.008470421941679017,
+          "backing_only_waveform_change_db": -39.624920357816684,
+          "voice_only_output_level_db": -5.7503194437148695,
+          "mix_fitted_backing_level_db": -0.24265362919044967,
+          "mix_fitted_residual_voice_level_db": -1.3237824588434854,
+          "mix_unexplained_level_db": -21.11646020790841
+        },
+        "75": {
+          "backing_only_output_level_db": -0.012355707825832283,
+          "backing_only_waveform_change_db": -36.10309517670306,
+          "voice_only_output_level_db": -10.876638492765682,
+          "mix_fitted_backing_level_db": -0.3665708045051239,
+          "mix_fitted_residual_voice_level_db": -2.0699243922836583,
+          "mix_unexplained_level_db": -17.594635026794784
+        },
+        "100": {
+          "backing_only_output_level_db": -0.016006857931098795,
+          "backing_only_waveform_change_db": -33.60432044453706,
+          "voice_only_output_level_db": -17.178001122957838,
+          "mix_fitted_backing_level_db": -0.4922814607548525,
+          "mix_fitted_residual_voice_level_db": -2.886237027739714,
+          "mix_unexplained_level_db": -15.095860294628785
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05509983035359883,
+        0.2827209462143778
+      ]
+    },
+    {
+      "index": 5,
+      "track": "BKS - Too Much",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0017397378699228376,
+          "backing_only_waveform_change_db": -50.427271869753774,
+          "voice_only_output_level_db": -6.020350244118788,
+          "mix_fitted_backing_level_db": -0.31650792225156626,
+          "mix_fitted_residual_voice_level_db": -4.597338160799418,
+          "mix_unexplained_level_db": -19.922593206668154
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0025803293089921102,
+          "backing_only_waveform_change_db": -46.905446688640154,
+          "voice_only_output_level_db": -12.04033952742252,
+          "mix_fitted_backing_level_db": -0.4791946541532365,
+          "mix_fitted_residual_voice_level_db": -8.323872640440598,
+          "mix_unexplained_level_db": -16.40076802555453
+        },
+        "100": {
+          "backing_only_output_level_db": -0.003401390452246083,
+          "backing_only_waveform_change_db": -44.406671956474156,
+          "voice_only_output_level_db": -53.69213223960135,
+          "mix_fitted_backing_level_db": -0.644986765171759,
+          "mix_fitted_residual_voice_level_db": -14.989244599125227,
+          "mix_unexplained_level_db": -13.90199329338853
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.07156680070559553,
+        0.8219517251538826
+      ]
+    },
+    {
+      "index": 6,
+      "track": "Ben Carrigan - We'll Talk About It All Tonight",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.010344562731062152,
+          "backing_only_waveform_change_db": -40.84123433500359,
+          "voice_only_output_level_db": -6.0025111850489745,
+          "mix_fitted_backing_level_db": -0.30465389473093013,
+          "mix_fitted_residual_voice_level_db": -2.6465170329756975,
+          "mix_unexplained_level_db": -20.50506044986491
+        },
+        "75": {
+          "backing_only_output_level_db": -0.015256785248611526,
+          "backing_only_waveform_change_db": -37.319409153889964,
+          "voice_only_output_level_db": -11.966636017052739,
+          "mix_fitted_backing_level_db": -0.46108396130128415,
+          "mix_fitted_residual_voice_level_db": -4.3501722673793966,
+          "mix_unexplained_level_db": -16.983235268751283
+        },
+        "100": {
+          "backing_only_output_level_db": -0.019994830049590018,
+          "backing_only_waveform_change_db": -34.82063442172396,
+          "voice_only_output_level_db": -30.972832752670307,
+          "mix_fitted_backing_level_db": -0.6203830316372065,
+          "mix_fitted_residual_voice_level_db": -6.471586551007675,
+          "mix_unexplained_level_db": -14.484460536585285
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.06893318375871621,
+        0.5252984252246109
+      ]
+    },
+    {
+      "index": 7,
+      "track": "Bobby Nobody - Stitch Up",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.00202962551029768,
+          "backing_only_waveform_change_db": -47.219384462239105,
+          "voice_only_output_level_db": -6.017384139559806,
+          "mix_fitted_backing_level_db": -0.38090626758824486,
+          "mix_fitted_residual_voice_level_db": -3.957532710816199,
+          "mix_unexplained_level_db": -19.605497056368545
+        },
+        "75": {
+          "backing_only_output_level_db": -0.00298296304005553,
+          "backing_only_waveform_change_db": -43.69755928112548,
+          "voice_only_output_level_db": -12.030025739843245,
+          "mix_fitted_backing_level_db": -0.5778122583926228,
+          "mix_fitted_residual_voice_level_db": -6.915030850100355,
+          "mix_unexplained_level_db": -16.083671875254918
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0038952796547583883,
+          "backing_only_waveform_change_db": -41.19878454895948,
+          "voice_only_output_level_db": -42.29097841826497,
+          "mix_fitted_backing_level_db": -0.7792857815699272,
+          "mix_fitted_residual_voice_level_db": -11.434077193665777,
+          "mix_unexplained_level_db": -13.584897143088918
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.08581159025173164,
+        0.7319004158693403
+      ]
+    },
+    {
+      "index": 8,
+      "track": "Buitraker - Revo X",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.16612621678238898,
+          "backing_only_waveform_change_db": -24.317494110433305,
+          "voice_only_output_level_db": -4.475726759849811,
+          "mix_fitted_backing_level_db": -0.23927229807140976,
+          "mix_fitted_residual_voice_level_db": -1.9428910164228137,
+          "mix_unexplained_level_db": -21.629045669769695
+        },
+        "75": {
+          "backing_only_output_level_db": -0.23888145538431838,
+          "backing_only_waveform_change_db": -20.795668929319678,
+          "voice_only_output_level_db": -7.526722447034485,
+          "mix_fitted_backing_level_db": -0.36142645176180244,
+          "mix_fitted_residual_voice_level_db": -3.1060820477875533,
+          "mix_unexplained_level_db": -18.107220488656072
+        },
+        "100": {
+          "backing_only_output_level_db": -0.304249298096163,
+          "backing_only_waveform_change_db": -18.29689419715368,
+          "voice_only_output_level_db": -10.40823912710346,
+          "mix_fitted_backing_level_db": -0.4853230565467651,
+          "mix_fitted_residual_voice_level_db": -4.449489309445242,
+          "mix_unexplained_level_db": -15.608445756490072
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05434255252005259,
+        0.40086383596004826
+      ]
+    },
+    {
+      "index": 9,
+      "track": "Carlos Gonzalez - A Place For Us",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.004213332592716956,
+          "backing_only_waveform_change_db": -48.84306151570514,
+          "voice_only_output_level_db": -6.0151940993684105,
+          "mix_fitted_backing_level_db": -0.8505251915449247,
+          "mix_fitted_residual_voice_level_db": -3.0480454271406563,
+          "mix_unexplained_level_db": -17.014169424178156
+        },
+        "75": {
+          "backing_only_output_level_db": -0.006278955452826493,
+          "backing_only_waveform_change_db": -45.32123633459151,
+          "voice_only_output_level_db": -12.023992362507625,
+          "mix_fitted_backing_level_db": -1.3092057823960177,
+          "mix_fitted_residual_voice_level_db": -5.0975519127540245,
+          "mix_unexplained_level_db": -13.492344243064531
+        },
+        "100": {
+          "backing_only_output_level_db": -0.008317166234604918,
+          "backing_only_waveform_change_db": -42.82246160242551,
+          "voice_only_output_level_db": -44.09872048462851,
+          "mix_fitted_backing_level_db": -1.7934652037906513,
+          "mix_fitted_residual_voice_level_db": -7.785066573472918,
+          "mix_unexplained_level_db": -10.993569510898533
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.1865577237732797,
+        0.5919187213343189
+      ]
+    },
+    {
+      "index": 10,
+      "track": "Cristina Vane - So Easy",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0019660324151222273,
+          "backing_only_waveform_change_db": -46.05026960595687,
+          "voice_only_output_level_db": -6.002275740973442,
+          "mix_fitted_backing_level_db": -0.13392815394555657,
+          "mix_fitted_residual_voice_level_db": -5.427018113608222,
+          "mix_unexplained_level_db": -23.705240805564518
+        },
+        "75": {
+          "backing_only_output_level_db": -0.002868453598474597,
+          "backing_only_waveform_change_db": -42.528444424843244,
+          "voice_only_output_level_db": -11.962644218662168,
+          "mix_fitted_backing_level_db": -0.20167466828037672,
+          "mix_fitted_residual_voice_level_db": -10.369832580927742,
+          "mix_unexplained_level_db": -20.183415624450895
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0037170979564954644,
+          "backing_only_waveform_change_db": -40.029669692677246,
+          "voice_only_output_level_db": -30.324484372159123,
+          "mix_fitted_backing_level_db": -0.26995373513524373,
+          "mix_fitted_residual_voice_level_db": -23.00819359105926,
+          "mix_unexplained_level_db": -17.684640892284897
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.03060156727149344,
+        0.9292721721585377
+      ]
+    },
+    {
+      "index": 11,
+      "track": "Detsky Sad - Walkie Talkie",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.16731853167216798,
+          "backing_only_waveform_change_db": -22.876008034675863,
+          "voice_only_output_level_db": -6.020566102981338,
+          "mix_fitted_backing_level_db": -0.6157739221907774,
+          "mix_fitted_residual_voice_level_db": -4.374920099199923,
+          "mix_unexplained_level_db": -18.131139597912114
+        },
+        "75": {
+          "backing_only_output_level_db": -0.23568831416313676,
+          "backing_only_waveform_change_db": -19.35418285356224,
+          "voice_only_output_level_db": -12.040817618007669,
+          "mix_fitted_backing_level_db": -0.9408447624655765,
+          "mix_fitted_residual_voice_level_db": -7.819794962455827,
+          "mix_unexplained_level_db": -14.609314416798489
+        },
+        "100": {
+          "backing_only_output_level_db": -0.2931547691059952,
+          "backing_only_waveform_change_db": -16.855408121396238,
+          "voice_only_output_level_db": -49.67547221349511,
+          "mix_fitted_backing_level_db": -1.2785560350010776,
+          "mix_fitted_residual_voice_level_db": -13.613551599534386,
+          "mix_unexplained_level_db": -12.11053968463249
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.13687797649780561,
+        0.7913961017248317
+      ]
+    },
+    {
+      "index": 12,
+      "track": "Enda Reilly - Cur An Long Ag Seol",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.025086089845249255,
+          "backing_only_waveform_change_db": -33.8066149467976,
+          "voice_only_output_level_db": -5.9665732129485685,
+          "mix_fitted_backing_level_db": -0.46913543313314643,
+          "mix_fitted_residual_voice_level_db": -4.272614483996772,
+          "mix_unexplained_level_db": -17.829240352713008
+        },
+        "75": {
+          "backing_only_output_level_db": -0.036316321358956585,
+          "backing_only_waveform_change_db": -30.284789765683975,
+          "voice_only_output_level_db": -11.837506506260038,
+          "mix_fitted_backing_level_db": -0.7135604816465848,
+          "mix_fitted_residual_voice_level_db": -7.593268390822434,
+          "mix_unexplained_level_db": -14.307415171599384
+        },
+        "100": {
+          "backing_only_output_level_db": -0.04666196535189983,
+          "backing_only_waveform_change_db": -27.786015033517977,
+          "voice_only_output_level_db": -27.58370454161275,
+          "mix_fitted_backing_level_db": -0.9650634226236932,
+          "mix_fitted_residual_voice_level_db": -13.036885036985318,
+          "mix_unexplained_level_db": -11.808640439433384
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.10515703350914041,
+        0.7770765538488864
+      ]
+    },
+    {
+      "index": 13,
+      "track": "Forkupines - Semantics",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.007167481098748681,
+          "backing_only_waveform_change_db": -41.792945331941056,
+          "voice_only_output_level_db": -6.00966142953106,
+          "mix_fitted_backing_level_db": -0.522368168135107,
+          "mix_fitted_residual_voice_level_db": -4.417800406659049,
+          "mix_unexplained_level_db": -19.35476220431331
+        },
+        "75": {
+          "backing_only_output_level_db": -0.010539581817380083,
+          "backing_only_waveform_change_db": -38.27112015082743,
+          "voice_only_output_level_db": -11.989019148723834,
+          "mix_fitted_backing_level_db": -0.7958256819693843,
+          "mix_fitted_residual_voice_level_db": -7.915716727922351,
+          "mix_unexplained_level_db": -15.832937023199685
+        },
+        "100": {
+          "backing_only_output_level_db": -0.013770143797293365,
+          "backing_only_waveform_change_db": -35.77234541866143,
+          "voice_only_output_level_db": -31.228249322887613,
+          "mix_fitted_backing_level_db": -1.0781730858752587,
+          "mix_fitted_residual_voice_level_db": -13.86498241404457,
+          "mix_unexplained_level_db": -13.334162291033687
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.11673434073722407,
+        0.7973480069583255
+      ]
+    },
+    {
+      "index": 14,
+      "track": "Georgia Wonder - Siren",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.005381272035254674,
+          "backing_only_waveform_change_db": -42.46937118629623,
+          "voice_only_output_level_db": -5.990499370218495,
+          "mix_fitted_backing_level_db": -0.9134084616780046,
+          "mix_fitted_residual_voice_level_db": -3.739116884242775,
+          "mix_unexplained_level_db": -18.16095602184149
+        },
+        "75": {
+          "backing_only_output_level_db": -0.007889608340112628,
+          "backing_only_waveform_change_db": -38.9475460051826,
+          "voice_only_output_level_db": -11.904752397506575,
+          "mix_fitted_backing_level_db": -1.408855975976061,
+          "mix_fitted_residual_voice_level_db": -6.460759009289974,
+          "mix_unexplained_level_db": -14.639130840727862
+        },
+        "100": {
+          "backing_only_output_level_db": -0.01027612667452657,
+          "backing_only_waveform_change_db": -36.448771273016604,
+          "voice_only_output_level_db": -27.347103321501237,
+          "mix_fitted_backing_level_db": -1.9342827145220998,
+          "mix_fitted_residual_voice_level_db": -10.446244665514865,
+          "mix_unexplained_level_db": -12.140356108561864
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.19963909933108448,
+        0.699608412024572
+      ]
+    },
+    {
+      "index": 15,
+      "track": "Girls Under Glass - We Feel Alright",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.004335848770603048,
+          "backing_only_waveform_change_db": -48.94514394997419,
+          "voice_only_output_level_db": -5.7856077222873425,
+          "mix_fitted_backing_level_db": -0.5104581543230262,
+          "mix_fitted_residual_voice_level_db": -3.2949037968825823,
+          "mix_unexplained_level_db": -18.71572113278105
+        },
+        "75": {
+          "backing_only_output_level_db": -0.006463807304194593,
+          "backing_only_waveform_change_db": -45.42331876886056,
+          "voice_only_output_level_db": -11.15180038434794,
+          "mix_fitted_backing_level_db": -0.777396189917726,
+          "mix_fitted_residual_voice_level_db": -5.572534906303014,
+          "mix_unexplained_level_db": -15.193895951667425
+        },
+        "100": {
+          "backing_only_output_level_db": -0.00856507078577619,
+          "backing_only_waveform_change_db": -42.92454403669456,
+          "voice_only_output_level_db": -19.966063075441184,
+          "mix_fitted_backing_level_db": -1.052798686175399,
+          "mix_fitted_residual_voice_level_db": -8.668279261448271,
+          "mix_unexplained_level_db": -12.695121219501427
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.1141502525556828,
+        0.6313739378495146
+      ]
+    },
+    {
+      "index": 16,
+      "track": "Hollow Ground - Ill Fate",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.002062900315123718,
+          "backing_only_waveform_change_db": -51.843533827466544,
+          "voice_only_output_level_db": -6.020374041446727,
+          "mix_fitted_backing_level_db": -0.2824708267178625,
+          "mix_fitted_residual_voice_level_db": -4.317856545760686,
+          "mix_unexplained_level_db": -20.95284473245779
+        },
+        "75": {
+          "backing_only_output_level_db": -0.00307339621223582,
+          "backing_only_waveform_change_db": -48.32170864635292,
+          "voice_only_output_level_db": -12.035385905656987,
+          "mix_fitted_backing_level_db": -0.4272274363560894,
+          "mix_fitted_residual_voice_level_db": -7.693044784823765,
+          "mix_unexplained_level_db": -17.431019551344164
+        },
+        "100": {
+          "backing_only_output_level_db": -0.00406991227198995,
+          "backing_only_waveform_change_db": -45.82293391418692,
+          "voice_only_output_level_db": -37.049573327795095,
+          "mix_fitted_backing_level_db": -0.5744374649436164,
+          "mix_fitted_residual_voice_level_db": -13.288026699372981,
+          "mix_unexplained_level_db": -14.932244819178164
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.06399509036505592,
+        0.7834298162405363
+      ]
+    },
+    {
+      "index": 17,
+      "track": "James Elder & Mark M Thompson - The English Actor",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.006718022322460432,
+          "backing_only_waveform_change_db": -49.92379919183878,
+          "voice_only_output_level_db": -5.976828524627872,
+          "mix_fitted_backing_level_db": -0.5634575348079043,
+          "mix_fitted_residual_voice_level_db": -2.9324394489387258,
+          "mix_unexplained_level_db": -18.473235918951147
+        },
+        "75": {
+          "backing_only_output_level_db": -0.010047708124402942,
+          "backing_only_waveform_change_db": -46.401974010725155,
+          "voice_only_output_level_db": -11.859471170746192,
+          "mix_fitted_backing_level_db": -0.8595137362951522,
+          "mix_fitted_residual_voice_level_db": -4.879292828707649,
+          "mix_unexplained_level_db": -14.95141073783752
+        },
+        "100": {
+          "backing_only_output_level_db": -0.013357782615758974,
+          "backing_only_waveform_change_db": -43.90319927855916,
+          "voice_only_output_level_db": -26.86719789585237,
+          "mix_fitted_backing_level_db": -1.1660181034887418,
+          "mix_fitted_residual_voice_level_db": -7.392508611103944,
+          "mix_unexplained_level_db": -12.452636005671522
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.12562225585747963,
+        0.5730524070345826
+      ]
+    },
+    {
+      "index": 18,
+      "track": "Juliet's Rescue - Heartbeats",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": 0.00036029241753516867,
+          "backing_only_waveform_change_db": -53.92361985131465,
+          "voice_only_output_level_db": -6.010436463504219,
+          "mix_fitted_backing_level_db": -0.16561002971877545,
+          "mix_fitted_residual_voice_level_db": -4.763338228572573,
+          "mix_unexplained_level_db": -21.622723103871785
+        },
+        "75": {
+          "backing_only_output_level_db": 0.0005536224823287641,
+          "backing_only_waveform_change_db": -50.40179467020102,
+          "voice_only_output_level_db": -11.996572296015412,
+          "mix_fitted_backing_level_db": -0.24961440089887374,
+          "mix_fitted_residual_voice_level_db": -8.711156117199387,
+          "mix_unexplained_level_db": -18.100897922758158
+        },
+        "100": {
+          "backing_only_output_level_db": 0.0007557409016173289,
+          "backing_only_waveform_change_db": -47.90301993803502,
+          "voice_only_output_level_db": -32.596423029300986,
+          "mix_fitted_backing_level_db": -0.33443914926869484,
+          "mix_fitted_residual_voice_level_db": -16.151560275652134,
+          "mix_unexplained_level_db": -15.60212319059216
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.03777188435945096,
+        0.8442521765366844
+      ]
+    },
+    {
+      "index": 19,
+      "track": "Little Chicago's Finest - My Own",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0025588268948397706,
+          "backing_only_waveform_change_db": -42.58249050699941,
+          "voice_only_output_level_db": -2.193455675155242,
+          "mix_fitted_backing_level_db": -0.10633492054576033,
+          "mix_fitted_residual_voice_level_db": -1.3575751697709817,
+          "mix_unexplained_level_db": -21.970285209970655
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0036589315353523335,
+          "backing_only_waveform_change_db": -39.06066532588579,
+          "voice_only_output_level_db": -3.1919882117609615,
+          "mix_fitted_backing_level_db": -0.15999456624465613,
+          "mix_fitted_residual_voice_level_db": -2.125228669196677,
+          "mix_unexplained_level_db": -18.44846002885703
+        },
+        "100": {
+          "backing_only_output_level_db": -0.004639370361888497,
+          "backing_only_waveform_change_db": -36.56189059371979,
+          "voice_only_output_level_db": -3.9243723916352797,
+          "mix_fitted_backing_level_db": -0.21398777196812105,
+          "mix_fitted_residual_voice_level_db": -2.967362600170121,
+          "mix_unexplained_level_db": -15.949685296691031
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.02433525708509239,
+        0.2893890915225176
+      ]
+    },
+    {
+      "index": 20,
+      "track": "Louis Cressy Band - Good Time",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.034354823717519446,
+          "backing_only_waveform_change_db": -36.637881232758815,
+          "voice_only_output_level_db": -6.0204884111236545,
+          "mix_fitted_backing_level_db": -0.4198136624052372,
+          "mix_fitted_residual_voice_level_db": -4.105248436290703,
+          "mix_unexplained_level_db": -19.102886997175776
+        },
+        "75": {
+          "backing_only_output_level_db": -0.05091988631596899,
+          "backing_only_waveform_change_db": -33.116056051645195,
+          "voice_only_output_level_db": -12.038433904757408,
+          "mix_fitted_backing_level_db": -0.6375831596630206,
+          "mix_fitted_residual_voice_level_db": -7.22947434194105,
+          "mix_unexplained_level_db": -15.581061816062151
+        },
+        "100": {
+          "backing_only_output_level_db": -0.06707007628481416,
+          "backing_only_waveform_change_db": -30.617281319479194,
+          "voice_only_output_level_db": -40.29919502789102,
+          "mix_fitted_backing_level_db": -0.8609532113264342,
+          "mix_fitted_residual_voice_level_db": -12.156049579794278,
+          "mix_unexplained_level_db": -13.082287083896153
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.09436679101653223,
+        0.7532838830953663
+      ]
+    },
+    {
+      "index": 21,
+      "track": "Lyndsey Ollard - Catching Up",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.010587677380054467,
+          "backing_only_waveform_change_db": -40.91797063307241,
+          "voice_only_output_level_db": -5.9299675596533685,
+          "mix_fitted_backing_level_db": -0.18337999323422394,
+          "mix_fitted_residual_voice_level_db": -4.974703260699937,
+          "mix_unexplained_level_db": -20.377325423473565
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0156265882124272,
+          "backing_only_waveform_change_db": -37.39614545195878,
+          "voice_only_output_level_db": -11.661980045728079,
+          "mix_fitted_backing_level_db": -0.276542572783108,
+          "mix_fitted_residual_voice_level_db": -9.219175722642829,
+          "mix_unexplained_level_db": -16.855500242359938
+        },
+        "100": {
+          "backing_only_output_level_db": -0.02049474111441852,
+          "backing_only_waveform_change_db": -34.89737071979278,
+          "voice_only_output_level_db": -23.313061849599315,
+          "mix_fitted_backing_level_db": -0.3707152334377661,
+          "mix_fitted_residual_voice_level_db": -17.85831549176309,
+          "mix_unexplained_level_db": -14.35672551019394
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.04178219071000531,
+        0.8720370553461326
+      ]
+    },
+    {
+      "index": 22,
+      "track": "M.E.R.C. Music - Knockout",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.25536879069873614,
+          "backing_only_waveform_change_db": -22.83944829710162,
+          "voice_only_output_level_db": -5.977894492425158,
+          "mix_fitted_backing_level_db": -0.734072440885494,
+          "mix_fitted_residual_voice_level_db": -3.5245027451241495,
+          "mix_unexplained_level_db": -17.784854569879755
+        },
+        "75": {
+          "backing_only_output_level_db": -0.37042716348278515,
+          "backing_only_waveform_change_db": -19.317623115987995,
+          "voice_only_output_level_db": -11.844810235091572,
+          "mix_fitted_backing_level_db": -1.1257651560994213,
+          "mix_fitted_residual_voice_level_db": -6.02595586695701,
+          "mix_unexplained_level_db": -14.263029388766128
+        },
+        "100": {
+          "backing_only_output_level_db": -0.4759975074921511,
+          "backing_only_waveform_change_db": -16.818848383821997,
+          "voice_only_output_level_db": -25.577024867104026,
+          "mix_fitted_backing_level_db": -1.5359589631826047,
+          "mix_fitted_residual_voice_level_db": -9.55314030641128,
+          "mix_unexplained_level_db": -11.764254656600128
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.16208097379049435,
+        0.6670776245863238
+      ]
+    },
+    {
+      "index": 23,
+      "track": "Moosmusic - Big Dummy Shake",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.06380126266003872,
+          "backing_only_waveform_change_db": -30.72387637689639,
+          "voice_only_output_level_db": -6.001226521111179,
+          "mix_fitted_backing_level_db": -0.4135428053248261,
+          "mix_fitted_residual_voice_level_db": -5.29451142235337,
+          "mix_unexplained_level_db": -19.975548310779907
+        },
+        "75": {
+          "backing_only_output_level_db": -0.093238974569406,
+          "backing_only_waveform_change_db": -27.20205119578276,
+          "voice_only_output_level_db": -11.952077251949847,
+          "mix_fitted_backing_level_db": -0.6279399343375505,
+          "mix_fitted_residual_voice_level_db": -10.023025742991727,
+          "mix_unexplained_level_db": -16.453723129666283
+        },
+        "100": {
+          "backing_only_output_level_db": -0.1209871591501103,
+          "backing_only_waveform_change_db": -24.703276463616763,
+          "voice_only_output_level_db": -29.135998301448872,
+          "mix_fitted_backing_level_db": -0.8477633306075989,
+          "mix_fitted_residual_voice_level_db": -21.190921955500936,
+          "mix_unexplained_level_db": -13.954948397500285
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.0929905050255189,
+        0.9128125647899124
+      ]
+    },
+    {
+      "index": 24,
+      "track": "Motor Tapes - Shore",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.018339149537754666,
+          "backing_only_waveform_change_db": -43.85457365302956,
+          "voice_only_output_level_db": -5.996926806103755,
+          "mix_fitted_backing_level_db": -0.03466269727954947,
+          "mix_fitted_residual_voice_level_db": -0.061789545770092116,
+          "mix_unexplained_level_db": -40.45516088591883
+        },
+        "75": {
+          "backing_only_output_level_db": -0.027402907896134466,
+          "backing_only_waveform_change_db": -40.332748471915934,
+          "voice_only_output_level_db": -11.955231014478196,
+          "mix_fitted_backing_level_db": -0.05204605734151684,
+          "mix_fitted_residual_voice_level_db": -0.09284993829144936,
+          "mix_unexplained_level_db": -36.9333357048052
+        },
+        "100": {
+          "backing_only_output_level_db": -0.03639547828648223,
+          "backing_only_waveform_change_db": -37.833973739749936,
+          "voice_only_output_level_db": -32.224743648679166,
+          "mix_fitted_backing_level_db": -0.06946427707810657,
+          "mix_fitted_residual_voice_level_db": -0.12402180025855344,
+          "mix_unexplained_level_db": -34.434560972639204
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.007965476556812392,
+        0.014177082558310955
+      ]
+    },
+    {
+      "index": 25,
+      "track": "Mu - Too Bright",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0013347092842292548,
+          "backing_only_waveform_change_db": -48.324180114478764,
+          "voice_only_output_level_db": -6.021010038411612,
+          "mix_fitted_backing_level_db": -0.2042105119073018,
+          "mix_fitted_residual_voice_level_db": -5.313655630209228,
+          "mix_unexplained_level_db": -22.12641624683708
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0019542857719431882,
+          "backing_only_waveform_change_db": -44.802354933365145,
+          "voice_only_output_level_db": -12.042357255886113,
+          "mix_fitted_backing_level_db": -0.3081448683698988,
+          "mix_fitted_residual_voice_level_db": -10.07260668715343,
+          "mix_unexplained_level_db": -18.604591065723458
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0025419925331106887,
+          "backing_only_waveform_change_db": -42.303580201199146,
+          "voice_only_output_level_db": -55.52376991755683,
+          "mix_fitted_backing_level_db": -0.41333796857242305,
+          "mix_fitted_residual_voice_level_db": -21.432712970833233,
+          "mix_unexplained_level_db": -16.105816333557456
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.046472766028699077,
+        0.9152061505981264
+      ]
+    },
+    {
+      "index": 26,
+      "track": "Nerve 9 - Pray For The Rain",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.008324572003930504,
+          "backing_only_waveform_change_db": -46.65962189281835,
+          "voice_only_output_level_db": -6.010955466237423,
+          "mix_fitted_backing_level_db": -0.5258990085469505,
+          "mix_fitted_residual_voice_level_db": -3.5087852694357267,
+          "mix_unexplained_level_db": -18.453454225878318
+        },
+        "75": {
+          "backing_only_output_level_db": -0.01242235990716855,
+          "backing_only_waveform_change_db": -43.13779671170472,
+          "voice_only_output_level_db": -11.997631080096802,
+          "mix_fitted_backing_level_db": -0.8012919459960748,
+          "mix_fitted_residual_voice_level_db": -5.994539637079308,
+          "mix_unexplained_level_db": -14.93162904476469
+        },
+        "100": {
+          "backing_only_output_level_db": -0.016476979396984434,
+          "backing_only_waveform_change_db": -40.639021979538725,
+          "voice_only_output_level_db": -32.45013239903126,
+          "mix_fitted_backing_level_db": -1.0857031435047952,
+          "mix_fitted_residual_voice_level_db": -9.490382496814297,
+          "mix_unexplained_level_db": -12.43285431259869
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.11749973834564822,
+        0.6646634629465288
+      ]
+    },
+    {
+      "index": 27,
+      "track": "PR - Happy Daze",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.03278556026770345,
+          "backing_only_waveform_change_db": -31.17674600633485,
+          "voice_only_output_level_db": -5.990593783252853,
+          "mix_fitted_backing_level_db": -0.060986702914866395,
+          "mix_fitted_residual_voice_level_db": -0.6562891207482545,
+          "mix_unexplained_level_db": -27.894941267312742
+        },
+        "75": {
+          "backing_only_output_level_db": -0.04675989594478082,
+          "backing_only_waveform_change_db": -27.65492082522122,
+          "voice_only_output_level_db": -11.927001252048399,
+          "mix_fitted_backing_level_db": -0.09164138812478075,
+          "mix_fitted_residual_voice_level_db": -1.0040173468021778,
+          "mix_unexplained_level_db": -24.373116086199115
+        },
+        "100": {
+          "backing_only_output_level_db": -0.05910025257444933,
+          "backing_only_waveform_change_db": -25.156146093055224,
+          "voice_only_output_level_db": -30.11389545505959,
+          "mix_fitted_backing_level_db": -0.12240464470366981,
+          "mix_fitted_residual_voice_level_db": -1.3662490633243498,
+          "mix_unexplained_level_db": -21.874341354033117
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.013993523073788003,
+        0.1455482436225323
+      ]
+    },
+    {
+      "index": 28,
+      "track": "PR - Oh No",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": 0.000482450031090119,
+          "backing_only_waveform_change_db": -49.92722803266486,
+          "voice_only_output_level_db": -6.017310456828451,
+          "mix_fitted_backing_level_db": -0.02186524140293442,
+          "mix_fitted_residual_voice_level_db": -1.1808666146070377,
+          "mix_unexplained_level_db": -34.75655526378152
+        },
+        "75": {
+          "backing_only_output_level_db": 0.000756771922754535,
+          "backing_only_waveform_change_db": -46.40540285155123,
+          "voice_only_output_level_db": -12.031104193027407,
+          "mix_fitted_backing_level_db": -0.03281853755607592,
+          "mix_fitted_residual_voice_level_db": -1.8375257377405116,
+          "mix_unexplained_level_db": -31.234730082667895
+        },
+        "100": {
+          "backing_only_output_level_db": 0.001053152515839232,
+          "backing_only_waveform_change_db": -43.90662811938523,
+          "voice_only_output_level_db": -50.44383511970211,
+          "mix_fitted_backing_level_db": -0.04378566374875002,
+          "mix_fitted_residual_voice_level_db": -2.5479187293297016,
+          "mix_unexplained_level_db": -28.735955350501897
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.005028326259938699,
+        0.2542314519440216
+      ]
+    },
+    {
+      "index": 29,
+      "track": "Punkdisco - Oral Hygiene",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0023946031177704426,
+          "backing_only_waveform_change_db": -46.342712591555696,
+          "voice_only_output_level_db": -5.964396495752759,
+          "mix_fitted_backing_level_db": -0.13182381208380636,
+          "mix_fitted_residual_voice_level_db": -4.389621932267521,
+          "mix_unexplained_level_db": -22.68734478488831
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0035167287874907217,
+          "backing_only_waveform_change_db": -42.82088741044208,
+          "voice_only_output_level_db": -11.8224002003691,
+          "mix_fitted_backing_level_db": -0.19849363684506408,
+          "mix_fitted_residual_voice_level_db": -7.852616526769856,
+          "mix_unexplained_level_db": -19.165519603774683
+        },
+        "100": {
+          "backing_only_output_level_db": -0.004588685086304114,
+          "backing_only_waveform_change_db": -40.322112678276085,
+          "voice_only_output_level_db": -26.779562765662384,
+          "mix_fitted_backing_level_db": -0.26567915650581025,
+          "mix_fitted_residual_voice_level_db": -13.699078351308412,
+          "mix_unexplained_level_db": -16.666744871608685
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.03012438073117354,
+        0.7934400677703016
+      ]
+    },
+    {
+      "index": 30,
+      "track": "Raft Monk - Tiring",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.08493334964465998,
+          "backing_only_waveform_change_db": -27.53513514614449,
+          "voice_only_output_level_db": -5.886019747701318,
+          "mix_fitted_backing_level_db": -0.4197134042016132,
+          "mix_fitted_residual_voice_level_db": -3.2093275266931447,
+          "mix_unexplained_level_db": -19.3888531077751
+        },
+        "75": {
+          "backing_only_output_level_db": -0.12211770543520879,
+          "backing_only_waveform_change_db": -24.013309965030864,
+          "voice_only_output_level_db": -11.5087035731574,
+          "mix_fitted_backing_level_db": -0.6374289547168295,
+          "mix_fitted_residual_voice_level_db": -5.4064581714021624,
+          "mix_unexplained_level_db": -15.867027926661475
+        },
+        "100": {
+          "backing_only_output_level_db": -0.1556512272453481,
+          "backing_only_waveform_change_db": -21.514535232864866,
+          "voice_only_output_level_db": -22.21542388664541,
+          "mix_fitted_backing_level_db": -0.8607422493797211,
+          "mix_fitted_residual_voice_level_db": -8.354712135860527,
+          "mix_unexplained_level_db": -13.368253194495473
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.09434479482812705,
+        0.6178231353328248
+      ]
+    },
+    {
+      "index": 31,
+      "track": "Sambasevam Shanmugam - Kaathaadi",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.08050944310781087,
+          "backing_only_waveform_change_db": -25.304892426047907,
+          "voice_only_output_level_db": -6.001958184090106,
+          "mix_fitted_backing_level_db": -0.19997611595633763,
+          "mix_fitted_residual_voice_level_db": -5.042461418534491,
+          "mix_unexplained_level_db": -21.488471727122665
+        },
+        "75": {
+          "backing_only_output_level_db": -0.1114681430082094,
+          "backing_only_waveform_change_db": -21.78306724493428,
+          "voice_only_output_level_db": -11.958919296027226,
+          "mix_fitted_backing_level_db": -0.3017176269106753,
+          "mix_fitted_residual_voice_level_db": -9.38580166122032,
+          "mix_unexplained_level_db": -17.966646546009045
+        },
+        "100": {
+          "backing_only_output_level_db": -0.13603914947023305,
+          "backing_only_waveform_change_db": -19.284292512768282,
+          "voice_only_output_level_db": -29.842578607906063,
+          "mix_fitted_backing_level_db": -0.4046650182942312,
+          "mix_fitted_residual_voice_level_db": -18.474620754536623,
+          "mix_unexplained_level_db": -15.467871813843043
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.04552018376070097,
+        0.8808020017153287
+      ]
+    },
+    {
+      "index": 32,
+      "track": "Secretariat - Borderline",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.004460804351140695,
+          "backing_only_waveform_change_db": -48.19670607002757,
+          "voice_only_output_level_db": -6.004953419667762,
+          "mix_fitted_backing_level_db": -0.6657013478635526,
+          "mix_fitted_residual_voice_level_db": -3.2047471985933393,
+          "mix_unexplained_level_db": -18.05314489603344
+        },
+        "75": {
+          "backing_only_output_level_db": -0.006643512927344794,
+          "backing_only_waveform_change_db": -44.67488088891394,
+          "voice_only_output_level_db": -11.97720404981875,
+          "mix_fitted_backing_level_db": -1.0187168351863696,
+          "mix_fitted_residual_voice_level_db": -5.397612358912555,
+          "mix_unexplained_level_db": -14.531319714919817
+        },
+        "100": {
+          "backing_only_output_level_db": -0.008794362024235931,
+          "backing_only_waveform_change_db": -42.17610615674794,
+          "voice_only_output_level_db": -31.742529031425075,
+          "mix_fitted_backing_level_db": -1.3866897755485645,
+          "mix_fitted_residual_voice_level_db": -8.338158384851877,
+          "mix_unexplained_level_db": -12.03254498275382
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.14755668123684368,
+        0.6170940801288929
+      ]
+    },
+    {
+      "index": 33,
+      "track": "Secretariat - Over The Top",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.010279837585120615,
+          "backing_only_waveform_change_db": -37.44266593063399,
+          "voice_only_output_level_db": -6.004915513912556,
+          "mix_fitted_backing_level_db": -0.25015905349361733,
+          "mix_fitted_residual_voice_level_db": -4.801485517816536,
+          "mix_unexplained_level_db": -21.02860615871599
+        },
+        "75": {
+          "backing_only_output_level_db": -0.014839926869522697,
+          "backing_only_waveform_change_db": -33.920840749520366,
+          "voice_only_output_level_db": -11.976576098085435,
+          "mix_fitted_backing_level_db": -0.37799328106553615,
+          "mix_fitted_residual_voice_level_db": -8.801573300013276,
+          "mix_unexplained_level_db": -17.506780977602368
+        },
+        "100": {
+          "backing_only_output_level_db": -0.019011794573500995,
+          "backing_only_waveform_change_db": -31.422066017354368,
+          "voice_only_output_level_db": -31.61419763385404,
+          "mix_fitted_backing_level_db": -0.507737042147816,
+          "mix_fitted_residual_voice_level_db": -16.4387113509807,
+          "mix_unexplained_level_db": -15.00800624543637
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05677968085886859,
+        0.8493169395197518
+      ]
+    },
+    {
+      "index": 34,
+      "track": "Side Effects Project - Sing With Me",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0065608134615131,
+          "backing_only_waveform_change_db": -39.182296925227334,
+          "voice_only_output_level_db": -6.010564122996048,
+          "mix_fitted_backing_level_db": -0.2684751057012197,
+          "mix_fitted_residual_voice_level_db": -5.249712807684428,
+          "mix_unexplained_level_db": -21.180013579196924
+        },
+        "75": {
+          "backing_only_output_level_db": -0.009450864816047927,
+          "backing_only_waveform_change_db": -35.66047174411371,
+          "voice_only_output_level_db": -11.995242395063547,
+          "mix_fitted_backing_level_db": -0.405890072497603,
+          "mix_fitted_residual_voice_level_db": -9.907676411614005,
+          "mix_unexplained_level_db": -17.6581883980833
+        },
+        "100": {
+          "backing_only_output_level_db": -0.012079967670806411,
+          "backing_only_waveform_change_db": -33.16169701194771,
+          "voice_only_output_level_db": -32.102097188539325,
+          "mix_fitted_backing_level_db": -0.5455140041022285,
+          "mix_fitted_residual_voice_level_db": -20.648176415782057,
+          "mix_unexplained_level_db": -15.159413665917302
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.060873058263566926,
+        0.9071907679299389
+      ]
+    },
+    {
+      "index": 35,
+      "track": "Signe Jakobsen - What Have You Done To Me",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.004815481034778323,
+          "backing_only_waveform_change_db": -46.78424238685315,
+          "voice_only_output_level_db": -6.019063140815767,
+          "mix_fitted_backing_level_db": -0.3504023263035576,
+          "mix_fitted_residual_voice_level_db": -4.714568179341382,
+          "mix_unexplained_level_db": -19.96401675977024
+        },
+        "75": {
+          "backing_only_output_level_db": -0.00715681305037052,
+          "backing_only_waveform_change_db": -43.262417205739524,
+          "voice_only_output_level_db": -12.035855551432153,
+          "mix_fitted_backing_level_db": -0.5310510439460997,
+          "mix_fitted_residual_voice_level_db": -8.596345581272391,
+          "mix_unexplained_level_db": -16.442191578656615
+        },
+        "100": {
+          "backing_only_output_level_db": -0.00945377416205855,
+          "backing_only_waveform_change_db": -40.763642473573526,
+          "voice_only_output_level_db": -45.48802637196057,
+          "mix_fitted_backing_level_db": -0.7155368293852026,
+          "mix_fitted_residual_voice_level_db": -15.796014799757284,
+          "mix_unexplained_level_db": -13.943416846490615
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.0790773415170566,
+        0.837744562413892
+      ]
+    },
+    {
+      "index": 36,
+      "track": "Skelpolu - Resurrection",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.007009071038472923,
+          "backing_only_waveform_change_db": -43.83669536167253,
+          "voice_only_output_level_db": -5.947406500952093,
+          "mix_fitted_backing_level_db": -0.11596053068485776,
+          "mix_fitted_residual_voice_level_db": -0.9090463020566673,
+          "mix_unexplained_level_db": -22.54448468719863
+        },
+        "75": {
+          "backing_only_output_level_db": -0.010382888549836138,
+          "backing_only_waveform_change_db": -40.314870180558906,
+          "voice_only_output_level_db": -11.779088102424955,
+          "mix_fitted_backing_level_db": -0.1745265579115361,
+          "mix_fitted_residual_voice_level_db": -1.4019296794931408,
+          "mix_unexplained_level_db": -19.022659506085006
+        },
+        "100": {
+          "backing_only_output_level_db": -0.013669283222236171,
+          "backing_only_waveform_change_db": -37.81609544839291,
+          "voice_only_output_level_db": -27.28032743660997,
+          "mix_fitted_backing_level_db": -0.23349015834536208,
+          "mix_fitted_residual_voice_level_db": -1.924473390869585,
+          "mix_unexplained_level_db": -16.523884773919008
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.026523454962095735,
+        0.1987347090689125
+      ]
+    },
+    {
+      "index": 37,
+      "track": "Speak Softly - Broken Man",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.008465748435055235,
+          "backing_only_waveform_change_db": -40.1419164373806,
+          "voice_only_output_level_db": -6.017274341413587,
+          "mix_fitted_backing_level_db": -0.28802855230694635,
+          "mix_fitted_residual_voice_level_db": -3.0665999819760117,
+          "mix_unexplained_level_db": -20.81950216130803
+        },
+        "75": {
+          "backing_only_output_level_db": -0.012388658118654606,
+          "backing_only_waveform_change_db": -36.62009125626698,
+          "voice_only_output_level_db": -12.031108915783816,
+          "mix_fitted_backing_level_db": -0.43570554913096854,
+          "mix_fitted_residual_voice_level_db": -5.132824299885511,
+          "mix_unexplained_level_db": -17.297676980194403
+        },
+        "100": {
+          "backing_only_output_level_db": -0.016104163727712343,
+          "backing_only_waveform_change_db": -34.121316524100976,
+          "voice_only_output_level_db": -53.292036146034576,
+          "mix_fitted_backing_level_db": -0.5859368321954712,
+          "mix_fitted_residual_voice_level_db": -7.849257196080525,
+          "mix_unexplained_level_db": -14.798902248028405
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.0652334600483762,
+        0.5949234148183147
+      ]
+    },
+    {
+      "index": 38,
+      "track": "Speak Softly - Like Horses",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.11719735474167542,
+          "backing_only_waveform_change_db": -24.15749913487447,
+          "voice_only_output_level_db": -5.981952454251225,
+          "mix_fitted_backing_level_db": -0.3721949477300468,
+          "mix_fitted_residual_voice_level_db": -2.1285412430538004,
+          "mix_unexplained_level_db": -19.471205828083317
+        },
+        "75": {
+          "backing_only_output_level_db": -0.16399771241070132,
+          "backing_only_waveform_change_db": -20.635673953760847,
+          "voice_only_output_level_db": -11.870242693504224,
+          "mix_fitted_backing_level_db": -0.5644492512039174,
+          "mix_fitted_residual_voice_level_db": -3.426937933547392,
+          "mix_unexplained_level_db": -15.949380646969693
+        },
+        "100": {
+          "backing_only_output_level_db": -0.20256414366911682,
+          "backing_only_waveform_change_db": -18.136899221594845,
+          "voice_only_output_level_db": -26.53206444919027,
+          "mix_fitted_backing_level_db": -0.7610554362787929,
+          "mix_fitted_residual_voice_level_db": -4.954124109869295,
+          "mix_unexplained_level_db": -13.450605914803692
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.08389083452472215,
+        0.4346807234560398
+      ]
+    },
+    {
+      "index": 39,
+      "track": "The Doppler Shift - Atrophy",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.003582646883596898,
+          "backing_only_waveform_change_db": -52.98626663468835,
+          "voice_only_output_level_db": -3.766945968136268,
+          "mix_fitted_backing_level_db": -0.34839759096789114,
+          "mix_fitted_residual_voice_level_db": -3.0884913694900034,
+          "mix_unexplained_level_db": -19.201119943682837
+        },
+        "75": {
+          "backing_only_output_level_db": -0.005358682628294335,
+          "backing_only_waveform_change_db": -49.46444145357472,
+          "voice_only_output_level_db": -6.059259521123629,
+          "mix_fitted_backing_level_db": -0.5279809327558747,
+          "mix_fitted_residual_voice_level_db": -5.174527632333401,
+          "mix_unexplained_level_db": -15.679294762569212
+        },
+        "100": {
+          "backing_only_output_level_db": -0.007124508059489629,
+          "backing_only_waveform_change_db": -46.965666721408724,
+          "voice_only_output_level_db": -8.125263005278386,
+          "mix_fitted_backing_level_db": -0.711355740944136,
+          "mix_fitted_residual_voice_level_db": -7.92542858391334,
+          "mix_unexplained_level_db": -13.180520030403214
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.07863393432090665,
+        0.5984602254601027
+      ]
+    },
+    {
+      "index": 40,
+      "track": "The Easton Ellises (Baumi) - SDRNR",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.270878901166638,
+          "backing_only_waveform_change_db": -21.518475012239897,
+          "voice_only_output_level_db": -6.004047648043623,
+          "mix_fitted_backing_level_db": -0.5962576716917324,
+          "mix_fitted_residual_voice_level_db": -3.2061255224632346,
+          "mix_unexplained_level_db": -18.497056416632866
+        },
+        "75": {
+          "backing_only_output_level_db": -0.3877507822187195,
+          "backing_only_waveform_change_db": -17.996649831126273,
+          "voice_only_output_level_db": -11.968627581390738,
+          "mix_fitted_backing_level_db": -0.910473022859613,
+          "mix_fitted_residual_voice_level_db": -5.400273806214097,
+          "mix_unexplained_level_db": -14.975231235519237
+        },
+        "100": {
+          "backing_only_output_level_db": -0.4906824618619048,
+          "backing_only_waveform_change_db": -15.497875098960272,
+          "voice_only_output_level_db": -30.461549980875905,
+          "mix_fitted_backing_level_db": -1.2364832521712452,
+          "mix_fitted_residual_voice_level_db": -8.343137381611857,
+          "mix_unexplained_level_db": -12.476456503353239
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.1326870371658529,
+        0.6173135096970881
+      ]
+    },
+    {
+      "index": 41,
+      "track": "The Easton Ellises - Falcon 69",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.4751658181573085,
+          "backing_only_waveform_change_db": -17.242102911295984,
+          "voice_only_output_level_db": -6.004748072443956,
+          "mix_fitted_backing_level_db": -0.6434714551687832,
+          "mix_fitted_residual_voice_level_db": -4.0132310990461555,
+          "mix_unexplained_level_db": -17.794041930220242
+        },
+        "75": {
+          "backing_only_output_level_db": -0.6616054895622938,
+          "backing_only_waveform_change_db": -13.720277730182362,
+          "voice_only_output_level_db": -11.97931220558518,
+          "mix_fitted_backing_level_db": -0.9840138047623282,
+          "mix_fitted_residual_voice_level_db": -7.032889158762452,
+          "mix_unexplained_level_db": -14.272216749106617
+        },
+        "100": {
+          "backing_only_output_level_db": -0.8067842033675368,
+          "backing_only_waveform_change_db": -11.221502998016362,
+          "voice_only_output_level_db": -32.489651987508296,
+          "mix_fitted_backing_level_db": -1.3384543399020996,
+          "mix_fitted_residual_voice_level_db": -11.700737007978198,
+          "mix_unexplained_level_db": -11.773442016940619
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.14280963071894132,
+        0.7400061054079824
+      ]
+    },
+    {
+      "index": 42,
+      "track": "The Long Wait - Dark Horses",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.005453086018023086,
+          "backing_only_waveform_change_db": -39.73472706242666,
+          "voice_only_output_level_db": -5.994806563821377,
+          "mix_fitted_backing_level_db": -0.45830486192940195,
+          "mix_fitted_residual_voice_level_db": -4.052250072267646,
+          "mix_unexplained_level_db": -19.616808347683968
+        },
+        "75": {
+          "backing_only_output_level_db": -0.007835324024855348,
+          "backing_only_waveform_change_db": -36.21290188131304,
+          "voice_only_output_level_db": -11.929102348532814,
+          "mix_fitted_backing_level_db": -0.6968566154607825,
+          "mix_fitted_residual_voice_level_db": -7.115960268513138,
+          "mix_unexplained_level_db": -16.094983166570344
+        },
+        "100": {
+          "backing_only_output_level_db": -0.009987505281271734,
+          "backing_only_waveform_change_db": -33.71412714914704,
+          "voice_only_output_level_db": -28.602800267945558,
+          "mix_fitted_backing_level_db": -0.9421454880582436,
+          "mix_fitted_residual_voice_level_db": -11.891487671873865,
+          "mix_unexplained_level_db": -13.596208434404344
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.10279285061146086,
+        0.7456535874862208
+      ]
+    },
+    {
+      "index": 43,
+      "track": "The Mountaineering Club - Mallory",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0028946570412486097,
+          "backing_only_waveform_change_db": -49.035698825345634,
+          "voice_only_output_level_db": -5.99281268811095,
+          "mix_fitted_backing_level_db": -0.1969928720283172,
+          "mix_fitted_residual_voice_level_db": -4.332691344393506,
+          "mix_unexplained_level_db": -21.541633762730186
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0043019980881855435,
+          "backing_only_waveform_change_db": -45.51387364423201,
+          "voice_only_output_level_db": -11.935285665351017,
+          "mix_fitted_backing_level_db": -0.297190439235766,
+          "mix_fitted_residual_voice_level_db": -7.725898356426789,
+          "mix_unexplained_level_db": -18.019808581616562
+        },
+        "100": {
+          "backing_only_output_level_db": -0.005682647033635354,
+          "backing_only_waveform_change_db": -43.01509891206601,
+          "voice_only_output_level_db": -30.432574600698228,
+          "mix_fitted_backing_level_db": -0.3985573549753286,
+          "mix_fitted_residual_voice_level_db": -13.371690822947365,
+          "mix_unexplained_level_db": -15.521033849450562
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.044848785469639545,
+        0.7855058465978972
+      ]
+    },
+    {
+      "index": 44,
+      "track": "The Sunshine Garcia Band - For I Am The Moon",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.03619974689361436,
+          "backing_only_waveform_change_db": -30.958459097751252,
+          "voice_only_output_level_db": -5.979695726478119,
+          "mix_fitted_backing_level_db": -0.26145310535219135,
+          "mix_fitted_residual_voice_level_db": -4.892131091612982,
+          "mix_unexplained_level_db": -20.501758181478472
+        },
+        "75": {
+          "backing_only_output_level_db": -0.05176911564735079,
+          "backing_only_waveform_change_db": -27.436633916637625,
+          "voice_only_output_level_db": -11.870050666775093,
+          "mix_fitted_backing_level_db": -0.3951913746822526,
+          "mix_fitted_residual_voice_level_db": -9.018640123698635,
+          "mix_unexplained_level_db": -16.979933000364845
+        },
+        "100": {
+          "backing_only_output_level_db": -0.06562618619702766,
+          "backing_only_waveform_change_db": -24.937859184471627,
+          "voice_only_output_level_db": -27.060383102457877,
+          "mix_fitted_backing_level_db": -0.5310210814073856,
+          "mix_fitted_residual_voice_level_db": -17.156152530046423,
+          "mix_unexplained_level_db": -14.481158268198847
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05930476115425335,
+        0.8612629762762531
+      ]
+    },
+    {
+      "index": 45,
+      "track": "Timboz - Pony",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.0009106842762762205,
+          "backing_only_waveform_change_db": -49.35809936844194,
+          "voice_only_output_level_db": -6.011465246287706,
+          "mix_fitted_backing_level_db": -0.14756164654645934,
+          "mix_fitted_residual_voice_level_db": -3.2483855848145815,
+          "mix_unexplained_level_db": -22.567685230373364
+        },
+        "75": {
+          "backing_only_output_level_db": -0.0013283262528591532,
+          "backing_only_waveform_change_db": -45.836274187328314,
+          "voice_only_output_level_db": -11.999074150515758,
+          "mix_fitted_backing_level_db": -0.22229332096720633,
+          "mix_fitted_residual_voice_level_db": -5.482066771467057,
+          "mix_unexplained_level_db": -19.045860049259737
+        },
+        "100": {
+          "backing_only_output_level_db": -0.0017208232300738697,
+          "backing_only_waveform_change_db": -43.337499455162316,
+          "voice_only_output_level_db": -32.428133445564036,
+          "mix_fitted_backing_level_db": -0.2976735560388588,
+          "mix_fitted_residual_voice_level_db": -8.496807968375208,
+          "mix_unexplained_level_db": -16.54708531709374
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.03369033758829539,
+        0.6240244515032934
+      ]
+    },
+    {
+      "index": 46,
+      "track": "Tom McKenzie - Directions",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -3.752788771618169e-05,
+          "backing_only_waveform_change_db": -51.75857216702045,
+          "voice_only_output_level_db": -6.007776123208801,
+          "mix_fitted_backing_level_db": -0.1537527284917186,
+          "mix_fitted_residual_voice_level_db": -4.100893929552854,
+          "mix_unexplained_level_db": -22.20873990437228
+        },
+        "75": {
+          "backing_only_output_level_db": -3.456500580093136e-05,
+          "backing_only_waveform_change_db": -48.23674698590683,
+          "voice_only_output_level_db": -11.995870216999515,
+          "mix_fitted_backing_level_db": -0.23166190206988074,
+          "mix_fitted_residual_voice_level_db": -7.22011777663234,
+          "mix_unexplained_level_db": -18.686914723258653
+        },
+        "100": {
+          "backing_only_output_level_db": -1.7119386485205886e-05,
+          "backing_only_waveform_change_db": -45.73797225374083,
+          "voice_only_output_level_db": -35.68438530858407,
+          "mix_fitted_backing_level_db": -0.31027622138903327,
+          "mix_fitted_residual_voice_level_db": -12.134067528357653,
+          "mix_unexplained_level_db": -16.188139991092655
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.03509137389848509,
+        0.7526587088177059
+      ]
+    },
+    {
+      "index": 47,
+      "track": "Triviul feat. The Fiend - Widow",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.05320399263734993,
+          "backing_only_waveform_change_db": -31.752102676096307,
+          "voice_only_output_level_db": -6.009042332658005,
+          "mix_fitted_backing_level_db": -0.7609830083893233,
+          "mix_fitted_residual_voice_level_db": -4.8001087701736,
+          "mix_unexplained_level_db": -18.533268152044162
+        },
+        "75": {
+          "backing_only_output_level_db": -0.07783662602815729,
+          "backing_only_waveform_change_db": -28.230277494982687,
+          "voice_only_output_level_db": -11.992629448669714,
+          "mix_fitted_backing_level_db": -1.1680303008767605,
+          "mix_fitted_residual_voice_level_db": -8.798300627193816,
+          "mix_unexplained_level_db": -15.011442970930538
+        },
+        "100": {
+          "backing_only_output_level_db": -0.1011247529993117,
+          "backing_only_waveform_change_db": -25.73150276281669,
+          "voice_only_output_level_db": -32.659755345700916,
+          "mix_fitted_backing_level_db": -1.5950949910262096,
+          "mix_fitted_residual_voice_level_db": -16.42820341729697,
+          "mix_unexplained_level_db": -12.51266823876454
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.16776639090689716,
+        0.8491345372771593
+      ]
+    },
+    {
+      "index": 48,
+      "track": "We Fell From The Sky - Not You",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": 0.0021801667412006476,
+          "backing_only_waveform_change_db": -53.21235059716392,
+          "voice_only_output_level_db": -6.011585025257881,
+          "mix_fitted_backing_level_db": -0.22458449135613553,
+          "mix_fitted_residual_voice_level_db": -2.9312752009400773,
+          "mix_unexplained_level_db": -21.56364821076696
+        },
+        "75": {
+          "backing_only_output_level_db": 0.003285374084930002,
+          "backing_only_waveform_change_db": -49.69052541605029,
+          "voice_only_output_level_db": -12.008203351715494,
+          "mix_fitted_backing_level_db": -0.3390925451857196,
+          "mix_fitted_residual_voice_level_db": -4.877107816296488,
+          "mix_unexplained_level_db": -18.041823029653333
+        },
+        "100": {
+          "backing_only_output_level_db": 0.004400654729218107,
+          "backing_only_waveform_change_db": -47.191750683884294,
+          "voice_only_output_level_db": -36.342239637353345,
+          "mix_fitted_backing_level_db": -0.4551303744985379,
+          "mix_fitted_residual_voice_level_db": -7.388618062967955,
+          "mix_unexplained_level_db": -15.543048297487337
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.05104966975134378,
+        0.572861127580849
+      ]
+    },
+    {
+      "index": 49,
+      "track": "Zeno - Signs",
+      "frames": 300032,
+      "by_strength": {
+        "50": {
+          "backing_only_output_level_db": -0.05909744186125984,
+          "backing_only_waveform_change_db": -35.43596825467095,
+          "voice_only_output_level_db": -6.012329114975516,
+          "mix_fitted_backing_level_db": -0.54303055315242,
+          "mix_fitted_residual_voice_level_db": -4.037935966806142,
+          "mix_unexplained_level_db": -18.77497119683285
+        },
+        "75": {
+          "backing_only_output_level_db": -0.08799967541606225,
+          "backing_only_waveform_change_db": -31.914143073557323,
+          "voice_only_output_level_db": -12.004803361067795,
+          "mix_fitted_backing_level_db": -0.8278314332088232,
+          "mix_fitted_residual_voice_level_db": -7.085436681412201,
+          "mix_unexplained_level_db": -15.253146015719228
+        },
+        "100": {
+          "backing_only_output_level_db": -0.11645752242749775,
+          "backing_only_waveform_change_db": -29.41536834139132,
+          "voice_only_output_level_db": -33.47253713650104,
+          "mix_fitted_backing_level_db": -1.1222881224133199,
+          "mix_fitted_residual_voice_level_db": -11.82112315831564,
+          "mix_unexplained_level_db": -12.75437128355323
+        }
+      },
+      "estimated_vocal_projection_coefficients_backing_voice": [
+        0.12120901342219989,
+        0.7435847551318892
+      ]
+    }
+  ]
+}

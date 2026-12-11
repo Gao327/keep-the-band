@@ -1,0 +1,38 @@
+{
+  "ort": "1.31.1",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "warmup": 256,
+  "timed_hops_per_mode": 8192,
+  "budget_ms": 2.9024943310657596,
+  "notes": "Unpaced single-process CPU inference on fixed stereo noise, no device I/O.",
+  "modes": {
+    "baseline": {
+      "median_ms": 0.460375,
+      "p95_ms": 0.53082935,
+      "p99_ms": 0.5911850300000001,
+      "max_ms": 0.873834,
+      "over_budget": 0
+    },
+    "swap": {
+      "median_ms": 0.9369795000000001,
+      "p95_ms": 1.07572745,
+      "p99_ms": 1.2624135900000004,
+      "max_ms": 5.135,
+      "over_budget": 7
+    },
+    "learned": {
+      "median_ms": 0.537375,
+      "p95_ms": 0.6297037999999999,
+      "p99_ms": 0.73819975,
+      "max_ms": 1.184208,
+      "over_budget": 0
+    },
+    "combined": {
+      "median_ms": 1.0212085,
+      "p95_ms": 1.19492705,
+      "p99_ms": 1.4412827200000005,
+      "max_ms": 4.225,
+      "over_budget": 18
+    }
+  }
+}

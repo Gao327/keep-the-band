@@ -1,0 +1,3986 @@
+{
+  "songs": 50,
+  "tracks": [
+    {
+      "id": "AM Contra - Heart Peripheral",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 10.8616454358269,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7749995999999999,
+          "p99_hop_ms": 0.8532149999999997,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 10.801206444727836,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6544997999999993,
+          "p99_hop_ms": 1.8536785199999999,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 10.861645345635813,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8489370500000001,
+          "p99_hop_ms": 0.9583437300000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.8779545465025,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8629206,
+          "p99_hop_ms": 0.9543817600000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.817923519081912,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9526433,
+          "p99_hop_ms": 3.6470889700000035,
+          "hops_over_budget": 125,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.0604389910990637,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.016309200866686524,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -9.0191086599134e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.043721916744987155,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.016717074354076544,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Al James - Schoolboy Facination",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 7.269790874503565,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.760025,
+          "p99_hop_ms": 0.858432,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.347778235395742,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.638049999999999,
+          "p99_hop_ms": 1.8210534799999993,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.269790860381649,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8532437500000001,
+          "p99_hop_ms": 0.9515329900000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.213576799331075,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8600351,
+          "p99_hop_ms": 0.9704962700000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.282654536939338,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.6912870500000006,
+          "p99_hop_ms": 3.4489014900000017,
+          "hops_over_budget": 83,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.07798736089217684,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.05621406105057414,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.4121916080966912e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.012863662435773193,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.06512369845640364,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Angels In Amplifiers - I'm Alright",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 9.044633825292111,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7824749999999999,
+          "p99_hop_ms": 0.8634635199999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 9.124343277617905,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6281493999999999,
+          "p99_hop_ms": 1.78514196,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 9.04463379273885,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.83516665,
+          "p99_hop_ms": 0.9446515100000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 8.867819374108514,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8496125000000001,
+          "p99_hop_ms": 0.9523074800000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 8.934933565396229,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.6992771,
+          "p99_hop_ms": 3.5039677500000006,
+          "hops_over_budget": 88,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.07970945232579396,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.17681441863033598,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -3.2553261419820956e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.10970025989588272,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.18940971222167668,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Arise - Run Run Run",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 12.290850114662188,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7683163999999998,
+          "p99_hop_ms": 0.8445764399999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 12.278025079253759,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6564329999999996,
+          "p99_hop_ms": 1.8257129999999997,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.29085013146493,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.84631655,
+          "p99_hop_ms": 0.9526592700000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 12.537272623521133,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8612375000000001,
+          "p99_hop_ms": 0.9508135300000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.54079934507489,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.5566148000000015,
+          "p99_hop_ms": 3.3576450000000118,
+          "hops_over_budget": 68,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.012825035408429386,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.2464224920562028,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.6802742308641427e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.24994923041270134,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.2627742658211307,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "BKS - Bulldozer",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 7.756892275243351,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4743251999999998,
+          "p99_hop_ms": 1.62919,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.706579124907579,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8450852000000001,
+          "p99_hop_ms": 0.9659277200000014,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.744017620268167,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8268664500000001,
+          "p99_hop_ms": 0.9324977800000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.706579137470191,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7960163999999995,
+          "p99_hop_ms": 0.86100648,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.805499980607716,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.0070685500000014,
+          "p99_hop_ms": 4.073527520000003,
+          "hops_over_budget": 138,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.050313137773160044,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.037438495360587964,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.2562612283772978e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.0989208431375248,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.04860770536436476,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "BKS - Too Much",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 11.13326365000704,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5152833999999997,
+          "p99_hop_ms": 1.63688148,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 11.011905666408431,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8179124999999999,
+          "p99_hop_ms": 0.9493187500000009,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.999794584999732,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8711188500000001,
+          "p99_hop_ms": 0.9489290100000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 11.011905681489907,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7801663999999999,
+          "p99_hop_ms": 0.8565664399999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.11420454696136,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.94345185,
+          "p99_hop_ms": 3.9608872400000052,
+          "hops_over_budget": 123,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.12135796851713287,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.01211108140869932,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.5081475623901497e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.10229886547145384,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.019059103045679038,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Ben Carrigan - We'll Talk About It All Tonight",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 10.233855557020554,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4860664,
+          "p99_hop_ms": 1.6171399199999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 10.225766309644882,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.88620415,
+          "p99_hop_ms": 0.9809185300000014,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.224143564213668,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8701454000000001,
+          "p99_hop_ms": 0.9513837500000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.225766316089276,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7794833999999998,
+          "p99_hop_ms": 0.85241844,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.226997457804362,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.05392095,
+          "p99_hop_ms": 3.8597047400000104,
+          "hops_over_budget": 140,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.008089240931278496,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.0016227454312147671,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -6.444393463311826e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.0012311417150865367,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.00685809921619196,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Bobby Nobody - Stitch Up",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 10.822460254397718,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5137421999999987,
+          "p99_hop_ms": 1.6572085199999997,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 10.800295279887717,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8680561500000001,
+          "p99_hop_ms": 0.9696162900000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.788553614187528,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8485249,
+          "p99_hop_ms": 0.94869125,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.80029526441338,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7670413999999999,
+          "p99_hop_ms": 0.8416065199999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.811163724296529,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.029785300000002,
+          "p99_hop_ms": 3.9370710000000053,
+          "hops_over_budget": 140,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.022164989984338135,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.011741665700188975,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.5474336478860096e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.010868459883148773,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.011296530101189362,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Buitraker - Revo X",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 10.621816364661152,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.78666665,
+          "p99_hop_ms": 0.9031275200000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.711314687276891,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.82740835,
+          "p99_hop_ms": 0.9398187500000009,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.62181636663662,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8851165999999998,
+          "p99_hop_ms": 1.837366479999997,
+          "hops_over_budget": 7,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 10.63144455780089,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5429088,
+          "p99_hop_ms": 1.747141999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.720530870139973,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.1861192000000003,
+          "p99_hop_ms": 4.1159239900000015,
+          "hops_over_budget": 162,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.009628191164269495,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.08949832261573931,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.9754686775286245e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.09871450350335209,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.0890863123390826,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Carlos Gonzalez - A Place For Us",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 4.421573531422341,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8100124000000001,
+          "p99_hop_ms": 0.9373115100000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 4.336718575961044,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8290544000000001,
+          "p99_hop_ms": 0.9604627200000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 4.421573562561184,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8673505999999997,
+          "p99_hop_ms": 1.9456235199999996,
+          "hops_over_budget": 9,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 4.606335048337778,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5383086,
+          "p99_hop_ms": 1.74130196,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 4.513325479689238,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.039716450000001,
+          "p99_hop_ms": 3.5742684700000003,
+          "hops_over_budget": 144,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.18476148577659401,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.08485495546129762,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -3.1138842615519025e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.09175191712805386,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.09300956864854015,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Cristina Vane - So Easy",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 16.01225571906621,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7992018500000001,
+          "p99_hop_ms": 0.9253832700000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 16.019687064038976,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8307022000000002,
+          "p99_hop_ms": 0.9331494900000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 16.012255649349044,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8616081999999996,
+          "p99_hop_ms": 1.5348065599999887,
+          "hops_over_budget": 9,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 16.038392542875155,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5346084,
+          "p99_hop_ms": 1.764181559999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 16.048529076918147,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.15290975,
+          "p99_hop_ms": 3.9424330100000105,
+          "hops_over_budget": 158,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.026136893526111038,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.00743134497276543,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 6.97171671504293e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.036273427569103234,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.010136534042992196,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Detsky Sad - Walkie Talkie",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 8.282219889957172,
+          "instrument_only_sdr_db": 11.44419409258375,
+          "instrument_only_seconds": 1.0,
+          "p95_hop_ms": 0.7934419,
+          "p99_hop_ms": 0.9141547600000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 8.119000951335302,
+          "instrument_only_sdr_db": 11.420122788467292,
+          "instrument_only_seconds": 1.0,
+          "p95_hop_ms": 0.8256125000000001,
+          "p99_hop_ms": 0.946772480000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 8.282219864612138,
+          "instrument_only_sdr_db": 11.44419380633959,
+          "instrument_only_seconds": 1.0,
+          "p95_hop_ms": 0.8718421999999997,
+          "p99_hop_ms": 2.00133452,
+          "hops_over_budget": 9,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 8.374542735059183,
+          "instrument_only_sdr_db": 12.391523458228892,
+          "instrument_only_seconds": 1.0,
+          "p95_hop_ms": 1.550117199999999,
+          "p99_hop_ms": 1.7449479599999995,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 8.206082290509885,
+          "instrument_only_sdr_db": 12.308582117946647,
+          "instrument_only_seconds": 1.0,
+          "p95_hop_ms": 3.2210833500000002,
+          "p99_hop_ms": 3.9684184900000004,
+          "hops_over_budget": 185,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.09232287044704535,
+          "instrument_only_sdr_db": 0.9473296518893033
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.16321893862187054,
+          "instrument_only_sdr_db": -0.024071304116457526
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 2.5345034515567022e-08,
+          "instrument_only_sdr_db": 2.8624416081868276e-07
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.07613757410225297,
+          "instrument_only_sdr_db": 0.8643883116070583
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.16846044454929832,
+          "instrument_only_sdr_db": -0.08294134028224498
+        }
+      }
+    },
+    {
+      "id": "Enda Reilly - Cur An Long Ag Seol",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 7.811827484533173,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7546796,
+          "p99_hop_ms": 0.8854372600000011,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.881011996805277,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8237669999999999,
+          "p99_hop_ms": 0.94941496,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.880301880287115,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2654166,
+          "p99_hop_ms": 1.4278899999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.881011970452919,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7220669000000001,
+          "p99_hop_ms": 0.8213722500000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.807047556275738,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.8963398000000002,
+          "p99_hop_ms": 3.624686490000001,
+          "hops_over_budget": 116,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.0007101165181619962,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.06918448591974613,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.635235851755624e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.07396444052953921,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.07325432401137721,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Forkupines - Semantics",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 9.783412893108794,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7325483500000001,
+          "p99_hop_ms": 0.81373325,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 9.941802702921773,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8177667999999998,
+          "p99_hop_ms": 0.9458679999999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 10.048546513646082,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2817505999999999,
+          "p99_hop_ms": 1.4722385599999994,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 9.941802728456024,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.74731865,
+          "p99_hop_ms": 0.8583780000000003,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 9.89098140711901,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9109206000000007,
+          "p99_hop_ms": 3.7686107500000032,
+          "hops_over_budget": 119,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.10674381072430883,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.15838983534722928,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 2.5534250269743097e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.050821295802762734,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.15756510652707156,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Georgia Wonder - Siren",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 7.6711534175766385,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7491727,
+          "p99_hop_ms": 0.8513299800000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.688567688600141,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8117335999999996,
+          "p99_hop_ms": 0.95455644,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.7809256127170014,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2314993999999997,
+          "p99_hop_ms": 1.3998599999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.688567752148198,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7269602000000001,
+          "p99_hop_ms": 0.8427805200000014,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.7731153885276445,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.014245500000001,
+          "p99_hop_ms": 4.0072739700000035,
+          "hops_over_budget": 134,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.09235792411686017,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.017414334571559387,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 6.354805659469775e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.08454769992750322,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.007810224189356951,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Girls Under Glass - We Feel Alright",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 8.67240063589134,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7499586500000001,
+          "p99_hop_ms": 0.86051699,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 8.74559510894737,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8143249999999999,
+          "p99_hop_ms": 0.9541845199999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 8.817032763688475,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2626169999999999,
+          "p99_hop_ms": 1.4091099999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 8.745595113760752,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7513499,
+          "p99_hop_ms": 0.8659509900000016,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 8.74831001812862,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9180500000000005,
+          "p99_hop_ms": 3.9026557400000073,
+          "hops_over_budget": 122,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.0714376547411053,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.07319447786941247,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 4.813381693224983e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.002714909181250391,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.06872274555985491,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Hollow Ground - Ill Fate",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 12.736892375045517,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6322083999999999,
+          "p99_hop_ms": 0.7104215599999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 12.794916123069397,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2658913999999999,
+          "p99_hop_ms": 1.4169064799999997,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.73689241558162,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7728625,
+          "p99_hop_ms": 0.9042429800000003,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 12.67834346775847,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.75752675,
+          "p99_hop_ms": 0.8650922800000029,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.731360528748546,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.6433727000000005,
+          "p99_hop_ms": 3.453240480000002,
+          "hops_over_budget": 80,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.05802374802387966,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.05854894782314979,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 4.053610247467532e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.005531846296971565,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.06355559432085123,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "James Elder & Mark M Thompson - The English Actor",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 6.771114179379747,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6431083999999999,
+          "p99_hop_ms": 0.773112,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 6.808907992934187,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2710916,
+          "p99_hop_ms": 1.4330319999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 6.771114144250018,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7620124000000001,
+          "p99_hop_ms": 0.8935952600000017,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 6.716481999243094,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7525897,
+          "p99_hop_ms": 0.8267650000000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 6.748753411607275,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.74826085,
+          "p99_hop_ms": 3.6103855000000005,
+          "hops_over_budget": 96,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.03779381355443956,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.054632145006923594,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -3.5129729347715966e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.0223607677724722,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.06015458132691176,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Juliet's Rescue - Heartbeats",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 13.956208814345562,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6382418,
+          "p99_hop_ms": 0.7477415199999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 14.064568371954296,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2286998,
+          "p99_hop_ms": 1.38487148,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 13.956208846975596,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7601244500000001,
+          "p99_hop_ms": 0.8883677800000009,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 13.932989880657365,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7121772000000001,
+          "p99_hop_ms": 0.7680462500000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 14.028382338775575,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.6928852000000005,
+          "p99_hop_ms": 3.6757365100000046,
+          "hops_over_budget": 88,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.10835955760873439,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.023218966318230727,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 3.2630033786062995e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.07217352443001346,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.03618603317872093,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Little Chicago's Finest - My Own",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 7.074149512746581,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6231,
+          "p99_hop_ms": 0.7076064799999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.138481232645954,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2568,
+          "p99_hop_ms": 1.4233384799999997,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.0741494593675895,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7637649000000002,
+          "p99_hop_ms": 0.9093787100000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.049934395124124,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.73473355,
+          "p99_hop_ms": 0.8190827400000007,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.112299839923039,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9126625,
+          "p99_hop_ms": 3.6518695000000014,
+          "hops_over_budget": 122,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.06433171989937225,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.024215064243465534,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -5.3378991893282546e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.03815032717645739,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.026181392722914865,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Louis Cressy Band - Good Time",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 10.720105995177722,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4019165999999998,
+          "p99_hop_ms": 1.6766819599999998,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 10.653226683208057,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.99401085,
+          "p99_hop_ms": 2.1224339700000283,
+          "hops_over_budget": 11,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.636456031674227,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8763477000000002,
+          "p99_hop_ms": 1.2398034900000015,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.653226598963958,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7221249999999992,
+          "p99_hop_ms": 0.9232399999999993,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.697019102679574,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.93316665,
+          "p99_hop_ms": 3.6689052200000014,
+          "hops_over_budget": 123,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.06687939621376415,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.016770651533830616,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 8.424409969620683e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.043792503715616604,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.02308689249814755,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Lyndsey Ollard - Catching Up",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 11.05651853058925,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4164163999999997,
+          "p99_hop_ms": 1.6761215199999997,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 10.931462909481633,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.00006305,
+          "p99_hop_ms": 1.8291009700000185,
+          "hops_over_budget": 9,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.874597263627228,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7891249000000001,
+          "p99_hop_ms": 1.1512079800000008,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.931462974363026,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7167579999999999,
+          "p99_hop_ms": 0.956908479999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.00339294003928,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.92263795,
+          "p99_hop_ms": 3.8528895000000007,
+          "hops_over_budget": 122,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.12505555622622389,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.05686564585440479,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -6.488139270288684e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.07192996567625443,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.05312559054996946,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "M.E.R.C. Music - Knockout",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 7.381748457825708,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3587335999999997,
+          "p99_hop_ms": 1.5905015199999997,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.251599132310929,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.0247603,
+          "p99_hop_ms": 1.741240000000014,
+          "hops_over_budget": 9,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.250271913724236,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8237023000000001,
+          "p99_hop_ms": 1.2102334900000002,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.251599106870243,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7620497999999997,
+          "p99_hop_ms": 1.117503479999999,
+          "hops_over_budget": 3,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.366732684917393,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9400710500000007,
+          "p99_hop_ms": 3.963644030000012,
+          "hops_over_budget": 128,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.13014935095546498,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.0013272185866926023,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 2.5440686002298207e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.11513357804714985,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.015015772908315128,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Moosmusic - Big Dummy Shake",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 11.518046282790053,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4335749999999998,
+          "p99_hop_ms": 1.6611570399999998,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 11.38041949573685,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.9978545000000001,
+          "p99_hop_ms": 1.9142017500000004,
+          "hops_over_budget": 10,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 11.286816137481445,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8452045,
+          "p99_hop_ms": 1.1343352600000032,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 11.380419384657959,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6909329999999998,
+          "p99_hop_ms": 0.9260055199999994,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.418508751046502,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.0147103,
+          "p99_hop_ms": 3.807667520000001,
+          "hops_over_budget": 142,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.13762689813209406,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.09360335825540567,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.1107889186234843e-07,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.038089366388543766,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.09953753174355029,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Motor Tapes - Shore",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 11.406628906461425,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.72955855,
+          "p99_hop_ms": 0.7957589900000006,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 11.393642914695574,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7274398,
+          "p99_hop_ms": 0.809482750000003,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 11.406628907043519,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6284499999999998,
+          "p99_hop_ms": 0.69503648,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 11.384513664247349,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2564916,
+          "p99_hop_ms": 1.35302652,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.37431338094646,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.8337086500000006,
+          "p99_hop_ms": 3.7237870200000023,
+          "hops_over_budget": 108,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.022115242796170165,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.012985991765850358,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -5.820943727030681e-10,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.03231552609705979,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.010200283300889623,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Mu - Too Bright",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 13.866072858908378,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.66969155,
+          "p99_hop_ms": 0.74412752,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 13.788158255923808,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.71634145,
+          "p99_hop_ms": 0.7597927200000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 13.866072825596802,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6295499999999998,
+          "p99_hop_ms": 0.7061465199999997,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 13.865205068505864,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2370669999999997,
+          "p99_hop_ms": 1.3266635199999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 13.786186912394827,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.1287561500000005,
+          "p99_hop_ms": 3.9501985100000048,
+          "hops_over_budget": 152,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.0008677570909387811,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.07791460298457054,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 3.331157572006305e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.07988591320197536,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.07901815611103657,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Nerve 9 - Pray For The Rain",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 6.348339066803649,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.70076865,
+          "p99_hop_ms": 0.7627537700000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 6.168927939564011,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6968749000000002,
+          "p99_hop_ms": 0.7532419800000013,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 6.348339153341756,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.618958,
+          "p99_hop_ms": 0.696255,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 6.107857673743929,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.243291,
+          "p99_hop_ms": 1.3835364799999996,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 5.898870860617498,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 3.060206250000001,
+          "p99_hop_ms": 3.8897162700000028,
+          "hops_over_budget": 142,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.24048147959782717,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.17941112723963837,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -8.653810734671197e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.4494682927242586,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.20898681312643141,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "PR - Happy Daze",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 19.46811275810647,
+          "instrument_only_sdr_db": 32.94924753961288,
+          "instrument_only_seconds": 3.1,
+          "p95_hop_ms": 0.7333186500000001,
+          "p99_hop_ms": 0.8062829900000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 19.50382798592291,
+          "instrument_only_sdr_db": 32.330729380767316,
+          "instrument_only_seconds": 3.1,
+          "p95_hop_ms": 0.7186205,
+          "p99_hop_ms": 0.776863730000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 19.46811267451572,
+          "instrument_only_sdr_db": 32.94924737964797,
+          "instrument_only_seconds": 3.1,
+          "p95_hop_ms": 0.6334004,
+          "p99_hop_ms": 0.7023999999999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 19.382759831462238,
+          "instrument_only_sdr_db": 33.67356283496187,
+          "instrument_only_seconds": 3.1,
+          "p95_hop_ms": 1.2565505999999997,
+          "p99_hop_ms": 1.3506135199999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 19.395340472638413,
+          "instrument_only_sdr_db": 32.92522016294929,
+          "instrument_only_seconds": 3.1,
+          "p95_hop_ms": 2.9686705000000013,
+          "p99_hop_ms": 3.7472675200000003,
+          "hops_over_budget": 130,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.08535284305348156,
+          "instrument_only_sdr_db": 0.7243154553138993
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.03571522781643921,
+          "instrument_only_sdr_db": -0.6185181588455606
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 8.359075209796174e-08,
+          "instrument_only_sdr_db": 1.5996490532188545e-07
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.07277220187730649,
+          "instrument_only_sdr_db": -0.02402721669868413
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.012580641176175078,
+          "instrument_only_sdr_db": -0.7483426720125834
+        }
+      }
+    },
+    {
+      "id": "PR - Oh No",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 24.3905189889046,
+          "instrument_only_sdr_db": 42.48432723700936,
+          "instrument_only_seconds": 2.4034467120181406,
+          "p95_hop_ms": 0.7080249000000001,
+          "p99_hop_ms": 0.7608460100000001,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 24.396049324628844,
+          "instrument_only_sdr_db": 42.995473687578055,
+          "instrument_only_seconds": 2.4034467120181406,
+          "p95_hop_ms": 0.6235751999999999,
+          "p99_hop_ms": 0.6892334399999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 24.429814338729493,
+          "instrument_only_sdr_db": 43.28452326986727,
+          "instrument_only_seconds": 2.4034467120181406,
+          "p95_hop_ms": 1.3511663999999999,
+          "p99_hop_ms": 1.786126999999998,
+          "hops_over_budget": 15,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 24.39604937466404,
+          "instrument_only_sdr_db": 42.99547392300628,
+          "instrument_only_seconds": 2.4034467120181406,
+          "p95_hop_ms": 0.7597728,
+          "p99_hop_ms": 0.8761492700000018,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 24.42686134815127,
+          "instrument_only_sdr_db": 42.72943193451269,
+          "instrument_only_seconds": 2.4034467120181406,
+          "p95_hop_ms": 2.0308039499999997,
+          "p99_hop_ms": 2.1812410100000017,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.03376501410064847,
+          "instrument_only_sdr_db": 0.2890495822892163
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.005530385759442424,
+          "instrument_only_sdr_db": -0.5111466859969198
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 5.003519731872075e-08,
+          "instrument_only_sdr_db": 2.3542822447097933e-07
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.030812023522425847,
+          "instrument_only_sdr_db": -0.26604175306536604
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.002952990578222625,
+          "instrument_only_sdr_db": -0.5550913353545823
+        }
+      }
+    },
+    {
+      "id": "Punkdisco - Oral Hygiene",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 14.325056854717948,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7571874000000001,
+          "p99_hop_ms": 0.8372932600000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 14.397042446270573,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6294245999999997,
+          "p99_hop_ms": 0.7415684799999995,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 14.411865801999888,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3666909999999997,
+          "p99_hop_ms": 1.9468870399999998,
+          "hops_over_budget": 11,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 14.39704239100406,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7465956,
+          "p99_hop_ms": 0.8852997400000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 14.33918426347902,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.0161352,
+          "p99_hop_ms": 2.1259637500000004,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.014823355729314258,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.07198553628611215,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -5.5266513143692464e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.05785818279155386,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.07268153852086812,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Raft Monk - Tiring",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 9.514858074130107,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.68704025,
+          "p99_hop_ms": 0.73144125,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 9.539036348977048,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6342663999999999,
+          "p99_hop_ms": 0.70730352,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 9.555210761038492,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3628163999999998,
+          "p99_hop_ms": 2.0518115199999967,
+          "hops_over_budget": 16,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 9.539036340994445,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.776583,
+          "p99_hop_ms": 0.9014152600000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 9.527501916921997,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.9959834500000002,
+          "p99_hop_ms": 2.12122599,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.016174412061443988,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.024178266864337772,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -7.982603023037882e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.011534432055050559,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.027708844116494546,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Sambasevam Shanmugam - Kaathaadi",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 12.3615601366938,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7575183000000001,
+          "p99_hop_ms": 0.8478762500000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 12.35203946459084,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6236578,
+          "p99_hop_ms": 0.6743765199999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 12.405852498871411,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3048495999999998,
+          "p99_hop_ms": 1.6745664799999993,
+          "hops_over_budget": 9,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.352039387865624,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7671682000000001,
+          "p99_hop_ms": 0.9231040300000013,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.432869093733867,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.01525055,
+          "p99_hop_ms": 2.1082437500000006,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.05381303428057116,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.00952074882817655,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -7.672521640245122e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.08082962914302705,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.02701659486245589,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Secretariat - Borderline",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 6.960341373895082,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6395083999999998,
+          "p99_hop_ms": 0.7569434799999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 6.998517660856713,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2533581999999999,
+          "p99_hop_ms": 1.39363,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 6.960341351537344,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7996067000000002,
+          "p99_hop_ms": 1.9886345000000214,
+          "hops_over_budget": 20,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.01266848516442,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.80185855,
+          "p99_hop_ms": 1.0260337700000006,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.034390503213508,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.99992545,
+          "p99_hop_ms": 2.12327173,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.038176286961631334,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.05232713362707653,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.235773788328288e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.07404912931842667,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.03587284235679533,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Secretariat - Over The Top",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 13.322886408581711,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6282499999999999,
+          "p99_hop_ms": 0.7164415199999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 13.406916888320854,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2713165999999998,
+          "p99_hop_ms": 1.461053519999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 13.322886494955046,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8096749000000001,
+          "p99_hop_ms": 1.338385000000011,
+          "hops_over_budget": 13,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 13.225087111687724,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8110522,
+          "p99_hop_ms": 1.150498730000018,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 13.300434658273518,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.9907544000000001,
+          "p99_hop_ms": 2.1436680200000007,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.0840304797391429,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.09779938326732207,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 8.637333515082446e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.022451750308192686,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.10648223004733559,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Side Effects Project - Sing With Me",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 12.484368084089546,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6227083999999997,
+          "p99_hop_ms": 0.6645995199999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 12.533595325060569,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2702829999999998,
+          "p99_hop_ms": 1.46485,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.484368102704392,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7834960500000001,
+          "p99_hop_ms": 1.2238087700000015,
+          "hops_over_budget": 8,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 12.5240578361469,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7789584500000001,
+          "p99_hop_ms": 1.349299230000002,
+          "hops_over_budget": 9,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.570135896307022,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.98340165,
+          "p99_hop_ms": 2.108299240000001,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.04922724097102282,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.0396897334425077,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.861484655307777e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.08576781221747609,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.03654057124645327,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Signe Jakobsen - What Have You Done To Me",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 11.115106749191725,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.6057672,
+          "p99_hop_ms": 0.6805749999999999,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 11.194943577594348,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2665171999999998,
+          "p99_hop_ms": 1.42164948,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 11.115106756728233,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.7771891500000003,
+          "p99_hop_ms": 1.1189922400000056,
+          "hops_over_budget": 10,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 11.09092817179739,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.8220648,
+          "p99_hop_ms": 1.4968785100000037,
+          "hops_over_budget": 11,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.179127029208853,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.9939107500000002,
+          "p99_hop_ms": 2.11649052,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.07983682840262318,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.02417858493084246,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 7.536508306316136e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.06402028001712878,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.0158165483854944,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Skelpolu - Resurrection",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 6.2725636663073185,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.252107999999998,
+          "p99_hop_ms": 3.140202999999999,
+          "hops_over_budget": 39,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 6.585678918968388,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.7156460500000004,
+          "p99_hop_ms": 2.399587260000027,
+          "hops_over_budget": 14,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 6.592402057938305,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4676898,
+          "p99_hop_ms": 1.9522330100000074,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 6.585678935823673,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6495663999999994,
+          "p99_hop_ms": 2.0048814799999994,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 6.281226438696463,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.9008545000000001,
+          "p99_hop_ms": 2.1102195100000007,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.3131152695163548,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.006723138969916498,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.6855285167594047e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.30445249712721,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.008662772389144813,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Speak Softly - Broken Man",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 12.369527070819448,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.3003997999999983,
+          "p99_hop_ms": 2.9457279999999995,
+          "hops_over_budget": 28,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.315650422488416,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6559517500000003,
+          "p99_hop_ms": 2.3617340300000027,
+          "hops_over_budget": 12,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 12.372756219610196,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3875954000000001,
+          "p99_hop_ms": 1.929658710000003,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 12.315650354091922,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5017255999999992,
+          "p99_hop_ms": 1.9785699999999993,
+          "hops_over_budget": 3,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.426281801496701,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.8884023,
+          "p99_hop_ms": 2.0539302600000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.05387671672752603,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.0571057971217801,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 6.839649380196988e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.11063144740477959,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.05675473067725356,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Speak Softly - Like Horses",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 7.695217346674649,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.0929577999999993,
+          "p99_hop_ms": 2.77699704,
+          "hops_over_budget": 18,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.770873937121538,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4360393500000006,
+          "p99_hop_ms": 2.008373000000001,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.85282883587726,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6001017500000003,
+          "p99_hop_ms": 2.4592557300000184,
+          "hops_over_budget": 17,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.770873966315765,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2444333999999981,
+          "p99_hop_ms": 1.8424384399999993,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.77509110516228,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.8903978000000001,
+          "p99_hop_ms": 2.07168177,
+          "hops_over_budget": 1,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.0756566196411157,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.08195489875572282,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.9194227479933943e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.0042171388465153115,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.07987375848763101,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Doppler Shift - Atrophy",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 9.177699972498571,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.445833599999995,
+          "p99_hop_ms": 3.2511604799999994,
+          "hops_over_budget": 57,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 8.997655417302745,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6076101000000007,
+          "p99_hop_ms": 2.3529747600000017,
+          "hops_over_budget": 15,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 9.101097254069888,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.35331065,
+          "p99_hop_ms": 1.9552327600000008,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 8.997655438798628,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5246585999999993,
+          "p99_hop_ms": 1.9634399199999992,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 9.274509481070385,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.9042728,
+          "p99_hop_ms": 2.0542197400000006,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.18004453369994344,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.1034418367671428,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.1495882407407407e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.2768540422717578,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.09680950857181436,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Easton Ellises (Baumi) - SDRNR",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 7.565597413570916,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6647456,
+          "p99_hop_ms": 2.3108350200000007,
+          "hops_over_budget": 5,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 7.603985390076032,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.8375336500000001,
+          "p99_hop_ms": 2.453467280000003,
+          "hops_over_budget": 9,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.565597437188371,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3146749999999991,
+          "p99_hop_ms": 1.8469465599999997,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.639471369984321,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.5167921999999963,
+          "p99_hop_ms": 3.2364500400000003,
+          "hops_over_budget": 58,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.702958211060263,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3690955999999999,
+          "p99_hop_ms": 1.5482699800000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.07387393279594967,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.03838797650511605,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.3617455546798283e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.13736077387189205,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.06348684107594238,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Easton Ellises - Falcon 69",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 8.70858022226375,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5856522000000002,
+          "p99_hop_ms": 2.067411490000005,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 8.594845676474757,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.888245950000001,
+          "p99_hop_ms": 2.4090767700000018,
+          "hops_over_budget": 7,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 8.708580151425489,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.389225599999999,
+          "p99_hop_ms": 1.9153134399999994,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 8.616025778591135,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.3217003999999988,
+          "p99_hop_ms": 3.1057079599999993,
+          "hops_over_budget": 45,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 8.4863262466692,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3481523,
+          "p99_hop_ms": 1.4542300000000008,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.09255437283435342,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.11373454578899356,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 7.083826147891159e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.22225390475628792,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.1296995319219345,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Long Wait - Dark Horses",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 10.007320987326668,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.603308350000002,
+          "p99_hop_ms": 2.1932352400000026,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 10.001729839781719,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.7786833500000003,
+          "p99_hop_ms": 2.469748260000005,
+          "hops_over_budget": 7,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.00732100949692,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.1589171999999983,
+          "p99_hop_ms": 1.6979285199999994,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 10.017046713289059,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.5913083999999995,
+          "p99_hop_ms": 3.2859485199999985,
+          "hops_over_budget": 72,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 10.00773506876628,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3867626,
+          "p99_hop_ms": 1.5535582700000021,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.009725703792138773,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.005591147544949493,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.217025141248996e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.00041405926936022297,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.00931164452277855,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Mountaineering Club - Mallory",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "identity": {
+          "accompaniment_sdr_db": 13.51973381654017,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6861478,
+          "p99_hop_ms": 2.214981760000002,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 13.448090406746582,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.83762085,
+          "p99_hop_ms": 2.3981219800000004,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 13.519733804165082,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3729828,
+          "p99_hop_ms": 1.90950356,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 13.537292053188036,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.481074599999999,
+          "p99_hop_ms": 3.243583519999999,
+          "hops_over_budget": 59,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "combined": {
+          "accompaniment_sdr_db": 13.465110708900117,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.35559145,
+          "p99_hop_ms": 1.5439860100000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.017558249022954442,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.07164340979358741,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.2375087621308012e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.054623095264965116,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.07218134428791956,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "The Sunshine Garcia Band - For I Am The Moon",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 12.150047580733393,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.62729165,
+          "p99_hop_ms": 2.2017339700000056,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 12.104546428725788,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4558335999999998,
+          "p99_hop_ms": 1.9325279999999991,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 12.07664474467945,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9774243999999954,
+          "p99_hop_ms": 3.7294899999999984,
+          "hops_over_budget": 131,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 12.10454644400472,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4872062500000003,
+          "p99_hop_ms": 2.199285000000002,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 12.12718789745436,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3795664500000002,
+          "p99_hop_ms": 1.5319202400000005,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.02790168404633775,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.04550113672867262,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 1.527893189745555e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.022641468728572534,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.05054315277491028,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Timboz - Pony",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 13.31518878347524,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6142379500000008,
+          "p99_hop_ms": 2.165724,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 13.510367863884872,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2993249999999998,
+          "p99_hop_ms": 1.916400519999999,
+          "hops_over_budget": 2,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 13.575408498358094,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.9161913999999958,
+          "p99_hop_ms": 3.751018479999998,
+          "hops_over_budget": 119,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 13.510367844180033,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5750751000000012,
+          "p99_hop_ms": 2.2005312300000015,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 13.387172824146917,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4142750000000002,
+          "p99_hop_ms": 1.58007375,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.06504063447322217,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.19517906070479363,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -1.9704838649658996e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.1231950397379542,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.18823567421117637,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Tom McKenzie - Directions",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 14.663004564877507,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.8272482500000002,
+          "p99_hop_ms": 2.2988707300000026,
+          "hops_over_budget": 4,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 14.388348389720644,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.3656498,
+          "p99_hop_ms": 1.9475830399999996,
+          "hops_over_budget": 5,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 14.367888019701551,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.7241753999999996,
+          "p99_hop_ms": 3.6729369999999997,
+          "hops_over_budget": 99,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 14.388348446844137,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.8070271000000004,
+          "p99_hop_ms": 2.320615020000001,
+          "hops_over_budget": 7,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 14.651236529620306,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.31512325,
+          "p99_hop_ms": 1.38972599,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.020460370019092622,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.27465611803337,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 5.7123493490962574e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.26288813989966187,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.2833485099187545,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Triviul feat. The Fiend - Widow",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "learned": {
+          "accompaniment_sdr_db": 7.583662104182594,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.5529686500000002,
+          "p99_hop_ms": 2.18700024,
+          "hops_over_budget": 6,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.664547660352053,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.4183663999999994,
+          "p99_hop_ms": 1.9344285199999998,
+          "hops_over_budget": 1,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.693717153908752,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 2.6938499999999994,
+          "p99_hop_ms": 3.5893449999999967,
+          "hops_over_budget": 80,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 7.664547667742708,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.6531624000000005,
+          "p99_hop_ms": 2.31792198,
+          "hops_over_budget": 2,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 7.614125445087407,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.2476499,
+          "p99_hop_ms": 1.3473317400000018,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.029169493556699067,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.08088556356011445,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": 7.390655198946661e-09,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.05042221526464541,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.07959170882134448,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "We Fell From The Sky - Not You",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 11.681417680596054,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.9392251999999999,
+          "p99_hop_ms": 1.0136350399999998,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 11.74957964011438,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.840425,
+          "p99_hop_ms": 2.01145148,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 11.68141765039903,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.1013420999999999,
+          "p99_hop_ms": 1.1717000000000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 11.754700997548163,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.0823022000000002,
+          "p99_hop_ms": 1.1646755100000004,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 11.830357893730728,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.17465165,
+          "p99_hop_ms": 1.4229125000000002,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.06816195951832604,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": 0.07328334714913254,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -3.019702354833953e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": 0.14894021313467398,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": 0.08077825361634794,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "Zeno - Signs",
+      "duration_s": 6.8034467120181406,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 8.590528667133665,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.9464663999999998,
+          "p99_hop_ms": 1.02905,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 8.608940957511651,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.842458,
+          "p99_hop_ms": 1.9936000399999996,
+          "hops_over_budget": 0,
+          "timed_hops": 2345,
+          "graph_delay_samples": 128
+        },
+        "identity": {
+          "accompaniment_sdr_db": 8.590528642606568,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.0894081,
+          "p99_hop_ms": 1.16719875,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "learned": {
+          "accompaniment_sdr_db": 8.517770180814479,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.0895126,
+          "p99_hop_ms": 1.1768262100000002,
+          "hops_over_budget": 0,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        },
+        "combined": {
+          "accompaniment_sdr_db": 8.525544772427576,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 1.1185,
+          "p99_hop_ms": 1.429529240000009,
+          "hops_over_budget": 3,
+          "timed_hops": 2348,
+          "graph_delay_samples": 512
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.018412290377986196,
+          "instrument_only_sdr_db": null
+        },
+        "learned_minus_identity": {
+          "accompaniment_sdr_db": -0.07275846179208934,
+          "instrument_only_sdr_db": null
+        },
+        "identity_minus_baseline": {
+          "accompaniment_sdr_db": -2.452709679801046e-08,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_baseline": {
+          "accompaniment_sdr_db": -0.06498389470608856,
+          "instrument_only_sdr_db": null
+        },
+        "combined_minus_swap": {
+          "accompaniment_sdr_db": -0.08339618508407476,
+          "instrument_only_sdr_db": null
+        }
+      }
+    }
+  ],
+  "paired_summary": {
+    "swap_minus_baseline": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 50,
+        "songs_improved": 38,
+        "median_paired_delta_db": 0.04370176396632708
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 3,
+        "songs_improved": 3,
+        "median_paired_delta_db": 0.7243154553138993
+      }
+    },
+    "learned_minus_identity": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 50,
+        "songs_improved": 17,
+        "median_paired_delta_db": -0.017092493052695
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 3,
+        "songs_improved": 0,
+        "median_paired_delta_db": -0.5111466859969198
+      }
+    },
+    "identity_minus_baseline": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 50,
+        "songs_improved": 24,
+        "median_paired_delta_db": -1.2787815251158463e-09
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 3,
+        "songs_improved": 3,
+        "median_paired_delta_db": 2.3542822447097933e-07
+      }
+    },
+    "combined_minus_baseline": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 50,
+        "songs_improved": 30,
+        "median_paired_delta_db": 0.011866061159460983
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 3,
+        "songs_improved": 1,
+        "median_paired_delta_db": -0.02402721669868413
+      }
+    },
+    "combined_minus_swap": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 50,
+        "songs_improved": 17,
+        "median_paired_delta_db": -0.01743782571558672
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 3,
+        "songs_improved": 0,
+        "median_paired_delta_db": -0.5550913353545823
+      }
+    }
+  },
+  "head_training_overlap_check": "exact file hashes checked for mix, vocals",
+  "metrics": {
+    "accompaniment": "Whole-song waveform SDR on mix minus vocals, no gain fitting; maximum 120 dB; silent target is null.",
+    "instrument_only": "Nonoverlapping 100 ms intervals, reference vocals RMS <= -80 dBFS and backing RMS >= -60 dBFS; null when absent.",
+    "timing": "Observed model-step wall time per hop, including initialization frames and flushing, excluding device I/O; these timings are descriptive.",
+    "hop_budget_ms": 2.9024943310657596
+  },
+  "train_songs": 20,
+  "parallel_workers": 4,
+  "dataset": "SiSEC18-MUS 7s (MUSDB18-7-STEMS.zip), AAC stems re-summed, 300032 frames at 44100 Hz per excerpt",
+  "training": "20 alphabetically first available train excerpts. External ridge=0.01, trained on original (non-swap) estimates. Fixed before scoring test. No fitting on the 50 test excerpts.",
+  "timing_note": "Four concurrent song processes; combined measured in a separate pass. See m2_max_cpu.json for the single-process comparison.",
+  "median_sdr_by_mode_db": {
+    "baseline": 10.637521482800288,
+    "swap": 10.675775276489306,
+    "identity": 10.637521523934605,
+    "learned": 10.673885359475559,
+    "combined": 10.708774986409773
+  }
+}

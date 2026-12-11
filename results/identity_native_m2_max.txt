@@ -1,0 +1,12 @@
+CPU: Apple M2 Max | 44100 Hz stereo | 512 frames = 11.61 ms | 128 separator + 12800 restoration delay samples
+In-memory compute only. Audio-device, capture and playback buffering excluded. RTF = processing time / audio duration.
+original removal  75% | init 53 ms | audio 15.0 s | full RTF 0.1734, p50/95/99 1.91 / 2.46 / 2.79 ms, over budget 0/1292 | post RTF 0.0005, p95/99 0.006 / 0.007 ms | output RMS 0.13924
+original removal 100% | init 29 ms | audio 15.0 s | full RTF 0.1603, p50/95/99 1.84 / 1.96 / 2.27 ms, over budget 0/1292 | post RTF 0.0004, p95/99 0.006 / 0.007 ms | output RMS 0.13928
+direct   removal  75% | init 29 ms | audio 15.0 s | full RTF 0.1606, p50/95/99 1.86 / 1.96 / 2.19 ms, over budget 0/1292 | post RTF 0.0029, p95/99 0.039 / 0.047 ms | output RMS 0.13645
+direct   removal 100% | init 30 ms | audio 15.0 s | full RTF 0.1599, p50/95/99 1.85 / 1.95 / 2.00 ms, over budget 0/1292 | post RTF 0.0028, p95/99 0.038 / 0.046 ms | output RMS 0.13558
+flow     removal  75% | init 29 ms | audio 15.0 s | full RTF 0.1683, p50/95/99 1.91 / 2.23 / 2.40 ms, over budget 0/1292 | post RTF 0.0058, p95/99 0.078 / 0.084 ms | output RMS 0.13724
+flow     removal 100% | init 30 ms | audio 15.0 s | full RTF 0.1736, p50/95/99 1.96 / 2.32 / 2.53 ms, over budget 0/1292 | post RTF 0.0060, p95/99 0.081 / 0.088 ms | output RMS 0.13663
+flow-zero removal  75% | init 29 ms | audio 15.0 s | full RTF 0.1690, p50/95/99 1.90 / 2.24 / 2.36 ms, over budget 0/1292 | post RTF 0.0055, p95/99 0.075 / 0.082 ms | output RMS 0.13723
+flow-zero removal 100% | init 30 ms | audio 15.0 s | full RTF 0.1680, p50/95/99 1.90 / 2.27 / 2.49 ms, over budget 0/1292 | post RTF 0.0056, p95/99 0.077 / 0.085 ms | output RMS 0.13660
+protected removal  75% | init 29 ms | audio 15.0 s | full RTF 0.1735, p50/95/99 1.94 / 2.42 / 3.52 ms, over budget 0/1292 | post RTF 0.0058, p95/99 0.082 / 0.093 ms | output RMS 0.13901
+protected removal 100% | init 32 ms | audio 15.0 s | full RTF 0.1750, p50/95/99 1.98 / 2.40 / 2.64 ms, over budget 0/1292 | post RTF 0.0060, p95/99 0.084 / 0.094 ms | output RMS 0.13897

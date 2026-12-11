@@ -1,0 +1,156 @@
+{
+  "songs": 4,
+  "tracks": [
+    {
+      "id": "forkupines__semantics",
+      "duration_s": 15.0,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 7.285257916178564,
+          "instrument_only_sdr_db": 39.84910937740573,
+          "instrument_only_seconds": 1.6,
+          "p95_hop_ms": 0.49179979999999995,
+          "p99_hop_ms": 0.5609385599999999,
+          "hops_over_budget": 0,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 7.272475563283054,
+          "instrument_only_sdr_db": 41.647462114418985,
+          "instrument_only_seconds": 1.6,
+          "p95_hop_ms": 0.9723417999999999,
+          "p99_hop_ms": 1.3495435599999968,
+          "hops_over_budget": 6,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": -0.012782352895509774,
+          "instrument_only_sdr_db": 1.7983527370132535
+        }
+      }
+    },
+    {
+      "id": "girls_under_glass__we_feel_alright",
+      "duration_s": 15.0,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 10.495306277360857,
+          "instrument_only_sdr_db": 33.68854278346025,
+          "instrument_only_seconds": 1.6,
+          "p95_hop_ms": 0.9659831999999999,
+          "p99_hop_ms": 1.1640968799999998,
+          "hops_over_budget": 3,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 10.439146390409196,
+          "instrument_only_sdr_db": 30.799663696339415,
+          "instrument_only_seconds": 1.6,
+          "p95_hop_ms": 0.4982577999999999,
+          "p99_hop_ms": 0.6263515599999998,
+          "hops_over_budget": 0,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.05615988695166152,
+          "instrument_only_sdr_db": 2.8888790871208343
+        }
+      }
+    },
+    {
+      "id": "little_chicago_s_finest__my_own",
+      "duration_s": 15.0,
+      "modes": {
+        "baseline": {
+          "accompaniment_sdr_db": 8.380377876304399,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.48112539999999987,
+          "p99_hop_ms": 0.5299945599999993,
+          "hops_over_budget": 0,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        },
+        "swap": {
+          "accompaniment_sdr_db": 8.464692537570308,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.977708,
+          "p99_hop_ms": 1.148428559999998,
+          "hops_over_budget": 0,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.0843146612659087,
+          "instrument_only_sdr_db": null
+        }
+      }
+    },
+    {
+      "id": "signe_jakobsen__what_have_you_done_to_me",
+      "duration_s": 15.0,
+      "modes": {
+        "swap": {
+          "accompaniment_sdr_db": 7.117869430601305,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.9698582,
+          "p99_hop_ms": 1.1103099999999995,
+          "hops_over_budget": 4,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        },
+        "baseline": {
+          "accompaniment_sdr_db": 7.092395126120795,
+          "instrument_only_sdr_db": null,
+          "instrument_only_seconds": 0.0,
+          "p95_hop_ms": 0.477667,
+          "p99_hop_ms": 0.5195319999999998,
+          "hops_over_budget": 0,
+          "timed_hops": 5169,
+          "graph_delay_samples": 128
+        }
+      },
+      "paired_delta_db": {
+        "swap_minus_baseline": {
+          "accompaniment_sdr_db": 0.025474304480509247,
+          "instrument_only_sdr_db": null
+        }
+      }
+    }
+  ],
+  "paired_summary": {
+    "swap_minus_baseline": {
+      "accompaniment_sdr_db": {
+        "songs_scored": 4,
+        "songs_improved": 3,
+        "median_paired_delta_db": 0.04081709571608538
+      },
+      "instrument_only_sdr_db": {
+        "songs_scored": 2,
+        "songs_improved": 2,
+        "median_paired_delta_db": 2.343615912067044
+      }
+    }
+  },
+  "head_training_overlap_check": "no fitted head requested",
+  "metrics": {
+    "accompaniment": "Whole-song waveform SDR on mix minus vocals, no gain fitting; maximum 120 dB; silent target is null.",
+    "instrument_only": "Nonoverlapping 100 ms intervals, reference vocals RMS <= -80 dBFS and backing RMS >= -60 dBFS; null when absent.",
+    "timing": "Observed model-step wall time per hop, including initialization frames and flushing, excluding device I/O; these timings are descriptive.",
+    "hop_budget_ms": 2.9024943310657596
+  },
+  "source": "https://yunqiyunqili.github.io/realtime-vocal-separation/",
+  "scope": "Four separate published MP3 mix/reference pairs at a shared gain, 15 s excerpts with active singing, reset per excerpt. Backing reference is mix minus separately encoded vocals. From MUSDB test songs. Do not add these four songs to the 50-song denominator."
+}

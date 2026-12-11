@@ -1,0 +1,10 @@
+CPU: Apple M2 Max | 44100 Hz stereo | 512 frames = 11.61 ms | 128 separator + 12800 restoration delay samples
+In-memory compute only. Audio-device, capture and playback buffering excluded. RTF = processing time / audio duration.
+original removal  75% | init 70 ms | audio 15.0 s | full RTF 0.1612, p50/95/99 1.80 / 2.08 / 3.63 ms, over budget 0/1292 | post RTF 0.0004, p95/99 0.007 / 0.009 ms | output RMS 0.13924
+original removal 100% | init 29 ms | audio 15.0 s | full RTF 0.1569, p50/95/99 1.80 / 1.90 / 2.12 ms, over budget 0/1292 | post RTF 0.0004, p95/99 0.006 / 0.009 ms | output RMS 0.13928
+direct   removal  75% | init 29 ms | audio 15.0 s | full RTF 0.1609, p50/95/99 1.86 / 1.93 / 2.00 ms, over budget 0/1292 | post RTF 0.0027, p95/99 0.039 / 0.044 ms | output RMS 0.13645
+direct   removal 100% | init 29 ms | audio 15.0 s | full RTF 0.1785, p50/95/99 1.87 / 3.13 / 5.40 ms, over budget 0/1292 | post RTF 0.0034, p95/99 0.051 / 0.083 ms | output RMS 0.13558
+flow     removal  75% | init 37 ms | audio 15.0 s | full RTF 0.1743, p50/95/99 1.85 / 2.25 / 6.80 ms, over budget 5/1292 | post RTF 0.0064, p95/99 0.081 / 0.121 ms | output RMS 0.13724
+flow     removal 100% | init 29 ms | audio 15.0 s | full RTF 0.1624, p50/95/99 1.84 / 1.93 / 3.24 ms, over budget 0/1292 | post RTF 0.0055, p95/99 0.070 / 0.082 ms | output RMS 0.13663
+flow-zero removal  75% | init 30 ms | audio 15.0 s | full RTF 0.1585, p50/95/99 1.83 / 1.85 / 2.00 ms, over budget 0/1292 | post RTF 0.0050, p95/99 0.062 / 0.072 ms | output RMS 0.13723
+flow-zero removal 100% | init 28 ms | audio 15.0 s | full RTF 0.1598, p50/95/99 1.83 / 1.95 / 2.11 ms, over budget 0/1292 | post RTF 0.0051, p95/99 0.066 / 0.075 ms | output RMS 0.13660

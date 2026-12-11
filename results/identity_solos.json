@@ -1,0 +1,164 @@
+{
+  "bank_sha256": "739d277474bddeb120372625b70c83c653faaee44de26c3191848cc6c64bfb74",
+  "midi_notes": [
+    60,
+    64,
+    67,
+    65,
+    69,
+    67,
+    62,
+    60
+  ],
+  "rate": 44100,
+  "protocol": "Seven dry centered monophonic phrases, 8 notes each, 100% removal. Same RMS per phrase. Program, notes and level fixed before gate results. DLS samples looped with a short release; controlled stress test, not a song dataset.",
+  "instruments": {
+    "piano": {
+      "fixed": {
+        "sdr_db_capped_120": 27.12169832314772,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 25.230533587633033,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 27.276635120047004,
+        "exact_window_fraction": 0.8936170212765957,
+        "within_1e-6_window_fraction": 0.8936170212765957,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.9036410984848485
+    },
+    "nylon_guitar": {
+      "fixed": {
+        "sdr_db_capped_120": 32.82704491140136,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 27.195429693863467,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 36.62370526813294,
+        "exact_window_fraction": 0.9361702127659575,
+        "within_1e-6_window_fraction": 0.9361702127659575,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.9472774621212121
+    },
+    "violin": {
+      "fixed": {
+        "sdr_db_capped_120": 3.1358847750713323,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 3.118942296472264,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 3.143858021962121,
+        "exact_window_fraction": 0.19148936170212766,
+        "within_1e-6_window_fraction": 0.19148936170212766,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.24488162878787878
+    },
+    "trumpet": {
+      "fixed": {
+        "sdr_db_capped_120": 0.007382823068185639,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 0.09735766282828864,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 0.09735766282828864,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.0
+    },
+    "alto_sax": {
+      "fixed": {
+        "sdr_db_capped_120": 0.0023180496836621186,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 0.07430666541107397,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 0.07430666541107397,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.0
+    },
+    "flute": {
+      "fixed": {
+        "sdr_db_capped_120": 0.027278612087254718,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 0.07140463382174679,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 0.07140463382174679,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.0
+    },
+    "saw_lead": {
+      "fixed": {
+        "sdr_db_capped_120": 2.522529971328662,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "flow_zero": {
+        "sdr_db_capped_120": 2.4109163925675556,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "identity": {
+        "sdr_db_capped_120": 2.4163636405472464,
+        "exact_window_fraction": 0.0,
+        "within_1e-6_window_fraction": 0.0,
+        "exact_clip": 0
+      },
+      "closed_sample_fraction": 0.0
+    }
+  }
+}

@@ -1,0 +1,65 @@
+AccompanimentTap • local live vocal removal
+
+The unchanged vocal-only StemgenRT ONNX weights are by Axel Delafosse /
+StemgenRT. Source: https://github.com/sweetspotsoundsystem/stemgen-rt
+Revision: 7d2d0c19d956f67259b8358c4127f991077e02b0
+File: model/parallel/vocals.onnx
+SHA-256: f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148
+License granted for the weights: CC BY-NC-SA 4.0.
+See WEIGHTS-LICENSE.md and CC-BY-NC-SA-4.0.txt.
+
+Training dataset credits:
+Z. Rafii et al., MUSDB18-HQ (2019), https://zenodo.org/records/3338373
+I. Pereira, F. Araújo, F. Korzeniowski and R. Vogl, MoisesDB (2023),
+https://arxiv.org/abs/2307.15913
+
+ONNX Runtime is copyright Microsoft Corporation. The native runtime and its
+third-party notices are included under ONNXRUNTIME-LICENSE and
+ONNXRUNTIME-ThirdPartyNotices.txt. https://github.com/microsoft/onnxruntime
+
+Pitch shifting uses Signalsmith Stretch 1.3.2 by Geraint Luff / Signalsmith
+Audio Ltd. and Signalsmith Linear 0.6.6 by Signalsmith Audio. Unmodified
+headers from these revisions are included in native/vendor/signalsmith.
+https://github.com/Signalsmith-Audio/signalsmith-stretch/tree/88061fd4eda56a2353c5d65c74aa3f4ccf76f9da
+https://github.com/Signalsmith-Audio/linear/tree/7bb1c8f36794d6980080ce817c91f8da8fe56a66
+Both projects use the MIT license. See Signalsmith-Stretch-MIT.txt and
+Signalsmith-Linear-MIT.txt.
+
+Adaptive postprocessor coefficients (Accompaniment Lab contributors, 2026)
+are licensed under CC BY-NC-SA 4.0; see CC-BY-NC-SA-4.0.txt.
+These coefficients were fitted using the 40 MedleyDB training excerpts
+credited by artist and title in Adaptive-training-tracks.txt, from the
+SiSEC18-MUS 7-second release. Modifications: decoded and summed stems,
+estimated vocals with the frozen network and fitted band-wise coefficients.
+MedleyDB by R. M. Bittner et al.; MUSDB18 by Z. Rafii et al.
+https://medleydb.weebly.com/
+https://zenodo.org/records/3270814
+https://github.com/sigsep/website/blob/master/content/datasets/assets/tracklist.csv
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Restoration pilot weights by Accompaniment Lab contributors (2026) are
+distributed under CC BY-NC-SA 4.0. This covers both neural networks in
+models/flow-postfilter-pilot.npz, the identical values compiled into native
+builds from native/refine/FlowWeights.h, and the separate envelope correction
+coefficients in results/level_weights.json. See CC-BY-NC-SA-4.0.txt.
+All three were fitted on the same 40 MedleyDB excerpts listed by artist and
+title in Adaptive-training-tracks.txt, via the SiSEC18-MUS seven-second
+release credited above. We decoded and summed the published stems, ran the
+frozen StemgenRT vocal separator and derived training targets from the
+aligned reference backing. The direct regressor and conditional flow learn
+signed band-wise residual gains. The envelope model fits a bounded broadband
+gain correction. The native sampled and zero-latent flow settings use the
+same learned weights. No test song was used to fit these three models.
+
+The version 1.5 instrumental protection model (Accompaniment Lab
+contributors, 2026) is also distributed under CC BY-NC-SA 4.0. The
+training and calibration subsets use the licensed MedleyDB recordings
+credited in Adaptive-training-tracks.txt. We derived backing-only signals
+by summing the instrumental stems, made frozen-separator estimates, and
+trained and calibrated a gate controlling vocal subtraction. See
+results/identity_training.json in the source package for the split and
+method. The fitted gate and the corresponding compiled constants share
+these terms. No training audio is included in the source or App packages.
+
+Accompaniment Lab's original project code is licensed under the MIT terms
+included in PROJECT-LICENSE. The model weights have the separate terms above.

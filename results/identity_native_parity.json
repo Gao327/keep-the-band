@@ -1,0 +1,55 @@
+{
+  "cases": 15,
+  "frames": 300032,
+  "exact_clean_identity_frames": 32769,
+  "peak_abs_stream_vs_python": {
+    "fixed": 0.0,
+    "regression": 5.960464477539063e-08,
+    "flow": 5.960464477539063e-08,
+    "flow-zero": 5.960464477539063e-08,
+    "protected": 7.078051567077637e-08
+  },
+  "peak_abs_full_cli_vs_python": {
+    "protected_50": 5.960464477539063e-08,
+    "protected_75": 5.960464477539063e-08,
+    "protected_100": 5.960464477539063e-08
+  },
+  "live_phase_continuous_transition": {
+    "backing_before": {
+      "frames": 86698,
+      "fraction_native_exact_stereo_dry": 0.3714387875152829,
+      "mean_guard": 0.056259214878082275,
+      "protected_minus_dry_rms": 0.0004191846657889865,
+      "unguarded_minus_dry_rms": 0.0023237973924133313,
+      "protected_minus_fixed_rms": 0.0005776194475944969,
+      "unguarded_minus_fixed_rms": 0.0021160494672701827
+    },
+    "singing": {
+      "frames": 73387,
+      "fraction_native_exact_stereo_dry": 0.0,
+      "mean_guard": 1.0,
+      "protected_minus_dry_rms": 0.06489479310377715,
+      "unguarded_minus_dry_rms": 0.06489479292006478,
+      "protected_minus_fixed_rms": 0.0022903024687006375,
+      "unguarded_minus_fixed_rms": 0.0022903025097232342
+    },
+    "backing_after": {
+      "frames": 86699,
+      "fraction_native_exact_stereo_dry": 0.2399220290891475,
+      "mean_guard": 0.2113754153251648,
+      "protected_minus_dry_rms": 0.002001969535401445,
+      "unguarded_minus_dry_rms": 0.003401721100005491,
+      "protected_minus_fixed_rms": 0.0013682032570466374,
+      "unguarded_minus_fixed_rms": 0.00234762391651768
+    },
+    "reference_peak_error": 7.078051567077637e-08,
+    "max_gate_change_per_sample": 0.0018187761306762695,
+    "onset_nearest_half_gate_crossing_ms": -1.4285714285714286,
+    "offset_nearest_half_gate_crossing_ms": 300.4988662131519,
+    "reference_strength_peak_error": {
+      "50": 5.960464477539063e-08,
+      "75": 5.960464477539063e-08,
+      "100": 7.078051567077637e-08
+    }
+  }
+}

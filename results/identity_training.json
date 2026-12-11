@@ -1,0 +1,383 @@
+{
+  "trained_and_calibrated_on": "only the training manifest. Never read test items.",
+  "model": "binary logistic identity gate, 60 coefficients and 1 intercept",
+  "feature_layout": "band-major, raw features 0..4 of frozen flow; (2*current+past24+future24)/4",
+  "score": "sigmoid(x @ linear + bias); affine folded from fit-only standardization",
+  "deployment": "clip and cubic smoothstep between fitted cuts; sample-linear interpolation over hop. Gates full corrected vocal; silence in the estimate produces unchanged aligned dry stereo.",
+  "labels": "max(soft true vocal activity at -48..-30 dB relative to mix, clipped least-squares projection of true vocal onto frozen flow-corrected estimate); exactly zero for pure backing.",
+  "objective": "cross entropy to soft labels, L2=.015 on standardized linear coefficients",
+  "calibration": "greatest median pure-backing SDR gain over frozen flow satisfying >=99% of prior coherent subtraction on every measured sung development track, worst mixed SDR >= -0.25 dB and median >= -0.02 dB vs flow.",
+  "ancestor_exposure": "The frozen previous-version flow was trained on all 40 original training recordings; this artist-disjoint development split is only held out from fitting the new gate.",
+  "records": [
+    {
+      "id": "A Classic Education - NightOwl",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "fa9a5779bf12a0d3a762417746a0e0e94822ec8332ae8164bfad8e09f89922fa"
+    },
+    {
+      "id": "Aimee Norwich - Child",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "e552ec6ccfd920e6ed31a75ab1d1c1499c8440e42ec920baa24fbc16f2dad1d5"
+    },
+    {
+      "id": "Alexander Ross - Goodbye Bolero",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "ace1fe40b9baac37379a3e1dcb4ddda98a51fb09fa8512ff1c6ed4b595820a87"
+    },
+    {
+      "id": "Alexander Ross - Velvet Curtain",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "9a3701372b454db5b2f75cb8e4feb051590e3ffbe85e67e33687cfe5efd64cab"
+    },
+    {
+      "id": "Auctioneer - Our Future Faces",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "c99a2587599f740f9c3f981adc8d5edc5f09479e03ea7b2b2bc85958c2973721"
+    },
+    {
+      "id": "AvaLuna - Waterduct",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "a6c673a56d35d61820661d277bc98597ae737504c90ca9488a6141b6d37695e0"
+    },
+    {
+      "id": "BigTroubles - Phantom",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "5dfe78e3c9e3ae69efeb747b02aab7f7816c8c92aeaf7338a2bfadf5659c341e"
+    },
+    {
+      "id": "Celestial Shore - Die For Us",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "7d279c02b88ab459ceba2e233922a0dc3c9c1a13cfa260132ef2cf6da85f3788"
+    },
+    {
+      "id": "Clara Berry And Wooldog - Air Traffic",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "8bfc566886f07cecbae2e0f5adc5b680fffaa0970d0f9cd95b534d2e85379dfc"
+    },
+    {
+      "id": "Clara Berry And Wooldog - Stella",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "50d3013cfdbe3ec15dc5dcdda5b141978ab1bd70d3d367926ed725a2f936ea41"
+    },
+    {
+      "id": "Clara Berry And Wooldog - Waltz For My Victims",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "cce70a9326a54dd8926ec50030315d8e3819b9ffd52edb19c2b559c258a6a67b"
+    },
+    {
+      "id": "Creepoid - OldTree",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "08c058789e4651aab53d58f54d03b76d9ff3a1824b5c802a65b1d9e70ee99415"
+    },
+    {
+      "id": "Dreamers Of The Ghetto - Heavy Love",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "a941badd5e516876ec9ddce6a422d0b7a7c5cce433760ab6029d1a44b5573f39"
+    },
+    {
+      "id": "Faces On Film - Waiting For Ga",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "d0ac7a1c0c6e63312ab5ed955af5f936be0342eff5fea0e7e08cd76fbcf23eee"
+    },
+    {
+      "id": "Grants - PunchDrunk",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "b2652576206720066113fa4dab96a3b83009a5562e4cdd1e8a968577c6585a67"
+    },
+    {
+      "id": "Helado Negro - Mitad Del Mundo",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "5e4c2a5434e3bcfef8544e1e99e24d23dd3c33dffb3d7b0c9df452384c472976"
+    },
+    {
+      "id": "Hezekiah Jones - Borrowed Heart",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "6369e2d1a1da757009399683c2fbc88775a235a2cb3db534b35442137c06e812"
+    },
+    {
+      "id": "Hop Along - Sister Cities",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "fd2e73d9aa61362f06a39e5ec21c821e0934c2b76022da7731f9e5a648f0d0da"
+    },
+    {
+      "id": "Invisible Familiars - Disturbing Wildlife",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "8dc99e3eebec6d8a701f1fabfa3435b4f5beccb5f7bf7d5cdaff1a0808118750"
+    },
+    {
+      "id": "Lushlife - Toynbee Suite",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "c4ce63030c7f2222af7d0fef60dc44afcc9ff4a4e2c47fb1f04390eb9e708362"
+    },
+    {
+      "id": "Matthew Entwistle - Dont You Ever",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "673371d1d1df4d47b7013842eb50831532ea26a4c58386f42696be550a27d350"
+    },
+    {
+      "id": "Meaxic - Take A Step",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "7d9b4545fb2ee7765da96df9b499bb39965ff1a3272ed24d6f84335b97b843b1"
+    },
+    {
+      "id": "Meaxic - You Listen",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "a0f1ccba2884a68cfa8b6b423713e5c575ecfa11efd522bd967ad99258e7eaa4"
+    },
+    {
+      "id": "Music Delta - 80s Rock",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "9ecc7148eacab1350612cb528da31b15a353b7b62725e9ea4765553be6ea4e12"
+    },
+    {
+      "id": "Music Delta - Beatles",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "bde2d1cec43fac6638068e10d64a5b16a9ecbd11462cfdcc81ebd2666f41699d"
+    },
+    {
+      "id": "Music Delta - Britpop",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "1bcb13c8010b7318bb416492cab69587781a05b7faf6bce211fb7530c781922c"
+    },
+    {
+      "id": "Music Delta - Country1",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "d1ea0b025fd4514b24bef0da4de53a300b3c4ea2d72a7cb2d0aebedb0ba3dc46"
+    },
+    {
+      "id": "Music Delta - Disco",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "c9b83b51d9452071f8d538d65dba8e85035662981d23be8d9b57ece93b6346e8"
+    },
+    {
+      "id": "Music Delta - Gospel",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "35eb1e578a42d4009e31f18b0a73aefb4ae8037c7108799b8d377d6c3b4f55b1"
+    },
+    {
+      "id": "Music Delta - Grunge",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "ec54ca1668c2e3164197d87837140cf97b7f18a3a61191f54afc6bb9aed45806"
+    },
+    {
+      "id": "Night Panther - Fire",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "e336ad0ba99877c2269e68a01d9f63e156046012848f0a07a5c4c9e3dc137922"
+    },
+    {
+      "id": "Port St Willow - Stay Even",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "ad684154f033b9340fa5885d75835bd94f61fbda446d6e531af6fd7d987238dd"
+    },
+    {
+      "id": "Secret Mountains - High Horse",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "f451a70affec4e409b267bb4e8bb74035cf8c5f6f5cb6e1947d7ef51c99e58ce"
+    },
+    {
+      "id": "Snowmine - Curfews",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "df6a88d856d5f24c9e0ae90265c5d1efe5d366ebd7e8b8a6bda2286aedeb722c"
+    },
+    {
+      "id": "Steven Clark - Bounty",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "710fe86884e9b91d7a0ae431af689f169270d2adfafa29f7f4cedb4f6b50c8e6"
+    },
+    {
+      "id": "Strand Of Oaks - Spacestation",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "1688504d44e47e9e4159604b234e30f5238181f6b78c0b1570551bc11fbac768"
+    },
+    {
+      "id": "Sweet Lights - You Let Me Down",
+      "split": "calibration",
+      "samples": 300032,
+      "mix_sha256_float32": "cf6bc2621c793be42e669cab7e8f5ef768cf1c67a637984e221183bb6ddfc4c6"
+    },
+    {
+      "id": "The Districts - Vermont",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "6ac9ffa8819d51e3dfc61b56ed87abb561f20619525799131f36a626ab24f3da"
+    },
+    {
+      "id": "The Scarlet Brand - Les Fleurs Du Mal",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "ba13b958286735e0b45f7a4072873bea92cb978785934871c27eadeaeec885c5"
+    },
+    {
+      "id": "The So So Glos - Emergency",
+      "split": "fit",
+      "samples": 300032,
+      "mix_sha256_float32": "4593ba9c1772efddb17a8dc98f100a24b8b16e5db423056d71bf2e553ac8aaf8"
+    }
+  ],
+  "fit_tracks": 32,
+  "development_tracks": 8,
+  "fitting_frames": 37568,
+  "dev_scores": [
+    {
+      "cuts": [
+        0.0010000000474974513,
+        0.009999999776482582
+      ],
+      "clean_sdr_delta_median": 0.1202364363382461,
+      "clean_fully_closed_samples_median": 0.0,
+      "mixed_sdr_delta_median": 0.0,
+      "mixed_sdr_delta_worst": 0.0,
+      "retained_coherent_subtraction_min": 1.0
+    },
+    {
+      "cuts": [
+        0.009999999776482582,
+        0.05000000074505806
+      ],
+      "clean_sdr_delta_median": 1.5727862891659026,
+      "clean_fully_closed_samples_median": 0.3098802794368601,
+      "mixed_sdr_delta_median": 0.0,
+      "mixed_sdr_delta_worst": -0.0007079695525267333,
+      "retained_coherent_subtraction_min": 0.9997888549722938
+    },
+    {
+      "cuts": [
+        0.029999999329447746,
+        0.11999999731779099
+      ],
+      "clean_sdr_delta_median": 4.305133438877066,
+      "clean_fully_closed_samples_median": 0.7270107855162116,
+      "mixed_sdr_delta_median": 0.0,
+      "mixed_sdr_delta_worst": -0.009814010017121183,
+      "retained_coherent_subtraction_min": 0.9951215763842546
+    },
+    {
+      "cuts": [
+        0.05999999865889549,
+        0.20000000298023224
+      ],
+      "clean_sdr_delta_median": 5.310402367330597,
+      "clean_fully_closed_samples_median": 0.827670048528157,
+      "mixed_sdr_delta_median": 0.0,
+      "mixed_sdr_delta_worst": -0.023672065815204202,
+      "retained_coherent_subtraction_min": 0.9897587823814064
+    },
+    {
+      "cuts": [
+        0.10000000149011612,
+        0.30000001192092896
+      ],
+      "clean_sdr_delta_median": 6.748100344835411,
+      "clean_fully_closed_samples_median": 0.9300591270264504,
+      "mixed_sdr_delta_median": -7.687632863338982e-05,
+      "mixed_sdr_delta_worst": -0.034935786183166194,
+      "retained_coherent_subtraction_min": 0.9851451801780843
+    },
+    {
+      "cuts": [
+        0.15000000596046448,
+        0.4000000059604645
+      ],
+      "clean_sdr_delta_median": 9.6870969509577,
+      "clean_fully_closed_samples_median": 0.9556513971843004,
+      "mixed_sdr_delta_median": -0.0009065982915786968,
+      "mixed_sdr_delta_worst": -0.04667538104119618,
+      "retained_coherent_subtraction_min": 0.9788857546021454
+    },
+    {
+      "cuts": [
+        0.20000000298023224,
+        0.5
+      ],
+      "clean_sdr_delta_median": 14.47686656936702,
+      "clean_fully_closed_samples_median": 0.97185800181314,
+      "mixed_sdr_delta_median": -0.0021897461822041804,
+      "mixed_sdr_delta_worst": -0.06127243736067378,
+      "retained_coherent_subtraction_min": 0.9674238788608913
+    },
+    {
+      "cuts": [
+        0.25,
+        0.6000000238418579
+      ],
+      "clean_sdr_delta_median": 19.330864527965904,
+      "clean_fully_closed_samples_median": 0.9786789409129693,
+      "mixed_sdr_delta_median": -0.004634657912404836,
+      "mixed_sdr_delta_worst": -0.07570684342321296,
+      "retained_coherent_subtraction_min": 0.9504621821782681
+    },
+    {
+      "cuts": [
+        0.30000001192092896,
+        0.699999988079071
+      ],
+      "clean_sdr_delta_median": 25.346767058234903,
+      "clean_fully_closed_samples_median": 0.983798394837884,
+      "mixed_sdr_delta_median": -0.006320071762981046,
+      "mixed_sdr_delta_worst": -0.08965638484782895,
+      "retained_coherent_subtraction_min": 0.9236122600956399
+    }
+  ],
+  "selected": {
+    "cuts": [
+      0.029999999329447746,
+      0.11999999731779099
+    ],
+    "clean_sdr_delta_median": 4.305133438877066,
+    "clean_fully_closed_samples_median": 0.7270107855162116,
+    "mixed_sdr_delta_median": 0.0,
+    "mixed_sdr_delta_worst": -0.009814010017121183,
+    "retained_coherent_subtraction_min": 0.9951215763842546
+  },
+  "separator_sha256": "f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148",
+  "flow_sha256": "ed27dfd12882393cee1d300df976954ff6a5d2f2579918d79433617f76af4aca",
+  "weights_sha256": "6c3357f2390af18c20a7aa64b9c5b9023520f6f885ebf12b66587c51cfbb7572",
+  "weight_license": "CC BY-NC-SA 4.0, see native/licenses/Adaptive-training-tracks.txt",
+  "machine": "arm64",
+  "numpy": "2.5.4",
+  "elapsed_seconds": 4.137021541944705,
+  "reproduction": {
+    "cold_cache_training_seconds": 103.79326879093423,
+    "cached_refit_seconds": 4.137021541944705,
+    "weights_sha256": "6c3357f2390af18c20a7aa64b9c5b9023520f6f885ebf12b66587c51cfbb7572",
+    "byte_identical": true,
+    "cold_frozen_separations": 80,
+    "cache_hit_refit": 80
+  }
+}

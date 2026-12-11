@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/native/build/
+
+# Downloaded corpora, local experiment outputs, and listening renders.
+/data*/
+/run/
+/run-*/
+*.wav
+*.flac
+*.stem.mp4
+MUSDB18*.zip
+
+# Only the two published model files belong in source control.
+/models/*
+!/models/flow-postfilter-pilot.npz
+!/models/identity-guard.npz
+
+# Generated locally by the dataset preparation script.
+/results/musdb7_inventory.json
