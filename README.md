@@ -4,9 +4,11 @@
 
 在 Apple Silicon Mac 上实时压低歌曲中的人声，让伴奏继续播放。打开你常用的浏览器或音乐播放器即可使用，只有最终混音也能处理。所有音频都在本机推理，使用发行版无需安装 Python 或虚拟音频驱动。
 
-[下载 macOS App](https://github.com/Gao327/keep-the-band/releases/download/v1.5.0/AccompanimentTap-macOS.zip) · [v1.5.0 发布页](https://github.com/Gao327/keep-the-band/releases/tag/v1.5.0)
+[下载 macOS App](https://github.com/Gao327/keep-the-band/releases/download/v1.5.1/AccompanimentTap-macOS.zip) · [v1.5.1 发布页](https://github.com/Gao327/keep-the-band/releases/tag/v1.5.1)
 
 ## 开始播放
+
+App 默认跟随 macOS 的语言偏好。在窗口中的 **Language / 语言** 菜单可以选择 **跟随系统**、**English** 或 **简体中文**。播放时也能切换，下次打开会记住你的选择。
 
 1. 在 **macOS 14.2 或以上的 Apple Silicon Mac** 上解压 `AccompanimentTap-macOS.zip`，打开 `AccompanimentTap.app`。
 2. 在浏览器或播放器放一首歌，点击 **开始去人声**，按 macOS 提示允许录制系统音频。如果系统要求重开 App，授权后重新打开。权限也可在「系统设置 → 隐私与安全性 → 录屏与系统录音」查看。
@@ -42,7 +44,7 @@
 
 App 以基础款 M1 可执行的 arm64 指令集和 macOS 14.2 为构建目标。目前的实机计算测试来自 **M2 Max CPU**。100% 去声、开启乐器保护时，1,292 个 512 帧音频包的处理耗时 p99 为 **2.64 毫秒**，每包预算为 **11.61 毫秒**，此次测量没有超时包。该数值包括分离、修复与混音的计算时间；从播放器到扬声器的实际延迟还包括预读、系统采集和设备缓冲。 [原始测速日志](results/identity_native_m2_max.txt)
 
-基础款 M1 的持续播放性能尚待真机验证。可从发布页另取 `AccompanimentRefineProbe-macOS.zip`，解压后双击 `Test-on-this-Mac.command`，查看 `protected` 一行的 p99 和超时包数。该工具也能以相同强度渲染自己的 WAV 做对照。 [测速与渲染命令](native/refine/README.zh.md)
+基础款 M1 的持续播放性能尚待真机验证。要在自己的 Mac 上测速，解压测速工具后双击 `Test-on-this-Mac.command`，查看 `protected` 一行的 p99 和超时包数。该工具也能以相同强度渲染自己的 WAV 做对照。 [下载测速工具](https://github.com/Gao327/keep-the-band/releases/download/v1.5.1/AccompanimentRefineProbe-macOS.zip) · [测速与渲染命令](native/refine/README.zh.md)
 
 ## 从源码构建与验证
 

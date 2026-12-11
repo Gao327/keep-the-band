@@ -7,22 +7,27 @@
     <key>CFBundleExecutable</key>
     <string>AccompanimentTap</string>
     <key>CFBundleName</key>
-    <string>AccompanimentTap</string>
+    <string>Keep the Band</string>
     <key>CFBundleDisplayName</key>
-    <string>伴奏 · 实时去人声</string>
+    <string>Keep the Band</string>
     <key>CFBundleDevelopmentRegion</key>
-    <string>zh_CN</string>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>zh-Hans</string>
+    </array>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>
-    <string>6</string>
+    <string>7</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.5</string>
+    <string>1.5.1</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.2</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSAudioCaptureUsageDescription</key>
-    <string>读取 Mac 正在播放的声音，在本机去除人声后送回你的耳机或扬声器。</string>
+    <string>Keep the Band captures audio playing on your Mac to reduce vocals locally and play the accompaniment through your headphones or speakers.</string>
 </dict>
 </plist>

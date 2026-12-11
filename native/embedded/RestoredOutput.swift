@@ -25,7 +25,7 @@ final class RestoredOutput {
 
     init(mode: RestorationMode) throws {
         guard let state = refine_create(mode.dspMode) else {
-            throw ModelError(message: "无法启动伴奏修复模型。")
+            throw AppTextError("error.model.restoreStart")
         }
         self.state = state
     }
@@ -34,16 +34,16 @@ final class RestoredOutput {
 
     func process(_ separator: OpaquePointer, _ pcm: Data, level: RemovalLevel,
                  mode: AdaptiveMode) throws -> Data {
-        guard pcm.count == 4096 else { throw ModelError(message: "每次推理需要 512 个立体声采样帧。") }
+        guard pcm.count == 4096 else { throw AppTextError("error.model.frameCount") }
         var error = [CChar](repeating: 0, count: 1024)
         let capacity = error.count
         let ok = pcm.withUnsafeBytes { input in
             vocal_process_components(separator, input.baseAddress!, nil, 1, mode.rawValue,
                                      &mix, &voice, &error, capacity)
         }
-        guard ok != 0 else { throw ModelError(message: "人声分离失败：\(String(cString: error))") }
+        guard ok != 0 else { throw modelRuntimeError("error.model.separate", error) }
         let status = refine_process_512(state, mix, voice, &corrected, &delayed)
-        guard status >= 0 else { throw ModelError(message: "伴奏修复失败。") }
+        guard status >= 0 else { throw AppTextError("error.model.restoreProcess") }
         let target = level.gain
         let previous = lastGain ?? target
         lastGain = target

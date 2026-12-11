@@ -7,11 +7,6 @@ import Foundation
 import os.lock
 import VocalEngine
 
-private struct PlaybackFailure: LocalizedError {
-    let errorDescription: String?
-    init(_ message: String) { errorDescription = message }
-}
-
 // A fixed-size stereo ring. Only the non-realtime writer waits for the lock.
 // The realtime reader emits silence if the buffer is busy or needs priming.
 final class TapPlaybackRing {
@@ -57,11 +52,11 @@ final class TapPlaybackRing {
     func write(_ data: Data) throws -> Bool {
         let bytesPerFrame = 2 * MemoryLayout<Float>.size
         guard data.count % bytesPerFrame == 0 else {
-            throw PlaybackFailure("播放数据未对齐到完整的立体声采样帧。")
+            throw AppTextError("error.playback.stereoFrames")
         }
         let frames = data.count / bytesPerFrame
         guard frames <= capacity else {
-            throw PlaybackFailure("单个播放块超过 \(capacity) 个采样帧。")
+            throw AppTextError("error.playback.blockSize", capacity)
         }
         if frames == 0 { return true }
         os_unfair_lock_lock(lock)
@@ -131,12 +126,12 @@ final class PlaybackPitch {
 
     func prepare() throws {
         if shifter == nil { shifter = pitch_create() }
-        guard shifter != nil else { throw PlaybackFailure("无法初始化升降调处理器。") }
+        guard shifter != nil else { throw AppTextError("error.playback.pitchSetup") }
     }
 
     func process(_ interleaved: Data) throws -> Data {
         guard interleaved.count.isMultiple(of: 2 * MemoryLayout<Float>.size) else {
-            throw PlaybackFailure("升降调输入未对齐到完整的立体声采样帧。")
+            throw AppTextError("error.playback.pitchFrames")
         }
         if interleaved.isEmpty { return interleaved }
         settingLock.lock()
@@ -153,7 +148,7 @@ final class PlaybackPitch {
                               Int32(semitones), previouslyPlaying)
             }
         }
-        guard result >= 0 else { throw PlaybackFailure("升降调处理失败。") }
+        guard result >= 0 else { throw AppTextError("error.playback.pitchProcess") }
         active = result != 0
         return output
     }
@@ -182,7 +177,7 @@ final class TapPlayback {
 
     // Call start, enqueue, checkHealth and stop from a serial non-render context.
     func start() throws {
-        guard engine == nil else { throw PlaybackFailure("播放设备已经启动。") }
+        guard engine == nil else { throw AppTextError("error.playback.started") }
         // AVAudioEngine can raise an Objective-C exception when Core Audio's
         // device or Audio Component service is unavailable (e.g. headless).
         var defaultDevice = AudioObjectID(kAudioObjectUnknown)
@@ -191,21 +186,21 @@ final class TapPlayback {
             mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
         guard AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &address, 0, nil,
                 &size, &defaultDevice) == noErr, defaultDevice != kAudioObjectUnknown else {
-            throw PlaybackFailure("当前进程未找到系统默认输出。请连接耳机或选择 Mac 扬声器，再从 Finder 启动。")
+            throw AppTextError("error.playback.defaultDevice")
         }
         var hal = AudioComponentDescription(componentType: kAudioUnitType_Output,
             componentSubType: kAudioUnitSubType_HALOutput, componentManufacturer: kAudioUnitManufacturer_Apple,
             componentFlags: 0, componentFlagsMask: 0)
         guard AudioComponentFindNext(nil, &hal) != nil else {
-            throw PlaybackFailure("无法访问系统音频输出服务。请从 Mac 的图形登录会话启动。")
+            throw AppTextError("error.playback.outputService")
         }
         let candidate = AVAudioEngine()
         let output = candidate.outputNode.inputFormat(forBus: 0)
         guard output.sampleRate > 0, output.channelCount > 0 else {
-            throw PlaybackFailure("没有可用的输出设备。请连接耳机或选择 Mac 扬声器。")
+            throw AppTextError("error.playback.noDevice")
         }
         guard let stereo = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2) else {
-            throw PlaybackFailure("无法设置 44.1 kHz 立体声输出。")
+            throw AppTextError("error.playback.outputFormat")
         }
         let ring = self.ring
         ring.reset()
@@ -232,7 +227,11 @@ final class TapPlayback {
         candidate.attach(source)
         candidate.connect(source, to: candidate.mainMixerNode, format: stereo)
         candidate.prepare()
-        try candidate.start()
+        do {
+            try candidate.start()
+        } catch let error as NSError {
+            throw AppTextError("error.playback.startSystem", error.domain, String(error.code))
+        }
         engine = candidate
         configurationLock.lock()
         configurationChanged = false
@@ -251,7 +250,7 @@ final class TapPlayback {
         let changed = configurationChanged
         configurationLock.unlock()
         guard !changed, engine?.isRunning == true else {
-            throw PlaybackFailure("输出设备发生变化或停止工作，请重新启动去人声。")
+            throw AppTextError("error.playback.changed")
         }
     }
 

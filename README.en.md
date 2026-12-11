@@ -4,22 +4,24 @@ English · [简体中文](README.md)
 
 Turn down the vocals while a song plays in your usual browser or music player on an Apple Silicon Mac. The app works from the final stereo mix. All audio processing runs on your Mac. The prebuilt app needs neither Python nor a virtual audio driver.
 
-[Download the macOS app](https://github.com/Gao327/keep-the-band/releases/download/v1.5.0/AccompanimentTap-macOS.zip) · [v1.5.0 release](https://github.com/Gao327/keep-the-band/releases/tag/v1.5.0)
+[Download the macOS app](https://github.com/Gao327/keep-the-band/releases/download/v1.5.1/AccompanimentTap-macOS.zip) · [v1.5.1 release](https://github.com/Gao327/keep-the-band/releases/tag/v1.5.1)
 
 ## Play a song
 
+The app follows your macOS language preference by default. In the window, use **Language / 语言** to choose **System default**, **English**, or **简体中文**. You can switch while a song is playing. The app remembers your choice the next time you open it.
+
 1. On an **Apple Silicon Mac running macOS 14.2 or later**, unzip `AccompanimentTap-macOS.zip` and open `AccompanimentTap.app`.
-2. Play a song in your browser or music player. Click **开始去人声** (Start vocal removal) and allow system audio recording when macOS prompts you. Reopen the app if prompted. You can review the permission in **System Settings → Privacy & Security → Screen & System Audio Recording**.
-3. Listen through your headphones or speakers. Click **停止并恢复原声** (Stop and restore original audio) or close the window to return to normal playback. While processing is active, the mix also includes notification sounds from other apps.
+2. Play a song in your browser or music player. Click **Start vocal removal** and allow system audio recording when macOS prompts you. Reopen the app if prompted. You can review the permission in **System Settings → Privacy & Security → Screen & System Audio Recording**.
+3. Listen through your headphones or speakers. Click **Stop and restore original audio** or close the window to return to normal playback. While processing is active, the mix also includes notification sounds from other apps.
 
-The app starts in fixed mode (**固定**) with vocal removal at **75%** and output restoration off. During playback, choose **50%, 75%, or 100%** to control how much of the *estimated vocal signal* the app subtracts. If the drums or guitars lose too much presence, try the next lower setting. To sing in a more comfortable key, shift the pitch from **−12 to +12 semitones** while keeping the tempo.
+The app starts in **Fixed** mode with vocal removal at **75%** and output restoration off. During playback, choose **50%, 75%, or 100%** to control how much of the *estimated vocal signal* the app subtracts. If the drums or guitars lose too much presence, try the next lower setting. To sing in a more comfortable key, shift the pitch from **−12 to +12 semitones** while keeping the tempo.
 
-To try **instrument protection** in 1.5, set **输出修复（实验）** (Experimental output restoration) to **生成式（乐器保护）** (Generative with instrument protection) before starting. Pick an instrumental passage that leads into a vocal line. Play it twice from the same point, with restoration on and off, keeping volume, removal strength, and pitch fixed. Restoration adds about **0.30 seconds** of lookahead.
+To try **instrument protection** in 1.5, set **Output restoration (experimental)** to **Generative (instrument protection)** before starting. Pick an instrumental passage that leads into a vocal line. Play it twice from the same point, with restoration on and off, keeping volume, removal strength, and pitch fixed. Restoration adds about **0.30 seconds** of lookahead.
 
 ## How the audio is processed
 
 1. **Capture system audio.** A macOS Core Audio tap captures playback from other apps and excludes Keep the Band’s own output. The inference worker receives 44.1 kHz stereo audio in packets of 512 frames.
-2. **Estimate the vocals.** StemgenRT’s standalone ONNX vocal model processes 128 frames at a time and carries the network state into the next step. The app delays the original mix by 128 frames to align it with the estimate, then subtracts the selected fraction of the vocals. The per-segment (**按片段**) and segment-and-timbre (**片段＋音色**) modes can adapt the estimate using recent spectral and stereo features. [Upstream StemgenRT project](https://github.com/sweetspotsoundsystem/stemgen-rt) · [Native separator](native/embedded/VocalEngine.c)
+2. **Estimate the vocals.** StemgenRT’s standalone ONNX vocal model processes 128 frames at a time and carries the network state into the next step. The app delays the original mix by 128 frames to align it with the estimate, then subtracts the selected fraction of the vocals. The **Per segment** and **Segment + timbre** modes can adapt the estimate using recent spectral and stereo features. [Upstream StemgenRT project](https://github.com/sweetspotsoundsystem/stemgen-rt) · [Native separator](native/embedded/VocalEngine.c)
 3. **Decide when to preserve the instruments.** Experimental restoration analyzes 12 frequency bands in each 1,024-frame short-time Fourier transform window. A four-step conditional flow model estimates how much of the initial accompaniment and vocal estimate to mix back into each band. The 1.5 protection model uses spectral features from the current frame and the 24 frames on either side to predict a removal coefficient from 0 to 1. At zero, the aligned original stereo samples pass through directly. At one, the full corrected vocal estimate is subtracted. Intermediate values give a smooth transition. The model trains on both full vocal mixes and instrument-only stems. For the instrument-only examples, its target is the original audio. [Restoration experiments](RESTORATION.en.md) · [Instrument protection training and implementation](IDENTITY.en.md)
 4. **Shift pitch and play.** At the original key, the result goes straight to playback. When you change the key, Signalsmith Stretch processes both stereo channels together before the app sends the signal to the current output device. Pitch shifting adds about 70 milliseconds of buffering. [Pitch shifter](native/embedded/PitchEngine.cpp)
 
@@ -42,7 +44,7 @@ In 50 transition tests with two seconds of vocals, vocal removal activated in 49
 
 The app targets the arm64 instruction set supported by the base M1 and requires macOS 14.2 or later. Compute times were measured on an **M2 Max CPU**. At 100% vocal removal with instrument protection enabled, the 99th-percentile processing time was **2.64 milliseconds** across 1,292 packets of 512 frames each. Every packet met its **11.61-millisecond** deadline in this run. The measurement includes separation, restoration, and mixing. End-to-end playback latency also includes lookahead, system audio capture, and device buffering. [Raw benchmark log](results/identity_native_m2_max.txt)
 
-Sustained playback on a base M1 still needs testing on that hardware. To benchmark your Mac, download `AccompanimentRefineProbe-macOS.zip` from the release page, unzip it, and double-click `Test-on-this-Mac.command`. In the `protected` row, check p99 and the number of packets that ran over budget. The tool can also render your own WAV files at matched removal strengths for comparison. [Benchmark and rendering commands](native/refine/README.en.md)
+Sustained playback on a base M1 still needs testing on that hardware. To benchmark your Mac, unzip the benchmark tool and double-click `Test-on-this-Mac.command`. In the `protected` row, check p99 and the number of packets that ran over budget. The tool can also render your own WAV files at matched removal strengths for comparison. [Download the benchmark tool](https://github.com/Gao327/keep-the-band/releases/download/v1.5.1/AccompanimentRefineProbe-macOS.zip) · [Benchmark and rendering commands](native/refine/README.en.md)
 
 ## Build and test from source
 

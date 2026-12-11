@@ -12,7 +12,7 @@ private final class LiveSession {
     private let tap = TapCapture()
     private let output = TapPlayback()
     private let model: EmbeddedWorker
-    private let fault: (String) -> Void
+    private let fault: (Error) -> Void
     private var pending = Data()
     private let lock = NSLock()
     private var accepting = false
@@ -20,7 +20,7 @@ private final class LiveSession {
     private var failed = false
     private var removal: (level: RemovalLevel, mode: AdaptiveMode)
     init(level: RemovalLevel, mode: AdaptiveMode, semitones: Int, restoration: RestorationMode,
-         onFault: @escaping (String) -> Void) {
+         onFault: @escaping (Error) -> Void) {
         model = EmbeddedWorker(restoration: restoration)
         removal = (level, mode)
         fault = onFault
@@ -37,12 +37,12 @@ private final class LiveSession {
         lock.lock(); defer { lock.unlock() }
         return accepting ? removal : nil
     }
-    private func report(_ text: String) {
+    private func report(_ error: Error) {
         lock.lock()
         let send = accepting && !failed
         failed = true
         lock.unlock()
-        if send { fault(text) }
+        if send { fault(error) }
     }
     var hasAudio: Bool {
         lock.lock(); defer { lock.unlock() }
@@ -53,7 +53,7 @@ private final class LiveSession {
         try output.start() // Register our playback PID with Core Audio before exclusion.
         lock.lock(); accepting = true; lock.unlock()
         try tap.start(onAudio: { [weak self] pcm in self?.consume(pcm) },
-                      onFailure: { [weak self] text in self?.report(text) })
+                      onFailure: { [weak self] error in self?.report(error) })
     }
     private func consume(_ pcm: Data) {
         guard activeRemoval() != nil else { return }
@@ -66,7 +66,7 @@ private final class LiveSession {
                 let packet = pending.subdata(in: index..<(index + 4096))
                 index += 4096
                 let backing = try model.process(packet, level: removal.level, mode: removal.mode)
-                guard backing.count == 4096 else { throw LiveError("模型返回了不完整的音频块。") }
+                guard backing.count == 4096 else { throw AppTextError("ui.incompletePacket") }
                 _ = try output.enqueue(backing)
                 if !hasAudio {
                     let present = packet.withUnsafeBytes { buf in
@@ -78,7 +78,7 @@ private final class LiveSession {
                 }
             }
             pending = Data(pending[index..<end])
-        } catch { report(error.localizedDescription) }
+        } catch { report(error) }
     }
     func check() throws { try output.checkHealth() }
     func stop() {
@@ -168,98 +168,100 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
     private let lifecycle = DispatchQueue(label: "org.accompanimentlab.session", qos: .userInitiated)
     private var session: LiveSession?
     private var window: NSWindow!
-    private let status = NSTextField(labelWithString: "已就绪")
+    private let status = NSTextField(labelWithString: "")
     private let explanation = NSTextField(wrappingLabelWithString: "")
-    private var action: NSButton!
-    private var privacy: NSButton!
+    private let appMenuItem = NSMenuItem()
+    private let quitItem = NSMenuItem(title: "", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+    private lazy var action = NSButton(title: "", target: self, action: #selector(toggle))
+    private lazy var privacy = NSButton(title: "", target: self, action: #selector(openPrivacy))
+    private let languageLabel = NSTextField(labelWithString: "")
+    private let languagePicker = NSPopUpButton(frame: .zero, pullsDown: false)
+    private let languages: [AppLanguage] = [.system, .english, .simplifiedChinese]
+    private let modeLabel = NSTextField(labelWithString: "")
+    private let strengthLabel = NSTextField(labelWithString: "")
+    private let restorationLabel = NSTextField(labelWithString: "")
+    private let pitchLabel = NSTextField(labelWithString: "")
+    private let modes = NSSegmentedControl()
+    private let strength = NSSegmentedControl()
+    private let restoration = NSSegmentedControl()
     private var level: RemovalLevel = .balanced
     private var adaptiveMode: AdaptiveMode = .manual
-    private let strengthLabel = NSTextField(labelWithString: "去人声强度")
-    private let restoration = NSSegmentedControl(labels: ["关闭", "回归", "生成式（乐器保护）"], trackingMode: .selectOne,
-                                                  target: nil, action: nil)
     private let pitchRange = -12...12
     private var semitones = 0
     private let pitchValue = NSTextField(labelWithString: "")
     private lazy var pitchDown = NSButton(title: "−", target: self, action: #selector(stepPitch(_:)))
     private lazy var pitchUp = NSButton(title: "+", target: self, action: #selector(stepPitch(_:)))
-    private lazy var pitchReset = NSButton(title: "回原调", target: self, action: #selector(resetPitch))
+    private lazy var pitchReset = NSButton(title: "", target: self, action: #selector(resetPitch))
     private var timer: Timer?
     private var generation = 0
     private var terminating = false
-    private enum Mode { case ready, starting, playing, stopping }
+    private var lastError: Error?
+    private enum Mode { case ready, starting, waiting, playing, stopping }
     private var mode: Mode = .ready {
-        didSet { restoration.isEnabled = mode == .ready }
+        didSet { refreshStatus() }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
+        buildInterface()
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    private func buildInterface() {
         let bar = NSMenu()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "退出伴奏", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        let item = bar.addItem(withTitle: "伴奏", action: nil, keyEquivalent: "")
-        item.submenu = appMenu
+        appMenu.addItem(quitItem)
+        bar.addItem(appMenuItem)
+        appMenuItem.submenu = appMenu
         NSApp.mainMenu = bar
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 432, height: 374),
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 418),
                           styleMask: [.titled,.closable,.miniaturizable], backing: .buffered, defer: false)
-        window.title = "伴奏 · 实时去人声"
         window.isReleasedWhenClosed = false
         window.delegate = self
         status.font = .systemFont(ofSize: 24, weight: .semibold)
         explanation.font = .systemFont(ofSize: 14)
         explanation.textColor = .secondaryLabelColor
-        explanation.preferredMaxLayoutWidth = 372
+        explanation.preferredMaxLayoutWidth = 568
         explanation.setContentCompressionResistancePriority(.required, for: .vertical)
-        action = NSButton(title: "开始去人声", target: self, action: #selector(toggle))
-        action.bezelStyle = .rounded
+        for button in [action, privacy, pitchDown, pitchUp, pitchReset] { button.bezelStyle = .rounded }
         action.keyEquivalent = "\r"
-        privacy = NSButton(title: "隐私设置…", target: self, action: #selector(openPrivacy))
-        privacy.bezelStyle = .rounded
-        privacy.isHidden = true
-        let levels = RemovalLevel.allCases
-        let strength = NSSegmentedControl(labels: levels.map { "\($0.rawValue)%" }, trackingMode: .selectOne,
-                                          target: self, action: #selector(selectLevel(_:)))
-        strength.selectedSegment = levels.firstIndex(of: level)!
-        strength.setAccessibilityLabel("去人声强度")
-        let settings = NSStackView(views: [strengthLabel, strength])
-        settings.spacing = 12
-        let modes = NSSegmentedControl(labels: ["固定", "按片段", "片段＋音色"], trackingMode: .selectOne,
-                                       target: self, action: #selector(changeAdaptive(_:)))
+        for control in [strength, modes, restoration] {
+            control.segmentCount = 3
+            control.trackingMode = .selectOne
+            control.segmentDistribution = .fit
+        }
+        for (index, level) in RemovalLevel.allCases.enumerated() {
+            strength.setLabel("\(level.rawValue)%", forSegment: index)
+        }
+        strength.target = self
+        strength.action = #selector(selectLevel(_:))
+        strength.selectedSegment = RemovalLevel.allCases.firstIndex(of: level)!
+        modes.target = self
+        modes.action = #selector(changeAdaptive(_:))
         modes.selectedSegment = Int(adaptiveMode.rawValue)
-        modes.setAccessibilityLabel("去人声模式")
-        let modeHelp = ["按所选强度去人声。", "按各频段的人声占比调整去人声强度。",
-                        "在按片段调节的基础上，从较清晰的原唱片段持续更新音色参考。"]
-        for (index, help) in modeHelp.enumerated() { modes.setToolTip(help, forSegment: index) }
-        modes.setAccessibilityHelp("按片段会按各频段的人声占比调节；片段加音色还会参考原唱的音色。")
-        let modeRow = NSStackView(views: [NSTextField(labelWithString: "去人声模式"), modes])
-        modeRow.spacing = 12
-        let restorationLabel = "输出修复（实验）"
         restoration.selectedSegment = Int(RestorationMode.off.rawValue)
-        restoration.setAccessibilityLabel(restorationLabel)
-        let restorationHelp = "开启修复会额外预读约 0.3 秒。请在开始去人声前选择。"
-        let protectedHelp = "模型按片段判断是否需要去人声。判断为纯伴奏时保留原音，有歌声时逐渐恢复去声和修复。"
-        restoration.setAccessibilityHelp("回归直接预测各频带增益。" + protectedHelp + restorationHelp)
-        restoration.setToolTip("直接播放去人声后的伴奏。", forSegment: Int(RestorationMode.off.rawValue))
-        restoration.setToolTip("用回归模型直接预测各频带增益。" + restorationHelp,
-                               forSegment: Int(RestorationMode.direct.rawValue))
-        restoration.setToolTip(protectedHelp + restorationHelp, forSegment: Int(RestorationMode.protectedFlow.rawValue))
-        let restorationRow = NSStackView(views: [NSTextField(labelWithString: restorationLabel), restoration])
-        restorationRow.spacing = 12
         pitchDown.tag = -1
-        pitchDown.setAccessibilityLabel("降低一个半音")
         pitchUp.tag = 1
-        pitchUp.setAccessibilityLabel("升高一个半音")
-        for button in [pitchDown, pitchUp, pitchReset] { button.bezelStyle = .rounded }
         pitchValue.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
         pitchValue.alignment = .center
-        pitchValue.widthAnchor.constraint(equalToConstant: 74).isActive = true
+        pitchValue.widthAnchor.constraint(greaterThanOrEqualToConstant: 104).isActive = true
+        languagePicker.target = self
+        languagePicker.action = #selector(changeLanguage(_:))
+        // Empty menu item titles are deduplicated by NSPopUpButton.
+        languagePicker.addItems(withTitles: ["System", "English", "简体中文"])
+
         let pitchControls = NSStackView(views: [pitchDown, pitchValue, pitchUp, pitchReset])
         pitchControls.spacing = 6
-        let pitchRow = NSStackView(views: [NSTextField(labelWithString: "伴奏升降调"), pitchControls])
-        pitchRow.spacing = 12
-        updatePitchControls()
-        let buttons = NSStackView(views: [action, privacy])
-        buttons.spacing = 12
-        let stack = NSStackView(views: [status, explanation, modeRow, settings, restorationRow, pitchRow, buttons])
+        let rows: [[NSView]] = [[languageLabel, languagePicker], [modeLabel, modes], [strengthLabel, strength],
+                    [restorationLabel, restoration], [pitchLabel, pitchControls], [action, privacy]]
+        let controls = rows.map { views -> NSStackView in
+            let row = NSStackView(views: views)
+            row.spacing = 12
+            return row
+        }
+        let stack = NSStackView(views: [status, explanation] + controls)
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 14
@@ -268,11 +270,48 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
         view.addSubview(stack)
         NSLayoutConstraint.activate([stack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 26),
             stack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -26),
+            explanation.widthAnchor.constraint(equalTo: stack.widthAnchor),
             stack.centerYAnchor.constraint(equalTo: view.centerYAnchor)])
-        setReady()
-        window.center()
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        refreshLanguage()
+    }
+
+    @objc private func changeLanguage(_ sender: NSPopUpButton) {
+        guard languages.indices.contains(sender.indexOfSelectedItem) else { return }
+        L10n.preference = languages[sender.indexOfSelectedItem]
+        refreshLanguage()
+    }
+
+    private func refreshLanguage() {
+        window.title = L10n.text("ui.window")
+        appMenuItem.title = L10n.text("ui.appName")
+        appMenuItem.submenu?.title = appMenuItem.title
+        quitItem.title = L10n.text("ui.quit")
+        languageLabel.stringValue = L10n.text("ui.language")
+        languagePicker.setAccessibilityLabel(languageLabel.stringValue)
+        languagePicker.item(at: 0)?.title = L10n.text("ui.language.system")
+        languagePicker.selectItem(at: languages.firstIndex(of: L10n.preference)!)
+        modeLabel.stringValue = L10n.text("ui.mode")
+        modes.setAccessibilityLabel(modeLabel.stringValue)
+        modes.setAccessibilityHelp(L10n.text("ui.mode.help"))
+        for (index, key) in ["ui.mode.fixed", "ui.mode.segment", "ui.mode.timbre"].enumerated() {
+            modes.setLabel(L10n.text(key), forSegment: index)
+            modes.setToolTip(L10n.text(key + ".help"), forSegment: index)
+        }
+        updateStrengthLabel()
+        restorationLabel.stringValue = L10n.text("ui.restoration")
+        restoration.setAccessibilityLabel(restorationLabel.stringValue)
+        restoration.setAccessibilityHelp(L10n.text("ui.restoration.help"))
+        for (index, key) in ["ui.restoration.off", "ui.restoration.regression", "ui.restoration.protected"].enumerated() {
+            restoration.setLabel(L10n.text(key), forSegment: index)
+            restoration.setToolTip(L10n.text(key + ".help"), forSegment: index)
+        }
+        pitchLabel.stringValue = L10n.text("ui.pitch")
+        pitchDown.setAccessibilityLabel(L10n.text("ui.pitch.down"))
+        pitchUp.setAccessibilityLabel(L10n.text("ui.pitch.up"))
+        pitchReset.title = L10n.text("ui.pitch.reset")
+        updatePitchControls()
+        privacy.title = L10n.text("ui.privacy")
+        refreshStatus()
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         window.makeKeyAndOrderFront(nil)
@@ -284,17 +323,38 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
             NSWorkspace.shared.open(url)
         }
     }
-    private func setReady(_ message: String? = nil) {
-        mode = .ready
-        status.stringValue = message == nil ? "已就绪" : "已停止"
-        explanation.stringValue = message ?? "在播放器里放歌，然后开始去人声。伴奏会从当前耳机或扬声器播放。"
-        action.title = "开始去人声"; action.isEnabled = true
-        privacy.isHidden = message == nil
+    private func refreshStatus() {
+        restoration.isEnabled = mode == .ready
+        action.isEnabled = mode == .ready || mode == .waiting || mode == .playing
+        action.title = L10n.text(mode == .ready || mode == .starting ? "ui.start" : "ui.stop")
+        privacy.isHidden = mode != .waiting && !(mode == .ready && lastError != nil)
+        switch mode {
+        case .ready:
+            status.stringValue = L10n.text(lastError == nil ? "ui.status.ready" : "ui.status.stopped")
+            explanation.stringValue = lastError?.localizedDescription ?? L10n.text("ui.detail.ready")
+        case .starting:
+            status.stringValue = L10n.text("ui.status.starting")
+            explanation.stringValue = L10n.text("ui.detail.starting")
+        case .waiting:
+            status.stringValue = L10n.text("ui.status.waiting")
+            explanation.stringValue = L10n.text("ui.detail.waiting")
+        case .playing:
+            status.stringValue = L10n.text("ui.status.playing")
+            explanation.stringValue = L10n.text("ui.detail.playing")
+        case .stopping:
+            status.stringValue = L10n.text("ui.status.stopping")
+            explanation.stringValue = ""
+        }
+    }
+
+    private func updateStrengthLabel() {
+        strengthLabel.stringValue = L10n.text(adaptiveMode == .manual ? "ui.strength" : "ui.strength.base")
+        strength.setAccessibilityLabel(strengthLabel.stringValue)
     }
     @objc private func toggle() {
         switch mode {
         case .ready: startSession()
-        case .playing: stopSession()
+        case .waiting, .playing: stopSession()
         case .starting, .stopping: break
         }
     }
@@ -307,7 +367,7 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
     @objc private func changeAdaptive(_ sender: NSSegmentedControl) {
         guard let selection = AdaptiveMode(rawValue: Int32(sender.selectedSegment)) else { return }
         adaptiveMode = selection
-        strengthLabel.stringValue = selection == .manual ? "去人声强度" : "基础强度"
+        updateStrengthLabel()
         session?.select(level: level, mode: adaptiveMode)
     }
     @objc private func stepPitch(_ sender: NSButton) {
@@ -323,10 +383,12 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
         session?.setPitch(semitones: value)
     }
     private func updatePitchControls() {
-        switch semitones {
-        case 0: pitchValue.stringValue = "原调（0）"
-        case 1...: pitchValue.stringValue = "+\(semitones) 半音"
-        default: pitchValue.stringValue = "−\(-semitones) 半音"
+        if semitones == 0 {
+            pitchValue.stringValue = L10n.text("ui.pitch.original")
+        } else {
+            let amount = (semitones > 0 ? "+" : "−") + String(abs(semitones))
+            let key = abs(semitones) == 1 ? "ui.pitch.one" : "ui.pitch.many"
+            pitchValue.stringValue = L10n.format(key, amount)
         }
         pitchDown.isEnabled = semitones > pitchRange.lowerBound
         pitchUp.isEnabled = semitones < pitchRange.upperBound
@@ -336,16 +398,13 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
         guard let selection = RestorationMode(rawValue: Int32(restoration.selectedSegment)) else { return }
         generation += 1
         let token = generation
+        lastError = nil
         mode = .starting
-        action.isEnabled = false
-        privacy.isHidden = true
-        status.stringValue = "正在准备…"
-        explanation.stringValue = "首次使用请允许 macOS 的系统音频录制请求。"
         let current = LiveSession(level: level, mode: adaptiveMode, semitones: semitones,
-                                  restoration: selection) { [weak self] text in
+                                  restoration: selection) { [weak self] error in
             DispatchQueue.main.async {
                 guard let self = self, self.generation == token else { return }
-                self.stopSession(text)
+                self.stopSession(error)
             }
         }
         session = current
@@ -354,21 +413,13 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
                 try current.start()
                 DispatchQueue.main.async {
                     guard let self = self, self.generation == token else { return }
-                    self.mode = .playing
-                    self.action.title = "停止并恢复原声"; self.action.isEnabled = true
-                    self.status.stringValue = "等待音乐"
-                    self.explanation.stringValue = "请在浏览器或播放器中播放音乐。若始终没有声音，请检查系统录音权限。"
-                    self.privacy.isHidden = false
+                    self.mode = .waiting
                     self.timer = Timer.scheduledTimer(withTimeInterval: 0.75, repeats: true) { [weak self] _ in
                         guard let self = self, self.generation == token else { return }
-                        if current.hasAudio {
-                            self.status.stringValue = "正在去人声"
-                            self.explanation.stringValue = "系统播放的声音正在本机处理中。关闭窗口即可恢复原声。"
-                            self.privacy.isHidden = true
-                        }
+                        if self.mode == .waiting && current.hasAudio { self.mode = .playing }
                         self.lifecycle.async {
                             do { try current.check() } catch {
-                                DispatchQueue.main.async { if self.generation == token { self.stopSession(error.localizedDescription) } }
+                                DispatchQueue.main.async { if self.generation == token { self.stopSession(error) } }
                             }
                         }
                     }
@@ -376,17 +427,15 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
             } catch {
                 DispatchQueue.main.async {
                     guard let self = self, self.generation == token else { return }
-                    self.stopSession(error.localizedDescription)
+                    self.stopSession(error)
                 }
             }
         }
     }
-    private func stopSession(_ message: String? = nil) {
+    private func stopSession(_ error: Error? = nil) {
         guard let current = session, mode != .stopping else { return }
         generation += 1
         mode = .stopping
-        action.isEnabled = false
-        status.stringValue = "正在恢复原声…"
         timer?.invalidate(); timer = nil
         lifecycle.async { [weak self] in
             current.stop()
@@ -394,7 +443,10 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
                 guard let self = self else { return }
                 self.session = nil
                 if self.terminating { NSApp.reply(toApplicationShouldTerminate: true) }
-                else { self.setReady(message) }
+                else {
+                    self.lastError = error
+                    self.mode = .ready
+                }
             }
         }
     }
@@ -407,7 +459,84 @@ private final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegat
     }
 }
 
-if CommandLine.arguments.contains("--self-test") {
+// Exercise the same controls and actions as the window without starting audio capture.
+private extension Controller {
+    func languageSelfTest() throws {
+        let domain = "org.accompanimentlab.tap.ui-tests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: domain)!
+        defer { defaults.removePersistentDomain(forName: domain) }
+        L10n.useTemporaryPreferencesForTesting(defaults)
+        L10n.preference = .english
+        buildInterface()
+
+        func require(_ condition: Bool, _ message: String) throws {
+            guard condition else { throw LiveError("UI language test failed: " + message) }
+        }
+        func choose(_ language: AppLanguage) throws {
+            languagePicker.selectItem(at: languages.firstIndex(of: language)!)
+            try require(NSApp.sendAction(languagePicker.action!, to: languagePicker.target, from: languagePicker),
+                        "language picker action")
+            try require(L10n.preference == language, "language preference")
+        }
+        try require(status.stringValue == "Ready" && action.title == "Start vocal removal", "English startup")
+        strength.selectedSegment = 2
+        selectLevel(strength)
+        modes.selectedSegment = Int(AdaptiveMode.profile.rawValue)
+        changeAdaptive(modes)
+        restoration.selectedSegment = Int(RestorationMode.protectedFlow.rawValue)
+        stepPitch(pitchUp)
+        let originalSession = LiveSession(level: level, mode: adaptiveMode, semitones: semitones,
+                                          restoration: .protectedFlow, onFault: { _ in })
+        session = originalSession
+        let states: [(Mode, String, String)] = [(.ready, "Ready", "已就绪"),
+            (.starting, "Getting ready…", "正在准备…"), (.waiting, "Waiting for music", "等待音乐"),
+            (.playing, "Removing vocals", "正在去人声"), (.stopping, "Restoring original audio…", "正在恢复原声…")]
+        for (state, english, chinese) in states {
+            mode = state
+            for (language, title) in [(AppLanguage.simplifiedChinese, chinese), (.english, english)] {
+                try choose(language)
+                try require(mode == state && status.stringValue == title && session === originalSession,
+                            "status or session changed")
+                try require(level == .full && strength.selectedSegment == 2 && adaptiveMode == .profile
+                            && modes.selectedSegment == 2 && restoration.selectedSegment == 2 && semitones == 1,
+                            "settings changed")
+                try require(restoration.isEnabled == (state == .ready)
+                            && action.isEnabled == (state == .waiting || state == .playing || state == .ready)
+                            && privacy.isHidden == (state != .waiting), "state-dependent controls")
+                try require(modes.accessibilityLabel() == (language == .english ? "Vocal removal mode" : "去人声模式")
+                            && strength.accessibilityLabel() == (language == .english ? "Base strength" : "基础强度")
+                            && pitchValue.stringValue == (language == .english ? "+1 semitone" : "+1 半音")
+                            && modes.toolTip(forSegment: 0) == L10n.text("ui.mode.fixed.help"), "labels and tooltips")
+                window.contentView?.layoutSubtreeIfNeeded()
+                for control in [languagePicker, modes, strength, restoration, action] as [NSControl] {
+                    guard let row = control.superview as? NSStackView else { throw LiveError("Missing control row") }
+                    let width = row.fittingSize.width
+                    try require(width <= explanation.preferredMaxLayoutWidth, "row needs \(width) points")
+                    for visible in row.arrangedSubviews where !visible.isHidden {
+                        let required = visible.intrinsicContentSize.width
+                        try require(visible.frame.width + 1 >= required, "clipped control: \(type(of: visible))")
+                    }
+                }
+            }
+        }
+        session = nil
+        lastError = AppTextError("ui.incompletePacket")
+        mode = .ready
+        try require(explanation.stringValue == "The model returned an incomplete audio block.", "English error")
+        try choose(.simplifiedChinese)
+        try require(status.stringValue == "已停止" && explanation.stringValue == "模型返回了不完整的音频块。"
+                    && !privacy.isHidden, "retranslation of a displayed error")
+        try choose(.system)
+        try require(languagePicker.indexOfSelectedItem == 0 && languagePicker.itemTitle(at: 1) == "English"
+                    && languagePicker.itemTitle(at: 2) == "简体中文", "discoverable language choices")
+        print("PASS · English and Simplified Chinese controls, playback states, settings, errors and row layout")
+    }
+}
+
+if CommandLine.arguments.contains("--ui-language-self-test") {
+    _ = NSApplication.shared
+    do { try Controller().languageSelfTest() } catch { fputs(error.localizedDescription + "\n", stderr); exit(1) }
+} else if CommandLine.arguments.contains("--self-test") {
     do { try selfTest() } catch { fputs(error.localizedDescription + "\n", stderr); exit(1) }
 } else if CommandLine.arguments.contains("--pitch-self-test") {
     do { try runPitchSelfTest() } catch { fputs(error.localizedDescription + "\n", stderr); exit(1) }

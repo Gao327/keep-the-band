@@ -1,0 +1,3 @@
+"CFBundleName" = "伴奏";
+"CFBundleDisplayName" = "伴奏 · 实时去人声";
+"NSAudioCaptureUsageDescription" = "读取 Mac 正在播放的声音，在本机去除人声后送回你的耳机或扬声器。";

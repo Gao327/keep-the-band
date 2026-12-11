@@ -1,0 +1,3 @@
+"CFBundleName" = "Keep the Band";
+"CFBundleDisplayName" = "Keep the Band";
+"NSAudioCaptureUsageDescription" = "Keep the Band captures audio playing on your Mac to reduce vocals locally and play the accompaniment through your headphones or speakers.";

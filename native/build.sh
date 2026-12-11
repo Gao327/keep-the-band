@@ -26,6 +26,14 @@ contents="$stage/$name.app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Frameworks" "$contents/Resources/licenses"
 cp Info.plist "$contents/Info.plist"
 plutil -lint "$contents/Info.plist" >&2
+for locale in en zh-Hans; do
+    localization="$locale.lproj"
+    mkdir -p "$contents/Resources/$localization"
+    for table in InfoPlist UI Errors; do
+        plutil -lint "$localization/$table.strings" >&2
+        cp "$localization/$table.strings" "$contents/Resources/$localization/"
+    done
+done
 dylib="$contents/Frameworks/libonnxruntime.1.dylib"
 cp "${runtime[0]}" "$dylib"
 cp ../models/vocals.onnx "$contents/Resources/vocals.onnx"
@@ -48,7 +56,7 @@ xcrun clang++ -std=c++17 -O2 -target "$target" -Ivendor/signalsmith \
 xcrun swiftc -O -swift-version 5 -module-name "$name" -target "$target" \
     -module-cache-path "$build/ModuleCache" -file-prefix-map "$PWD=." \
     -framework AppKit -framework CoreAudio -framework AudioToolbox -framework AVFoundation -framework Accelerate \
-    -I embedded main.swift TapCapture.swift TapPlayback.swift PitchCheck.swift AdaptiveCheck.swift RestorationCheck.swift \
+    -I embedded main.swift Localization.swift TapCapture.swift TapPlayback.swift PitchCheck.swift AdaptiveCheck.swift RestorationCheck.swift \
     embedded/EmbeddedWorker.swift embedded/RestoredOutput.swift "$stage/VocalEngine.o" "$stage/AdaptiveVocal.o" \
     "$stage/PitchEngine.o" "$stage/RefineDSP.o" -lc++ "$dylib" \
     -Xlinker -rpath -Xlinker '@executable_path/../Frameworks' \

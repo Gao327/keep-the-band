@@ -3,14 +3,8 @@ import CoreAudio
 import Darwin
 import Foundation
 
-private struct CaptureError: LocalizedError {
-    let message: String
-    var errorDescription: String? { message }
-    init(_ text: String) { message = text }
-}
-
-private func checkCapture(_ code: OSStatus, _ task: String) throws {
-    guard code == noErr else { throw CaptureError("\(task)（Core Audio \(code)）") }
+private func checkCapture(_ code: OSStatus, _ key: String) throws {
+    guard code == noErr else { throw AppTextError(key, String(code)) }
 }
 
 private func capAddress(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
@@ -24,7 +18,7 @@ private func capRead<T>(_ id: AudioObjectID, _ selector: AudioObjectPropertySele
     var size = UInt32(MemoryLayout<T>.size)
     try withUnsafeMutablePointer(to: &value) { ptr in
         try checkCapture(AudioObjectGetPropertyData(id, &addr, 0, nil, &size, ptr),
-                         "无法读取音频设备格式或状态")
+                         "error.capture.readDevice")
     }
 }
 
@@ -39,7 +33,7 @@ final class TapRateConverter {
 
     init(rate: Double) throws {
         guard rate.isFinite, (8000...384000).contains(rate) else {
-            throw CaptureError("音频设备返回了无法处理的采样率")
+            throw AppTextError("error.capture.unsupportedRate")
         }
         if rate == 44100 {
             converter = nil; input = nil; output = nil
@@ -53,7 +47,7 @@ final class TapRateConverter {
               let i = AVAudioPCMBuffer(pcmFormat: from, frameCapacity: AVAudioFrameCount(Self.chunk)),
               let o = AVAudioPCMBuffer(pcmFormat: to,
                 frameCapacity: AVAudioFrameCount(ceil(Double(Self.chunk) * 44100 / rate) + 128)) else {
-            throw CaptureError("无法创建本机 44.1 kHz 立体声采样率转换器")
+            throw AppTextError("error.capture.createConverter")
         }
         transform.primeMethod = .none
         converter = transform; input = i; output = o
@@ -78,7 +72,10 @@ final class TapRateConverter {
                 return input
             }
             guard status != .error else {
-                throw error ?? CaptureError("音频采样率转换未成功")
+                if let error {
+                    throw AppTextError("error.capture.convertSystem", error.domain, String(error.code))
+                }
+                throw AppTextError("error.capture.convert")
             }
             if output.frameLength > 0 {
                 receive(Data(bytes: output.audioBufferList.pointee.mBuffers.mData!,
@@ -86,7 +83,7 @@ final class TapRateConverter {
             }
             if status != .haveData || output.frameLength == 0 { break }
         }
-        guard supplied else { throw CaptureError("转换器未接收输入音频") }
+        guard supplied else { throw AppTextError("error.capture.converterInput") }
     }
 }
 
@@ -104,11 +101,11 @@ private final class CaptureFIFO {
     let event: DispatchSourceUserDataAdd
     let queue = DispatchQueue(label: "accompaniment.tap.delivery", qos: .userInitiated)
     private let onAudio: (Data) -> Void
-    private let onFailure: (String) -> Void
+    private let onFailure: (Error) -> Void
     private var ended = false                    // consumer queue only
 
     init(rate: Double, onAudio: @escaping (Data) -> Void,
-         onFailure: @escaping (String) -> Void) throws {
+         onFailure: @escaping (Error) -> Void) throws {
         converter = try TapRateConverter(rate: rate)
         self.onAudio = onAudio
         self.onFailure = onFailure
@@ -118,13 +115,13 @@ private final class CaptureFIFO {
         event.resume()
     }
 
-    func fail(_ text: String) {
+    func fail(_ error: Error) {
         // Called on consumer queue only. Stop producing even if HAL keeps
         // invoking its callback until the lifecycle queue tears down the tap.
         _ = OSAtomicCompareAndSwap32Barrier(0, 3, fault)
         guard !ended else { return }
         ended = true
-        onFailure(text)
+        onFailure(error)
     }
 
     private func ioFault(_ code: Int32) {
@@ -170,8 +167,7 @@ private final class CaptureFIFO {
             let status = OSAtomicAdd32Barrier(0, fault)
             if status == 4 { return }  // owner is stopping normally
             if status != 0 {
-                fail(status == 1 ? "处理跟不上音频输入，已停止处理以恢复原声。"
-                                 : "音频输入格式发生变化，请重新开始。")
+                fail(AppTextError(status == 1 ? "error.capture.overrun" : "error.capture.inputChanged"))
                 return
             }
             let r = OSAtomicAdd64Barrier(0, read)
@@ -183,7 +179,7 @@ private final class CaptureFIFO {
             if n < frames { memcpy(scratch + 2 * n, storage, (frames - n) * 8) }
             _ = OSAtomicAdd64Barrier(Int64(frames), read)
             do { try converter.deliver(scratch, frames: frames, to: onAudio) }
-            catch { fail(error.localizedDescription); return }
+            catch { fail(error); return }
         }
     }
 
@@ -210,38 +206,38 @@ final class TapCapture {
     // Call start/stop from a single owner queue. Start the native player first
     // so the current process has a HAL audio process object to exclude.
     func start(onAudio: @escaping (Data) -> Void,
-               onFailure: @escaping (String) -> Void) throws {
-        guard tap == kAudioObjectUnknown else { throw CaptureError("已经开始音频捕获") }
+               onFailure: @escaping (Error) -> Void) throws {
+        guard tap == kAudioObjectUnknown else { throw AppTextError("error.capture.started") }
         do {
             let system = AudioObjectID(kAudioObjectSystemObject)
             var defaultDevice = AudioObjectID(kAudioObjectUnknown)
             try capRead(system, kAudioHardwarePropertyDefaultOutputDevice, into: &defaultDevice)
-            guard defaultDevice != kAudioObjectUnknown else { throw CaptureError("未找到系统输出设备") }
+            guard defaultDevice != kAudioObjectUnknown else { throw AppTextError("error.capture.missingOutput") }
             var addr = capAddress(kAudioHardwarePropertyTranslatePIDToProcessObject)
             var pid = getpid()
             var own = AudioObjectID(kAudioObjectUnknown)
             var size = UInt32(MemoryLayout.size(ofValue: own))
             try checkCapture(AudioObjectGetPropertyData(system, &addr, UInt32(MemoryLayout.size(ofValue: pid)),
-                                                        &pid, &size, &own), "无法识别伴奏播放进程")
+                                                        &pid, &size, &own), "error.capture.identifyProcess")
             guard own != kAudioObjectUnknown else {
-                throw CaptureError("无法从系统音频中排除本程序，请确认输出设备已连接后重试。")
+                throw AppTextError("error.capture.excludeProcess")
             }
             let description = CATapDescription(stereoGlobalTapButExcludeProcesses: [own])
-            description.name = "伴奏 · 系统音频"
+            description.name = L10n.text("error.capture.tapName")
             description.isPrivate = true
             description.muteBehavior = .mutedWhenTapped
             try checkCapture(AudioHardwareCreateProcessTap(description, &tap),
-                "无法捕获系统音频。请在“系统设置 → 隐私与安全性 → 屏幕与系统音频录制”中允许本程序，随后重新打开")
+                "error.capture.permission")
             var format = AudioStreamBasicDescription()
             try capRead(tap, kAudioTapPropertyFormat, into: &format)
             guard format.mFormatID == kAudioFormatLinearPCM,
                   format.mFormatFlags & kAudioFormatFlagIsFloat != 0,
                   format.mFormatFlags & kAudioFormatFlagIsBigEndian == 0,
                   format.mBitsPerChannel == 32, format.mChannelsPerFrame == 2 else {
-                throw CaptureError("当前输出设备的捕获格式无法转换为 32 位浮点立体声")
+                throw AppTextError("error.capture.unsupportedFormat")
             }
             let spec: [String: Any] = [
-                kAudioAggregateDeviceNameKey: "伴奏 · 私有音频捕获",
+                kAudioAggregateDeviceNameKey: L10n.text("error.capture.deviceName"),
                 kAudioAggregateDeviceUIDKey: "accompaniment.private." + UUID().uuidString,
                 kAudioAggregateDeviceIsPrivateKey: true,
                 kAudioAggregateDeviceIsStackedKey: false,
@@ -250,7 +246,7 @@ final class TapCapture {
                                                    kAudioSubTapDriftCompensationKey: true]]
             ]
             try checkCapture(AudioHardwareCreateAggregateDevice(spec as CFDictionary, &aggregate),
-                             "无法创建私有音频捕获设备")
+                             "error.capture.createDevice")
             // A new aggregate can take a moment to become alive on some Macs.
             var alive: UInt32 = 0
             for _ in 0..<50 {
@@ -258,7 +254,7 @@ final class TapCapture {
                 if alive != 0 { break }
                 usleep(10_000)
             }
-            guard alive != 0 else { throw CaptureError("私有音频设备未就绪，请重试。") }
+            guard alive != 0 else { throw AppTextError("error.capture.deviceNotReady") }
 
             // The IOProc is clocked by its aggregate. HAL can adapt the tap
             // to that device's rate; use the aggregate rate for the samples
@@ -272,7 +268,7 @@ final class TapCapture {
             try watch(system, kAudioHardwarePropertyDefaultOutputDevice, ring) {
                 var current = AudioObjectID(kAudioObjectUnknown)
                 try capRead(system, kAudioHardwarePropertyDefaultOutputDevice, into: &current)
-                if current != initialOutput { ring.fail("系统输出设备已更换，请重新启动伴奏。") }
+                if current != initialOutput { ring.fail(AppTextError("error.capture.outputChanged")) }
             }
             let tapID = tap
             try watch(tap, kAudioTapPropertyFormat, ring) {
@@ -280,7 +276,7 @@ final class TapCapture {
                 try capRead(tapID, kAudioTapPropertyFormat, into: &current)
                 if current.mSampleRate != startingRate || current.mChannelsPerFrame != 2 ||
                     current.mFormatFlags != format.mFormatFlags || current.mBitsPerChannel != 32 {
-                    ring.fail("输出设备音频格式已更改，请重新启动伴奏。")
+                    ring.fail(AppTextError("error.capture.outputFormatChanged"))
                 }
             }
             let aggregateID = aggregate
@@ -288,19 +284,19 @@ final class TapCapture {
             try watch(aggregate, kAudioDevicePropertyNominalSampleRate, ring) {
                 var current: Float64 = 0
                 try capRead(aggregateID, kAudioDevicePropertyNominalSampleRate, into: &current)
-                if current != initialCallbackRate { ring.fail("设备采样率已更改，请重新启动伴奏。") }
+                if current != initialCallbackRate { ring.fail(AppTextError("error.capture.sampleRateChanged")) }
             }
             try watch(aggregate, kAudioDevicePropertyDeviceIsAlive, ring) {
                 var current: UInt32 = 0
                 try capRead(aggregateID, kAudioDevicePropertyDeviceIsAlive, into: &current)
-                if current == 0 { ring.fail("系统音频设备已断开。") }
+                if current == 0 { ring.fail(AppTextError("error.capture.disconnected")) }
             }
             try checkCapture(AudioDeviceCreateIOProcIDWithBlock(&proc, aggregate, nil) { _, data, _, _, _ in
                 ring.push(data)
-            }, "无法创建音频输入回调")
-            guard let proc else { throw CaptureError("系统未返回有效的音频回调") }
+            }, "error.capture.createCallback")
+            guard let proc else { throw AppTextError("error.capture.invalidCallback") }
             try checkCapture(AudioDeviceStart(aggregate, proc),
-                "系统未允许读取音频。请检查系统音频录制权限及输出设备，然后重试")
+                "error.capture.startDevice")
             started = true
         } catch {
             stop()
@@ -312,10 +308,10 @@ final class TapCapture {
                        _ validate: @escaping () throws -> Void) throws {
         var addr = capAddress(selector)
         let callback: AudioObjectPropertyListenerBlock = { _, _ in
-            do { try validate() } catch { ring.fail(error.localizedDescription) }
+            do { try validate() } catch { ring.fail(error) }
         }
         try checkCapture(AudioObjectAddPropertyListenerBlock(id, &addr, ring.queue, callback),
-                         "无法监测音频设备的变更")
+                         "error.capture.watchDevice")
         listeners.append((id, addr, callback))
     }
 

@@ -3,9 +3,24 @@ import CryptoKit
 import Foundation
 import VocalEngine
 
-struct ModelError: LocalizedError {
-    let message: String
-    var errorDescription: String? { message }
+// Keep the native API's fixed diagnostics localizable and preserve third-party
+// ONNX Runtime messages verbatim when no app-specific explanation is available.
+func modelRuntimeError(_ context: String, _ error: [CChar]) -> AppTextError {
+    let detail = String(cString: error)
+    switch detail {
+    case "Insufficient memory": return AppTextError("error.model.memory")
+    case "Insufficient adaptation memory": return AppTextError("error.model.adaptationMemory")
+    case "Insufficient model-state memory": return AppTextError("error.model.stateMemory")
+    case "Removal gain must be between zero and one": return AppTextError("error.model.gain")
+    case "Unknown vocal adaptation mode": return AppTextError("error.model.mode")
+    default:
+        let prefix = "ONNX Runtime C API v", suffix = " unavailable"
+        if detail.hasPrefix(prefix), detail.hasSuffix(suffix),
+           let version = Int(detail.dropFirst(prefix.count).dropLast(suffix.count)) {
+            return AppTextError("error.model.apiVersion", version)
+        }
+        return AppTextError(context, detail)
+    }
 }
 
 enum RemovalLevel: Int, CaseIterable {
@@ -33,18 +48,23 @@ final class EmbeddedWorker {
     func start() throws {
         lock.lock()
         defer { lock.unlock() }
-        guard !stopped, stream == nil else { throw ModelError(message: "伴奏引擎已经停止或启动。") }
-        guard let url = modelURL else { throw ModelError(message: "应用缺少人声模型文件。") }
-        let bytes = try Data(contentsOf: url, options: .mappedIfSafe)
+        guard !stopped, stream == nil else { throw AppTextError("error.model.started") }
+        guard let url = modelURL else { throw AppTextError("error.model.missing") }
+        let bytes: Data
+        do {
+            bytes = try Data(contentsOf: url, options: .mappedIfSafe)
+        } catch let error as NSError {
+            throw AppTextError("error.model.read", error.domain, String(error.code))
+        }
         let expected = "f29a3d8fa596ce4672dd4dc77ccf224f2538389940264aad46ab8168311c2148"
         guard bytes.count == 11_019_332,
               SHA256.hash(data: bytes).map({ String(format: "%02x", $0) }).joined() == expected else {
-            throw ModelError(message: "人声模型校验失败，请重新解压完整应用。")
+            throw AppTextError("error.model.checksum")
         }
         var error = [CChar](repeating: 0, count: 1024)
         let capacity = error.count
         guard let handle = vocal_create(url.path, &error, capacity) else {
-            throw ModelError(message: "模型启动失败：\(String(cString: error))")
+            throw modelRuntimeError("error.model.start", error)
         }
         do {
             _ = try Self.run(handle, Data(repeating: 0, count: 4096), level: .full)
@@ -61,7 +81,7 @@ final class EmbeddedWorker {
 
     private static func run(_ handle: OpaquePointer, _ pcm: Data, level: RemovalLevel,
                             mode: AdaptiveMode = .manual) throws -> Data {
-        guard pcm.count == 4096 else { throw ModelError(message: "每次推理需要 512 个立体声采样帧。") }
+        guard pcm.count == 4096 else { throw AppTextError("error.model.frameCount") }
         var output = Data(count: 4096)
         var error = [CChar](repeating: 0, count: 1024)
         let capacity = error.count
@@ -71,14 +91,14 @@ final class EmbeddedWorker {
                                        mode.rawValue, &error, capacity)
             }
         }
-        guard succeeded != 0 else { throw ModelError(message: "人声分离失败：\(String(cString: error))") }
+        guard succeeded != 0 else { throw modelRuntimeError("error.model.separate", error) }
         return output
     }
 
     func process(_ pcm: Data, level: RemovalLevel, mode: AdaptiveMode = .manual) throws -> Data {
         lock.lock()
         defer { lock.unlock() }
-        guard let handle = stream else { throw ModelError(message: "伴奏引擎尚未启动。") }
+        guard let handle = stream else { throw AppTextError("error.model.inactive") }
         if let restoredOutput {
             return try restoredOutput.process(handle, pcm, level: level, mode: mode)
         }
